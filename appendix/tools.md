@@ -117,7 +117,7 @@
 
 **特点**：低延迟向量检索与缓存能力结合，适合实时查询路径
 
-### Oracle AI Database 26ai（原 Oracle 数据库 23ai，2025-10 更名）
+### Oracle AI Database 26ai（取代 Oracle Database 23ai 的长期支持版本，2025-10 发布）
 
 **类型**：商业/云服务
 

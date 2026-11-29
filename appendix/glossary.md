@@ -22,8 +22,8 @@ Approximate Nearest Neighbor，向量搜索中用于快速查找相似向量的�
 **Chunking（分块）**
 将大文档切分为小片段的过程，是 RAG 系统的关键步骤。
 
-**Compaction（紧凑化）**
-当上下文接近上限时，将历史记录压缩为摘要的技术，类似“垃圾回收”机制。
+**Compaction（压缩）**
+当上下文接近上限时，将历史记录压缩为摘要的技术，类似“垃圾回收”机制。它是[第六章](../06_compress/README.md)压缩（Compress）策略中的一种具体机制，正文写作“压缩（Compaction）”以示区分；别名“紧凑化”。
 
 **Context Engineering（上下文工程）**
 设计、组织、优化和管理大语言模型信息环境的系统性工程学科。

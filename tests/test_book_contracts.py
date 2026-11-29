@@ -145,7 +145,7 @@ class VolatileFactsTests(unittest.TestCase):
 
         for label, text in current_surfaces.items():
             with self.subTest(surface=label):
-                for marker in ("Mythos 5", "非普遍可用", "Project Glasswing", "获批客户"):
+                for marker in ("Mythos 5", "非普遍可用", "验证计划"):
                     self.assertIn(marker, text)
                 self.assertRegex(text, r"(有限|邀请|受限).{0,8}(开放|可用)")
                 self.assertNotIn("已恢复正常提供", text)
