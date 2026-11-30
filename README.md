@@ -34,7 +34,7 @@
 ## 从哪里开始
 
 - **想从提示词进阶到上下文工程** · 从[第一章](https://yeasy.gitbook.io/context_engineering_guide/di-yi-bu-fen-ren-shi-shang-xia-wen-gong-cheng/01_overview)开始，再读[四大核心策略](https://yeasy.gitbook.io/context_engineering_guide/di-yi-bu-fen-ren-shi-shang-xia-wen-gong-cheng/03_framework/3.2_four_strategies)，用写入、选择、压缩和隔离梳理一个现有的多轮对话。
-- **想动手做知识库问答** · 先读[上下文选择与检索](https://yeasy.gitbook.io/context_engineering_guide/di-er-bu-fen-he-xin-ji-shu-yu-ce-le/05_select)，再运行 [EnterpriseKnow 最小实验](https://github.com/yeasy/context_engineering_guide/tree/main/examples/enterprise_know)，对照不同部门的查询结果，检查权限过滤与来源引用。
+- **想动手做知识库问答** · 先读[上下文选择与检索](https://yeasy.gitbook.io/context_engineering_guide/di-er-bu-fen-he-xin-ji-shu-yu-ce-le/05_select)，再运行 [EnterpriseKnow 最小实验](https://github.com/yeasy/context_engineering_guide/tree/main/examples/enterprise_know)，对照不同部门的查询结果，检查权限过滤与来源引用。在仓库根目录运行 `python3 examples/enterprise_know/enterprise_know.py --eval`，用同一份评测集比较修改前后的来源命中率与引用精度。
 - **想管理智能体的记忆和状态** · 从[智能体上下文管理](https://yeasy.gitbook.io/context_engineering_guide/di-san-bu-fen-jin-jie-ji-shu-yu-jia-gou/09_agents)开始，明确哪些状态应保留、哪些状态可在智能体之间传递。长任务可继续读 [Context→Harness→External Loop](10_advanced/10.9_context_harness_external_loop.md)。
 - **已有应用，需要上线或排查故障** · 从[生产环境最佳实践](https://yeasy.gitbook.io/context_engineering_guide/di-si-bu-fen-gong-cheng-shi-zhan-yu-wei-lai-yan-jin/12_production)开始，用[上下文架构评审卡](15_future/15.4_becoming_expert.md)检查信息来源、权限、预算、失败模式和回归评估。
 
