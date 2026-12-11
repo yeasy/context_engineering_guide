@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW_DIR = ROOT / ".github" / "workflows"
 WORKFLOWS = tuple(sorted(WORKFLOW_DIR.glob("*.y*ml")))
 FULL_ACTION = re.compile(r"^[^@\s]+@[0-9a-f]{40}$")
+DEPENDENCY_AUTOMERGE_ACTION = "yeasy/AgentGo/.github/actions/dependency-automerge"
 REPO = "owner/repo"
 SHA = "a" * 40
 GET_REF = ["api", "--include", "--method", "GET", f"repos/{REPO}/git/ref/tags/preview-pdf"]
@@ -97,8 +98,14 @@ class WorkflowTests(unittest.TestCase):
         for path in WORKFLOWS:
             for line_no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
                 match = re.search(r"\buses:\s*([^\s#]+)(?:\s+#\s*(v\S+))?", line)
-                if match and (not FULL_ACTION.fullmatch(match.group(1)) or not match.group(2)):
-                    failures.append(f"{path.name}:{line_no}: {line.strip()}")
+                if match:
+                    action, version = match.groups()
+                    untagged_automerge = (
+                        path.name == "dependabot-automerge.yml"
+                        and action.partition("@")[0] == DEPENDENCY_AUTOMERGE_ACTION
+                    )
+                    if not FULL_ACTION.fullmatch(action) or not (untagged_automerge or version):
+                        failures.append(f"{path.name}:{line_no}: {line.strip()}")
         self.assertEqual(failures, [])
 
     def test_checkout_drops_credentials_and_permissions_are_minimal(self):
