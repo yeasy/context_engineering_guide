@@ -93,9 +93,8 @@
 在 macOS 上安装 [mdPress](https://github.com/yeasy/mdpress)，然后在仓库根目录启动本地预览。
 
 ```bash
-brew tap yeasy/tap
-brew install --cask mdpress
-mdpress serve
+brew install --cask yeasy/tap/mdpress-cli
+mdpress-cli serve
 ```
 
 启动后打开 [本地阅读地址](http://localhost:9000)。[默认分支 PDF 预览版](https://github.com/yeasy/context_engineering_guide/releases/download/preview-pdf/context_engineering_guide.pdf)随主线更新，正式版本以发布页为准。
