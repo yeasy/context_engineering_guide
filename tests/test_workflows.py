@@ -38,7 +38,7 @@ CREATE_RELEASE = [
     "--verify-tag",
 ]
 UPLOAD_RELEASE = [
-    "release", "upload", "preview-pdf", "dist/context_engineering_guide.pdf",
+    "release", "upload", "preview-pdf", "dist/context_engineering_guide.pdf", "dist/context_engineering_guide-en.pdf",
     "dist/context_engineering_guide.html", "dist/SHA256SUMS", "--clobber",
 ]
 
@@ -57,7 +57,7 @@ post_ref = ["api", "--silent", "--method", "POST", f"repos/{repo}/git/refs", "--
 view_release = ["release", "view", "preview-pdf"]
 edit_release = ["release", "edit", "preview-pdf", "--title", "Latest Preview Publications", "--notes-file", "dist/release-notes.md", "--prerelease"]
 create_release = ["release", "create", "preview-pdf", "--title", "Latest Preview Publications", "--notes-file", "dist/release-notes.md", "--prerelease", "--latest=false", "--verify-tag"]
-upload_release = ["release", "upload", "preview-pdf", "dist/context_engineering_guide.pdf", "dist/context_engineering_guide.html", "dist/SHA256SUMS", "--clobber"]
+upload_release = ["release", "upload", "preview-pdf", "dist/context_engineering_guide.pdf", "dist/context_engineering_guide-en.pdf", "dist/context_engineering_guide.html", "dist/SHA256SUMS", "--clobber"]
 if os.environ.get("GH_REPO") != repo:
     print("explicit GH_REPO required", file=sys.stderr); raise SystemExit(2)
 if args == get_ref:
