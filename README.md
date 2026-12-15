@@ -2,7 +2,7 @@
 
 学习如何为大模型组织上下文，覆盖检索、记忆、工具调用、评估和生产治理。
 
-**[在线阅读](https://baohua.ai/books/context_engineering_guide/)** · [GitBook 阅读](https://yeasy.gitbook.io/context_engineering_guide/di-yi-bu-fen-ren-shi-shang-xia-wen-gong-cheng/01_overview)
+**[在线阅读](https://baohua.ai/books/context_engineering_guide/)** · [English edition](https://baohua.ai/books/context_engineering_guide/en/) · [GitBook 阅读](https://yeasy.gitbook.io/context_engineering_guide/di-yi-bu-fen-ren-shi-shang-xia-wen-gong-cheng/01_overview)
 
 [全书目录（GitHub）](https://github.com/yeasy/context_engineering_guide/blob/main/SUMMARY.md) · [正式 PDF（发布页）](https://github.com/yeasy/context_engineering_guide/releases/latest)
 

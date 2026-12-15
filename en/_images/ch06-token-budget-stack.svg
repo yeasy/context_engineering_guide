@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
+  <title id="title">Allocating the token budget</title>
+  <desc id="desc">A sample allocation for the system prompt, retrieved material, conversation history, and output, with adjustments for different tasks.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f9fbfd" />
+      <stop offset="100%" stop-color="#eef6f7" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#16324f" flood-opacity="0.12" />
+    </filter>
+  </defs>
+
+  <rect width="960" height="520" rx="28" fill="url(#bg)" />
+  <text x="56" y="62" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#16324f">Allocating the token budget</text>
+  <text x="56" y="92" font-family="Arial, sans-serif" font-size="15" fill="#486581">Reserve space for fixed content first. Divide the rest among retrieval, history, and output.</text>
+
+  <g filter="url(#shadow)">
+    <rect x="76" y="132" width="808" height="124" rx="22" fill="#ffffff" stroke="#d6e2ee" />
+    <text x="104" y="170" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#16324f">Sample allocation for the full context window</text>
+
+    <rect x="104" y="194" width="81" height="34" rx="10" fill="#264653" />
+    <rect x="185" y="194" width="323" height="34" rx="10" fill="#2a9d8f" />
+    <rect x="508" y="194" width="202" height="34" rx="10" fill="#e9c46a" />
+    <rect x="710" y="194" width="146" height="34" rx="10" fill="#e76f51" />
+
+    <text x="145" y="217" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#ffffff">System 10%</text>
+    <text x="347" y="217" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#ffffff">Retrieved material 40%</text>
+    <text x="609" y="217" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#3b2f16">History 25%</text>
+    <text x="783" y="217" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#ffffff">Output 25%</text>
+
+    <text x="104" y="244" font-family="Arial, sans-serif" font-size="13" fill="#627d98">Keep the prefix short and stable. Give more space to the content that matters most for answer quality.</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="76" y="286" width="248" height="160" rx="20" fill="#ffffff" stroke="#d6e2ee" />
+    <text x="100" y="324" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#16324f">Research tasks</text>
+    <text x="100" y="352" font-family="Arial, sans-serif" font-size="14" fill="#486581">Allow more room for evidence.</text>
+    <rect x="100" y="378" width="36" height="12" rx="6" fill="#2a9d8f" />
+    <text x="148" y="389" font-family="Arial, sans-serif" font-size="13" fill="#334e68">Retrieve more</text>
+    <rect x="100" y="408" width="36" height="12" rx="6" fill="#e9c46a" />
+    <text x="148" y="419" font-family="Arial, sans-serif" font-size="13" fill="#334e68">Summarize history</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="356" y="286" width="248" height="160" rx="20" fill="#ffffff" stroke="#d6e2ee" />
+    <text x="380" y="324" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#16324f">Multi-turn tasks</text>
+    <text x="380" y="352" font-family="Arial, sans-serif" font-size="14" fill="#486581">Keep history and checkpoints.</text>
+    <rect x="380" y="378" width="36" height="12" rx="6" fill="#e9c46a" />
+    <text x="428" y="389" font-family="Arial, sans-serif" font-size="13" fill="#334e68">Keep more history</text>
+    <rect x="380" y="408" width="36" height="12" rx="6" fill="#264653" />
+    <text x="428" y="419" font-family="Arial, sans-serif" font-size="13" fill="#334e68">Fix the prefix</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="636" y="286" width="248" height="160" rx="20" fill="#ffffff" stroke="#d6e2ee" />
+    <text x="660" y="324" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#16324f">Long-form writing</text>
+    <text x="660" y="352" font-family="Arial, sans-serif" font-size="14" fill="#486581">Trim background to fit the output.</text>
+    <rect x="660" y="378" width="36" height="12" rx="6" fill="#e76f51" />
+    <text x="708" y="389" font-family="Arial, sans-serif" font-size="13" fill="#334e68">Reserve more output</text>
+    <rect x="660" y="408" width="36" height="12" rx="6" fill="#2a9d8f" />
+    <text x="708" y="419" font-family="Arial, sans-serif" font-size="13" fill="#334e68">Condense evidence</text>
+  </g>
+</svg>

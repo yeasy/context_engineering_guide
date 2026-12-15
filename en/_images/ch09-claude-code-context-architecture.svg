@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" role="img" aria-labelledby="title desc">
+  <title id="title">How Claude Code manages context</title>
+  <desc id="desc">A session assembler combines a reusable system prefix with project memory and tool definitions. Compaction frees space as the session grows.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fbff" />
+      <stop offset="100%" stop-color="#eef3ff" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#16324f" flood-opacity="0.12" />
+    </filter>
+  </defs>
+
+  <rect width="960" height="620" rx="28" fill="url(#bg)" />
+  <text x="56" y="62" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#16324f">How Claude Code manages context</text>
+  <text x="56" y="92" font-family="Arial, sans-serif" font-size="15" fill="#486581">Manage the cached prefix, project memory, tool loading, and compaction separately to control costs.</text>
+
+  <g filter="url(#shadow)">
+    <rect x="56" y="128" width="250" height="382" rx="22" fill="#ffffff" stroke="#d6e2ee" />
+    <text x="84" y="166" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#16324f">Cacheable prefix</text>
+    <rect x="84" y="188" width="194" height="66" rx="16" fill="#16324f" />
+    <text x="181" y="215" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">System prompt</text>
+    <text x="181" y="237" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#d9e2ec">Behavior, security, tool rules</text>
+    <rect x="84" y="270" width="194" height="66" rx="16" fill="#3e7cb1" />
+    <text x="181" y="297" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Tool stubs</text>
+    <text x="181" y="319" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#ebf4fa">Names and brief descriptions</text>
+    <rect x="84" y="352" width="194" height="66" rx="16" fill="#2a9d8f" />
+    <text x="181" y="379" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Prefix boundary</text>
+    <text x="181" y="401" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#ebfffb">Session details follow the prefix.</text>
+    <text x="84" y="456" font-family="Arial, sans-serif" font-size="13" fill="#486581">Reuse the prefix to reduce prefill.</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="354" y="128" width="252" height="382" rx="22" fill="#ffffff" stroke="#d6e2ee" />
+    <text x="382" y="166" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#16324f">Context assembler</text>
+    <rect x="382" y="188" width="196" height="56" rx="16" fill="#4f7cff" />
+    <text x="480" y="222" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">getSystemContext</text>
+    <rect x="382" y="258" width="196" height="56" rx="16" fill="#5b8def" />
+    <text x="480" y="292" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">getUserContext</text>
+    <rect x="382" y="328" width="196" height="56" rx="16" fill="#e9c46a" />
+    <text x="480" y="362" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#3b2f16">Token budget</text>
+    <rect x="382" y="398" width="196" height="56" rx="16" fill="#e76f51" />
+    <text x="480" y="432" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Compaction guard</text>
+    <text x="382" y="476" font-family="Arial, sans-serif" font-size="13" fill="#486581"><tspan x="382">Merge task, tools, files, and memory.</tspan><tspan x="382" dy="17">Compact near the token limit.</tspan></text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="654" y="128" width="250" height="382" rx="22" fill="#ffffff" stroke="#d6e2ee" />
+    <text x="682" y="166" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#16324f">Runtime sources</text>
+    <rect x="682" y="188" width="194" height="56" rx="16" fill="#264653" />
+    <text x="779" y="222" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Files and Git status</text>
+    <rect x="682" y="258" width="194" height="66" rx="16" fill="#2a9d8f" />
+    <text x="779" y="285" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">CLAUDE.md hierarchy</text>
+    <text x="779" y="307" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#ebfffb">Organization, user, project, imports</text>
+    <rect x="682" y="340" width="194" height="56" rx="16" fill="#f4a261" />
+    <text x="779" y="374" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">MEMORY.md / topic files</text>
+    <rect x="682" y="410" width="194" height="56" rx="16" fill="#7c5cff" />
+    <text x="779" y="444" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">On-demand schemas</text>
+    <text x="682" y="488" font-family="Arial, sans-serif" font-size="13" fill="#486581">Load only what this turn needs.</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="120" y="542" width="720" height="42" rx="16" fill="#16324f" />
+    <text x="480" y="568" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Run → Near context limit → PreCompact / compact → Save summary → Resume</text>
+  </g>
+
+  <line x1="306" y1="320" x2="354" y2="320" stroke="#9fb3c8" stroke-width="4" />
+  <polygon points="354,320 340,312 340,328" fill="#9fb3c8" />
+  <line x1="606" y1="320" x2="654" y2="320" stroke="#9fb3c8" stroke-width="4" />
+  <polygon points="654,320 640,312 640,328" fill="#9fb3c8" />
+</svg>
