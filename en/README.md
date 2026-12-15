@@ -4,7 +4,7 @@ How to manage the information a language model uses, from retrieval and memory t
 
 **[Read online](https://baohua.ai/books/context_engineering_guide/en/)** · [Chinese edition](https://baohua.ai/books/context_engineering_guide/) · [GitBook (Chinese)](https://yeasy.gitbook.io/context_engineering_guide/di-yi-bu-fen-ren-shi-shang-xia-wen-gong-cheng/01_overview)
 
-[Contents on GitHub](https://github.com/yeasy/context_engineering_guide/blob/main/en/SUMMARY.md) · [PDF releases (Chinese)](https://github.com/yeasy/context_engineering_guide/releases/latest)
+[Contents on GitHub](https://github.com/yeasy/context_engineering_guide/blob/main/en/SUMMARY.md) · [Download PDF](https://github.com/yeasy/context_engineering_guide/releases/download/preview-pdf/context_engineering_guide-en.pdf)
 
 <a href="https://baohua.ai/"><img src="cover.png" width="210" alt="Context Engineering Guide cover"></a>
 
@@ -97,7 +97,7 @@ brew install --cask yeasy/tap/mdpress-cli
 mdpress-cli serve
 ```
 
-Once the server starts, open the [local preview](http://localhost:9000). The [PDF preview of the default branch](https://github.com/yeasy/context_engineering_guide/releases/download/preview-pdf/context_engineering_guide.pdf) tracks changes to the main branch. See the releases page for official editions.
+Once the server starts, open the [local preview](http://localhost:9000). The [PDF preview of the default branch](https://github.com/yeasy/context_engineering_guide/releases/download/preview-pdf/context_engineering_guide-en.pdf) tracks changes to the main branch. See the releases page for official editions.
 
 When maintaining the [Glossary](appendix/glossary.md), sort terms alphabetically or by pinyin. Include both English and Chinese terms and concise definitions.
 
