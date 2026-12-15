@@ -6,7 +6,7 @@
 
 [全书目录（GitHub）](https://github.com/yeasy/context_engineering_guide/blob/main/SUMMARY.md) · [正式 PDF（发布页）](https://github.com/yeasy/context_engineering_guide/releases/latest)
 
-<img src="cover.jpg" width="210" alt="大模型上下文工程权威指南封面">
+<a href="https://baohua.ai/"><img src="cover.jpg" width="210" alt="大模型上下文工程权威指南封面"></a>
 
 ## 为什么需要这本书？
 

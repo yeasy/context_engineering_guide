@@ -151,6 +151,12 @@ class WorkflowTests(unittest.TestCase):
     def test_every_publication_workflow_builds_pdf_html_and_checksums(self):
         for name in ("ci.yaml", "auto-release.yml", "preview-pdf.yml"):
             text = self.text(name)
+            self.assertIn("python3-pikepdf", text, name)
+            self.assertRegex(
+                text,
+                r'--output ("?dist/\S+\.pdf"?)\s+/usr/bin/python3 tools/apply_cover\.py \1\s',
+                f"{name}: apply the linked cover to the built PDF before verification",
+            )
             for marker in ("mdpress build", "tools/render_mermaid.py", "tools/build_html_reader.py", "--pdf", "--html", "--checksums"):
                 self.assertIn(marker, text, f"{name}: {marker}")
             self.assertIn("if-no-files-found: error", text, name)
