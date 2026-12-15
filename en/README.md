@@ -6,7 +6,7 @@ How to manage the information a language model uses, from retrieval and memory t
 
 [Contents on GitHub](https://github.com/yeasy/context_engineering_guide/blob/main/en/SUMMARY.md) · [PDF releases (Chinese)](https://github.com/yeasy/context_engineering_guide/releases/latest)
 
-<a href="https://baohua.ai/"><img src="../cover.jpg" width="210" alt="Context Engineering Guide cover"></a>
+<a href="https://baohua.ai/"><img src="cover.png" width="210" alt="Context Engineering Guide cover"></a>
 
 ## Why This Book?
 
