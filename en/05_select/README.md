@@ -15,4 +15,4 @@ This chapter follows a RAG pipeline from document chunking and embedding through
 
 ---
 
-> **📚 Further Reading**: OpenClaw’s memory search mechanism, which combines BM25 and vector search, illustrates how agents use RAG in practice. See [Section 6.3 of *OpenClaw: From Beginner to Expert*](https://yeasy.gitbook.io/openclaw_guide/di-er-bu-fen-jin-jie-shi-yong/06_context_memory/6.3_memory_mechanism).
+> **📚 Further Reading**: OpenClaw’s memory search mechanism, which combines BM25 and vector search, illustrates how agents use RAG in practice. See [Section 6.3 of *OpenClaw Guide*](https://baohua.ai/books/openclaw_guide/en/06_context_memory/6.3_memory_mechanism.html).

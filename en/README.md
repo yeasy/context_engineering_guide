@@ -66,19 +66,19 @@ For more guidance on study and practice, see [Section 1.4, Book Structure and Le
 
 ## Further Reading
 
-- [Prompt Engineering Guide](https://yeasy.gitbook.io/prompt_engineering_guide) · Practice designing instructions, formats, and examples for individual interactions.
-- [The Definitive Guide to Agentic AI](https://yeasy.gitbook.io/agentic_ai_guide) · Explore agent architectures and collaboration in depth.
-- [Agent Harness Engineering Guide](https://yeasy.gitbook.io/harness_engineering_guide) · Learn how to implement memory subsystems and assemble context.
+- [Prompt Engineering Guide](https://baohua.ai/books/prompt_engineering_guide/en/) · Practice designing instructions, formats, and examples for individual interactions.
+- [Agentic AI Guide](https://baohua.ai/books/agentic_ai_guide/en/) · Explore agent architectures and collaboration in depth.
+- [Harness Engineering Guide](https://baohua.ai/books/harness_engineering_guide/en/) · Learn how to implement memory subsystems and assemble context.
 
 <details>
 
 <summary>More books in the series</summary>
 
-- [AI for Beginners](https://yeasy.gitbook.io/ai_beginner_guide) · Review the fundamentals of artificial intelligence.
-- [Claude Technical Guide](https://yeasy.gitbook.io/claude_guide) · Learn about MCP and tool use.
-- [The Definitive Guide to Language Model Security](https://yeasy.gitbook.io/ai_security_guide) · Consult the sections on prompt injection defenses and RAG security.
-- [Mastering OpenClaw](https://yeasy.gitbook.io/openclaw_guide) · Study context engineering practices in an open-source agent framework.
-- [Language Model Principles and Architectures](https://yeasy.gitbook.io/llm_internals) · Explore the principles and architectures of large language models in depth.
+- [AI for Beginners](https://baohua.ai/books/ai_beginner_guide/en/) · Review the fundamentals of artificial intelligence.
+- [Claude Technical Guide](https://baohua.ai/books/claude_guide/en/) · Learn about MCP and tool use.
+- [AI Security Guide](https://baohua.ai/books/ai_security_guide/en/) · Consult the sections on prompt injection defenses and RAG security.
+- [OpenClaw Guide](https://baohua.ai/books/openclaw_guide/en/) · Study context engineering practices in an open-source agent framework.
+- [LLM Internals](https://baohua.ai/books/llm_internals/en/) · Explore the principles and architectures of large language models in depth.
 
 </details>
 

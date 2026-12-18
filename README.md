@@ -66,19 +66,19 @@
 
 ## 延伸阅读
 
-- [大模型提示词工程指南](https://yeasy.gitbook.io/prompt_engineering_guide) · 练习单次交互的指令、格式和示例设计。
-- [智能体 AI 权威指南](https://yeasy.gitbook.io/agentic_ai_guide) · 深入学习智能体架构与协作。
-- [智能体 Harness 工程指南](https://yeasy.gitbook.io/harness_engineering_guide) · 了解记忆子系统与上下文组装的工程实现。
+- [大模型提示词工程指南](https://baohua.ai/books/prompt_engineering_guide/) · 练习单次交互的指令、格式和示例设计。
+- [智能体 AI 权威指南](https://baohua.ai/books/agentic_ai_guide/) · 深入学习智能体架构与协作。
+- [智能体 Harness 工程指南](https://baohua.ai/books/harness_engineering_guide/) · 了解记忆子系统与上下文组装的工程实现。
 
 <details>
 
 <summary>更多系列图书</summary>
 
-- [零基础学 AI](https://yeasy.gitbook.io/ai_beginner_guide) · 补充人工智能的基础概念。
-- [Claude 技术指南](https://yeasy.gitbook.io/claude_guide) · 学习 MCP 协议与工具使用。
-- [大模型安全权威指南](https://yeasy.gitbook.io/ai_security_guide) · 查阅提示注入防御和 RAG 安全。
-- [OpenClaw 从入门到精通](https://yeasy.gitbook.io/openclaw_guide) · 学习开源智能体框架中的上下文工程实践。
-- [大模型原理与架构](https://yeasy.gitbook.io/llm_internals) · 深入理解大语言模型的原理与架构。
+- [零基础学 AI](https://baohua.ai/books/ai_beginner_guide/) · 补充人工智能的基础概念。
+- [Claude 技术指南](https://baohua.ai/books/claude_guide/) · 学习 MCP 协议与工具使用。
+- [大模型安全权威指南](https://baohua.ai/books/ai_security_guide/) · 查阅提示注入防御和 RAG 安全。
+- [OpenClaw 入门到精通](https://baohua.ai/books/openclaw_guide/) · 学习开源智能体框架中的上下文工程实践。
+- [大模型原理与架构](https://baohua.ai/books/llm_internals/) · 深入理解大语言模型的原理与架构。
 
 </details>
 
