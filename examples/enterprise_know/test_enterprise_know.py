@@ -2,13 +2,16 @@ import json
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 import sys
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from enterprise_know import DEFAULT_DOC_DIR, HybridRetriever, evaluate, load_chunks, run_query
+from enterprise_know import (
+    DEFAULT_DOC_DIR, HybridRetriever, assemble_context, evaluate, load_chunks, run_query,
+)
 
 
 ROOT = Path(__file__).resolve().parent
@@ -17,6 +20,20 @@ ROOT = Path(__file__).resolve().parent
 class EnterpriseKnowTest(unittest.TestCase):
     def setUp(self):
         self.retriever = HybridRetriever(load_chunks(DEFAULT_DOC_DIR))
+
+    def test_context_budget_includes_separators(self):
+        hit = self.retriever.search("VPN 登录失败怎么办？", department="all")[0]
+        one = assemble_context([hit])
+        limit = 2 * len(one) + 2
+        self.assertEqual(assemble_context([hit, hit], limit), one + "\n\n" + one)
+        self.assertEqual(assemble_context([hit, hit], limit - 1), one)
+
+    def test_answer_uses_only_included_evidence(self):
+        with patch("enterprise_know.MAX_CONTEXT_CHARS", 1):
+            result = run_query("VPN 登录失败怎么办？")
+        self.assertTrue(result["results"])
+        self.assertEqual(result["context"], "")
+        self.assertNotIn("来源", result["answer"])
 
     def test_retrieves_hr_policy(self):
         results = self.retriever.search("差旅报销需要多久内提交？", department="all")

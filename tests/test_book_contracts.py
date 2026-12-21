@@ -161,6 +161,30 @@ class VolatileFactsTests(unittest.TestCase):
         self.assertIn("issues.extend(check_volatile_facts())", source)
 
 
+class ContextBudgetTests(unittest.TestCase):
+    def test_complete_prompt_fits_and_skipped_sources_are_excluded(self):
+        for root in (ROOT, ROOT / "en"):
+            with self.subTest(root=root):
+                text = (root / "14_practice/14.7_runnable_code_examples.md").read_text()
+                code = text.split("```python", 1)[1].split("```", 1)[0]
+                scope = {"__name__": __name__}
+                exec(code, scope)
+                assemble = scope["ContextAssembler"]
+                hit = scope["RetrievalResult"]
+                doc = scope["Document"]
+                short = hit(doc("a", "abc", {}), 0.5)
+                long = hit(doc("b", "x" * 120, {}), 0.9)
+                prompt, _ = assemble().assemble_context([short], "Q")
+                budget = len(prompt)
+                exact = assemble(budget).assemble_context([long, short], "Q")
+                self.assertEqual(exact, (prompt, [short]))
+                smaller, included = assemble(budget - 1).assemble_context([short], "Q")
+                self.assertLessEqual(len(smaller), budget - 1)
+                self.assertEqual(included, [])
+                with self.assertRaises(ValueError):
+                    assemble(1).assemble_context([], "Q")
+
+
 class LongHorizonContractTests(unittest.TestCase):
     def test_control_contract_has_all_six_fields(self):
         text = (ROOT / "10_advanced" / "10.8_long_horizon_tasks.md").read_text(encoding="utf-8").lower()

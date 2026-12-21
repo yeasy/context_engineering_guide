@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parent
 DEFAULT_DOC_DIR = ROOT / "sample_docs"
 DEFAULT_EVAL_SET = ROOT / "eval_set.jsonl"
 MIN_QUERY_TERM_COVERAGE = 0.25
+MAX_CONTEXT_CHARS = 900
 
 
 @dataclass(frozen=True)
@@ -218,21 +219,24 @@ def split_sentences(text: str) -> List[str]:
     ]
 
 
-def assemble_context(results: Sequence[RetrievalResult], max_chars: int = 900) -> str:
-    parts: List[str] = []
-    used_chars = 0
+def assemble_context(results: Sequence[RetrievalResult], max_chars: int = MAX_CONTEXT_CHARS) -> str:
+    return _pack_context(results, max_chars)[0]
 
+
+def _pack_context(results: Sequence[RetrievalResult], max_chars: int) -> tuple[str, List[RetrievalResult]]:
+    context = ""
+    included = []
     for result in results:
         snippet = (
             f"[{result.chunk.id} | {result.chunk.title} | {result.chunk.source}]\n"
             f"{result.chunk.content}"
         )
-        if used_chars + len(snippet) > max_chars:
-            continue
-        parts.append(snippet)
-        used_chars += len(snippet)
+        candidate = context + ("\n\n" if context else "") + snippet
+        if len(candidate) <= max_chars:
+            context = candidate
+            included.append(result)
 
-    return "\n\n".join(parts)
+    return context, included
 
 
 def answer_from_context(query: str, results: Sequence[RetrievalResult]) -> str:
@@ -270,11 +274,12 @@ def answer_from_context(query: str, results: Sequence[RetrievalResult]) -> str:
 def run_query(query: str, department: str = "all", top_k: int = 4) -> Dict[str, object]:
     retriever = HybridRetriever(load_chunks(DEFAULT_DOC_DIR))
     results = retriever.search(query, department=department, top_k=top_k)
+    context, included = _pack_context(results, MAX_CONTEXT_CHARS)
     return {
         "query": query,
         "department": department,
-        "answer": answer_from_context(query, results),
-        "context": assemble_context(results),
+        "answer": answer_from_context(query, included),
+        "context": context,
         "results": [
             {
                 "id": result.chunk.id,
