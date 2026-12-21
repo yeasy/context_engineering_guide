@@ -13,10 +13,10 @@ The healthcare, finance, law, and education examples illustrate how domain requi
 
 ### Key Takeaways
 
-1. **Healthcare: Correctness comes first**: Emphasize traceable citations, abstention when evidence is insufficient, and strict boundaries to prevent hallucinations.
-2. **Finance: Diverse data sources, formats, and timeliness**: Emphasize dynamic updates, conflict resolution, and auditability.
-3. **Law: Structure and logical dependencies**: The core techniques are clause-level chunking, cross-reference expansion, and structured review checklists.
-4. **Education: Memory and personalization**: Maintain student profiles and knowledge states over the long term and dynamically add them to the context as each task requires.
+1. **Healthcare: Filter by status and date first**: Prompts cannot undo the effect of a withdrawn lab result in the context. Answers must cite record IDs and state the search scope.
+2. **Finance: Align dates and scopes before comparing sources**: An audit report carries more authority but may predate company announcements. Treat unverified news only as a lead.
+3. **Law: Review clauses with their definitions**: Split by clause and include the full text of referenced clauses. Use a checklist to find missing clauses.
+4. **Education: Measure what students can do on their own**: Track mastery of each concept from answers given without hints. The assistant offers hints but does not reveal answers.
 5. **Cross-industry architecture: Environment and isolation are equally important**: Agents that perform long-running tasks often need a combination of file systems, task decomposition, and context compression. A larger context window alone is insufficient.
 
 ### Common Misconceptions

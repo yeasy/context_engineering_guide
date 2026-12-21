@@ -84,6 +84,24 @@
 - **Late Chunking**: Günther, M., Mohr, I., Williams, D. J., Wang, B., & Xiao, H. (2024). [Late Chunking: Contextual Chunk Embeddings Using Long-Context Embedding Models](https://arxiv.org/abs/2409.04701).
   - *解读：先用长上下文嵌入模型编码文档，再对片段池化，缓解先切块带来的上下文丢失。*
 
+- **MedAlign**: Fleming, S. L., et al. (2023). [MedAlign: A Clinician-Generated Dataset for Instruction Following with Electronic Medical Records](https://arxiv.org/abs/2308.14089).
+  - *解读：由临床医生编写并评审的病历指令评测，第十三章医疗案例的依据。*
+
+- **FinanceBench**: Islam, P., et al. (2023). [FinanceBench: A New Benchmark for Financial Question Answering](https://arxiv.org/abs/2311.11944).
+  - *解读：针对上市公司披露文件的开卷问答评测，附答案和证据原文。*
+
+- **CUAD**: Hendrycks, D., et al. (2021). [CUAD: An Expert-Annotated NLP Dataset for Legal Contract Review](https://arxiv.org/abs/2103.06268).
+  - *解读：法律专家标注的 510 份合同，覆盖 41 类条款。*
+
+- **Legal RAG Hallucinations**: Magesh, V., et al. (2024). [Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools](https://arxiv.org/abs/2405.20362).
+  - *解读：对商用法律检索工具的预注册评测，说明检索增强不能消除幻觉。*
+
+- **Generative AI and Learning**: Bastani, H., et al. (2025). [Generative AI without guardrails can harm learning: Evidence from high school mathematics](https://doi.org/10.1073/pnas.2422633122). PNAS.
+  - *解读：比较普通聊天界面与带防护的辅导助手，区分练习成绩与独立考试成绩。*
+
+- **Learning Styles**: Pashler, H., et al. (2008). [Learning Styles: Concepts and Evidence](https://doi.org/10.1111/j.1539-6053.2009.01038.x). Psychological Science in the Public Interest.
+  - *解读：综述认为，按学习风格匹配教学缺少充分证据。*
+
 ## 政策与治理
 
 - **北京智能体引领发展措施**: 北京市发展改革委等四部门. (2026). [北京市加快智能体引领发展若干措施](https://www.beijing.gov.cn/zhengce/zhengcefagui/202607/t20260723_4781085.html). 京发改〔2026〕1185 号.

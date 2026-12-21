@@ -1,6 +1,6 @@
 # Chapter 13 Industry Applications and Architecture Case Studies
 
-Applying context engineering in specialized fields often requires domain knowledge. The first four sections of this chapter examine practical cases in healthcare, finance, law, and education. The final section illustrates a fully autonomous agent architecture applicable across industries. Together, these examples show how to adapt context engineering strategies to industry requirements and system architectures.
+The hard part of an industry application is often deciding which material counts as evidence. Each of the first four sections takes one specific question from healthcare, finance, law, or education. It explains what belongs in the context, follows an example from sources to answer, and discusses acceptance criteria and failure modes. The case data is fictional, and cited evaluation results link to their sources. The final section presents a fully autonomous agent architecture that applies across industries.
 
 ## Chapter Contents
 

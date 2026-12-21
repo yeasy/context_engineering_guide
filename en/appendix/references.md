@@ -84,6 +84,24 @@ This appendix lists the academic papers and key technical reports cited in the b
 - **Late Chunking**: Günther, M., Mohr, I., Williams, D. J., Wang, B., & Xiao, H. (2024). [Late Chunking: Contextual Chunk Embeddings Using Long-Context Embedding Models](https://arxiv.org/abs/2409.04701).
   - *Commentary: Encodes a document with a long-context embedding model before pooling token representations for each chunk. This reduces the context loss that occurs when documents are split before encoding.*
 
+- **MedAlign**: Fleming, S. L., et al. (2023). [MedAlign: A Clinician-Generated Dataset for Instruction Following with Electronic Medical Records](https://arxiv.org/abs/2308.14089).
+  - *Commentary: An evaluation of medical record instructions written and reviewed by clinicians. Supports the healthcare case in Chapter 13.*
+
+- **FinanceBench**: Islam, P., et al. (2023). [FinanceBench: A New Benchmark for Financial Question Answering](https://arxiv.org/abs/2311.11944).
+  - *Commentary: An open-book benchmark on public company filings, with answers and evidence excerpts.*
+
+- **CUAD**: Hendrycks, D., et al. (2021). [CUAD: An Expert-Annotated NLP Dataset for Legal Contract Review](https://arxiv.org/abs/2103.06268).
+  - *Commentary: A set of 510 contracts annotated by legal experts across 41 clause categories.*
+
+- **Legal RAG Hallucinations**: Magesh, V., et al. (2024). [Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools](https://arxiv.org/abs/2405.20362).
+  - *Commentary: A preregistered evaluation of commercial legal research tools showing that retrieval does not eliminate hallucinations.*
+
+- **Generative AI and Learning**: Bastani, H., et al. (2025). [Generative AI without guardrails can harm learning: Evidence from high school mathematics](https://doi.org/10.1073/pnas.2422633122). PNAS.
+  - *Commentary: Compares a standard chat interface with a guarded tutor and separates practice grades from unassisted exam results.*
+
+- **Learning Styles**: Pashler, H., et al. (2008). [Learning Styles: Concepts and Evidence](https://doi.org/10.1111/j.1539-6053.2009.01038.x). Psychological Science in the Public Interest.
+  - *Commentary: This review finds no adequate evidence for matching instruction to learning styles.*
+
 ## Policy and Governance
 
 - **Beijing’s Measures for Agent-Led Development**: Beijing Municipal Commission of Development and Reform and three other agencies. (2026). [Measures to Accelerate Agent-Led Development in Beijing](https://www.beijing.gov.cn/zhengce/zhengcefagui/202607/t20260723_4781085.html). Jing Fa Gai [2026] No. 1185.
