@@ -686,6 +686,20 @@ class FrameworkMetricsTests(unittest.TestCase):
         for (_, output), _, source in self.examples:
             self.assertIn("# " + output.strip(), source)
 
+    def test_efficiency_numbers_in_the_prose_match_the_code(self):
+        for root in EDITIONS:
+            path = root / "03_framework/3.5_quantitative_evaluation.md"
+            source = python_blocks(path)[1]
+            scope, output = run([source], "__main__")
+            density, redundancy = re.findall(r"\d\.\d\d", output)
+            deduplicated = scope["context"].removesuffix(scope["evidence"])
+            self.assertNotEqual(deduplicated, scope["context"])
+            after = scope["information_density"](deduplicated, [scope["evidence"]])
+            prose = path.read_text(encoding="utf-8").split(source)[1]
+            paragraph = next(line for line in prose.splitlines() if density in line)
+            self.assertEqual(re.findall(r"\d\.\d\d", paragraph), [density, redundancy, f"{after:.2f}"])
+            self.assertEqual(scope["redundancy_ratio"](deduplicated), 0)
+
     def test_missed_documents_lower_recall_and_ndcg(self):
         for (scope, _), _, _ in self.examples:
             metrics = scope["rank_metrics"]
@@ -987,7 +1001,7 @@ class AdvancedTechniqueTests(unittest.TestCase):
 
     def test_insufficient_passages_lead_to_the_full_text(self):
         for scope in self.scopes("10.4_long_context.md"):
-            for refusal in ("UNANSWERABLE", " UNANSWERABLE. ", "UNANSWERABLE: no budget is given"):
+            for refusal in ("UNANSWERABLE", " Unanswerable. ", "UNANSWERABLE: no budget is given"):
                 def answer(replies, max_tokens=100):
                     ask = mock.Mock(side_effect=replies)
                     return scope["answer"]("q", "document", lambda q: ["p"], ask, lambda text: 50, max_tokens)
