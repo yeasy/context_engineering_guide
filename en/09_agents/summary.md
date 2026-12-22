@@ -1,66 +1,13 @@
 ## Chapter Summary
 
-Autonomous agents rely on context to track their work, share information, and learn from experience.
+**An agent’s context is working state that changes throughout a task. Keep in full what must be kept, keep only references to what can be fetched again, write to memory only what later tasks will need, and make every handoff and recovery traceable to its evidence.**
 
-### Key Concepts
+- **Architecture and layers (9.1)**: Divide context by update frequency into system, task, history, state, and interaction layers. Give each its own retention rule, and put stable content first.
+- **Single agents (9.2)**: When compressing history, keep records of failures and what is needed to retrieve the details again. Checkpoints let an interrupted task continue from its first unfinished step, but operations with side effects must be idempotent.
+- **Multiple agents (9.3)**: When delegating, state the objective, output format, sources, and boundaries. When returning, include evidence. If subtasks depend on one another, a single agent is usually more reliable.
+- **Memory (9.4)**: State is for resuming a task, and memory is for improving later ones. When consolidating memory, keep the original records and the conditions under which they apply, and isolate data by user.
+- **Advanced topics (9.5)**: Resolve information conflicts by authority first and time second. Treat a drift alert only as a reason to check. Fit tool results to a budget, and make sure snapshots can be restored exactly.
 
-| Concept | Definition |
-|------|------|
-| AI agent | An AI system that can autonomously plan and execute multistep tasks |
-| Working memory | The immediate context of an agent’s current task |
-| State tracking | Keeping track of task progress and the state of the environment |
-| Reflection module | A component that evaluates execution results to support self-correction and continuous learning |
-| Multi-agent system | A system of multiple agents that work together |
-| Context transfer | The flow and sharing of information between agents |
+Splitting work across agents and adding memory both bring new costs and new sources of error. Start with a single agent, and add a mechanism only when a specific problem calls for it.
 
-### Key Takeaways
-
-1. **Agent context is more complex** because it involves long-range dependencies, state management, and information from multiple sources.
-
-2. **Managing context for a single agent**:
-   - Organize information by priority.
-   - Track state explicitly.
-   - Compress execution history.
-   - Update plans dynamically.
-
-3. **Transferring context between agents**:
-   - Share only the information needed.
-   - Define clear interface abstractions.
-   - Manage shared state.
-   - Use the coordinator pattern.
-
-4. **Memory supports learning**:
-   - Use a multilevel memory system.
-   - Learn from experience.
-   - Coordinate memory and context.
-
-### Common Misconceptions
-
-- **Misconception 1**: Agents can remember their entire history.
-  **Correction**: Agents need to compress history and retain information selectively.
-
-- **Misconception 2**: Agents in a multi-agent system share their full context.
-  **Correction**: Keep sharing to a minimum to prevent context growth and interference.
-
-- **Misconception 3**: More memory is always better.
-  **Correction**: Manage capacity and maintain the quality of stored information.
-
-### Practical Recommendations
-
-1. **Design a clear state model**. Specify what information to track.
-
-2. **Implement context compression**. Long-running tasks require history compression.
-
-3. **Define agent interfaces**. Standardize the format for exchanging information.
-
-4. **Build a memory system**. Support learning across sessions.
-
-5. **Improve tracing**. Make complex workflows easier to debug.
-
-### Coming Up
-
-The next chapter applies these techniques to agentic RAG, Graph RAG, long contexts, multimodal inputs, and long-running tasks.
-
----
-
-> 📝 **Found an error or have a suggestion?** Submit an [issue](https://github.com/yeasy/context_engineering_guide/issues) or [pull request](https://github.com/yeasy/context_engineering_guide/pulls).
+**Next chapter**: [Chapter 10 Advanced Techniques and Architectures](../10_advanced/README.md)
