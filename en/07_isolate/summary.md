@@ -1,66 +1,15 @@
 ## Chapter Summary
 
-Structured sections, XML tags, and system prompts distinguish instructions from supporting material. Task isolation controls what each part of a system can see.
+**Structure helps the model tell content apart, while isolation determines what the model can see. Any restriction that must hold is enforced by the application, outside the model.**
 
-### Key Concepts
+- **Structured design (7.1)**: Divide content by type and source. Put stable content and long documents first and the current question last, which suits both the model's attention and the cache.
+- **Tags and instruction hierarchies (7.2)**: Tags mark boundaries, and external content must be escaped first. An instruction's authority comes from the message role. Tags are not a security boundary.
+- **System prompts (7.3)**: State the role, scope, and rules that can be checked. Keep the prompt unchanged to benefit from caching, leave out secrets, and retest after every change.
+- **Task isolation (7.4)**: Physical isolation and context partitioning hide tasks from one another, while logical isolation only reduces confusion. Pass conclusions and evidence between tasks in fixed fields.
+- **Case studies (7.5)**: Keep information that must not leak out of the context, check permissions in the tool, and pass only results between stages.
 
-| Concept | Definition |
-|------|------|
-| Structured context | Context organized according to a clear structure |
-| XML tags | XML-style tags that mark content boundaries |
-| System prompt | Core instructions that define the model’s basic behavior |
-| Instruction hierarchy | Organization of instructions into distinct levels |
-| Task isolation | Creation of a separate context for each task |
-
-### Key Takeaways
-
-1. **Structure helps models understand and use context more efficiently**:
-   - Define clear categories and boundaries.
-   - Organize content into layers.
-   - Make maintenance and debugging easier.
-
-2. **XML tags are effective tools for structuring context**:
-   - They provide clear boundaries and support nesting.
-   - Major models handle them well.
-   - Balance clarity against token cost.
-
-3. **The system prompt is the foundation of the context**:
-   - It defines identity, capabilities, and rules of conduct.
-   - It requires thorough testing.
-   - Keep it under version control.
-
-4. **Multiple tasks require appropriate isolation**:
-   - Prevent interference between tasks.
-   - Control information transfers.
-   - Share only what is necessary.
-
-### Common Misconceptions
-
-- **Misconception 1**: The more complex the structure, the better.
-  **Correction**: Structure should aid comprehension. Excessive complexity makes content harder to understand.
-
-- **Misconception 2**: Once you write a system prompt, you never need to change it.
-  **Correction**: System prompts require ongoing testing and iterative refinement.
-
-- **Misconception 3**: Multiple tasks can share the entire context.
-  **Correction**: Minimize sharing to avoid interference.
-
-### Practical Recommendations
-
-1. **Establish tagging conventions**: Use a consistent set of tags across the team.
-
-2. **Design for modularity**: Manage system prompts as separate modules.
-
-3. **Test thoroughly**: Pay particular attention to boundary cases and adversarial tests.
-
-4. **Use version control**: Track every change to prompts.
-
-5. **Monitor results**: Observe how structural changes affect performance.
-
-### Coming Up
-
-The four core strategies are writing, selecting, compressing, and isolating context. Part III, “Advanced Techniques and Architectures,” begins with tool calling and how it extends model capabilities.
+This completes the four strategies of writing, selection, compression, and isolation.
 
 ---
 
-> 📝 **Found an error or have a suggestion?** Submit an [Issue](https://github.com/yeasy/context_engineering_guide/issues) or [PR](https://github.com/yeasy/context_engineering_guide/pulls).
+**Next chapter**: [Chapter 8 Tool Calling and Extending Model Capabilities](../08_tools/README.md)
