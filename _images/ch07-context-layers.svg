@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="366" viewBox="0 0 720 366" id="ch07-context-layers" role="img" aria-labelledby="ch07-context-layers-title ch07-context-layers-desc">
+  <title id="ch07-context-layers-title">上下文的典型结构</title>
+  <desc id="ch07-context-layers-desc">上下文分四层，自上而下由稳定到多变。系统层包含角色定义、行为准则和核心约束，随版本更新；知识层包含参考文档、领域知识和事实数据，按需检索；任务层包含当前任务说明、输出要求和示例，按任务变化；交互层包含对话历史和用户输入，每轮对话都更新。</desc>
+  <style>
+    #ch07-context-layers { max-width: 100%; height: auto }
+    #ch07-context-layers text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #ch07-context-layers .c { text-anchor: middle }
+    #ch07-context-layers .r { text-anchor: end }
+    #ch07-context-layers .s { font-size: 13px }
+    #ch07-context-layers .g { font-size: 12px; fill: #525252 }
+    #ch07-context-layers .t { font-weight: bold }
+    #ch07-context-layers .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #ch07-context-layers .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #ch07-context-layers .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #ch07-context-layers .b { fill: #EDF5FF; stroke: #4589FF }
+    #ch07-context-layers .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #ch07-context-layers .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #ch07-context-layers .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #ch07-context-layers .d { stroke-dasharray: 4 3 }
+    #ch07-context-layers .er { stroke: #FA4D56 }
+    #ch07-context-layers .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="ch07-context-layers-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="ch07-context-layers-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="ch07-context-layers-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="366" fill="#FFFFFF"/>
+  <text class="g" x="76" y="24">层次</text>
+  <text class="g" x="198" y="24">内容</text>
+  <text class="g" x="562" y="24">更新频率</text>
+  <rect class="p" x="60" y="36" width="640" height="68" rx="6"/>
+  <text class="t" x="76" y="68">系统层</text>
+  <text class="g" x="76" y="87">System</text>
+  <rect class="n" x="198" y="48" width="108" height="44" rx="5"/>
+  <text class="c s" x="252" y="75">角色定义</text>
+  <rect class="n" x="316" y="48" width="108" height="44" rx="5"/>
+  <text class="c s" x="370" y="75">行为准则</text>
+  <rect class="n" x="434" y="48" width="108" height="44" rx="5"/>
+  <text class="c s" x="488" y="75">核心约束</text>
+  <text class="s" x="562" y="75">版本更新</text>
+  <rect class="p" x="60" y="116" width="640" height="68" rx="6"/>
+  <text class="t" x="76" y="148">知识层</text>
+  <text class="g" x="76" y="167">Knowledge</text>
+  <rect class="n" x="198" y="128" width="108" height="44" rx="5"/>
+  <text class="c s" x="252" y="155">参考文档</text>
+  <rect class="n" x="316" y="128" width="108" height="44" rx="5"/>
+  <text class="c s" x="370" y="155">领域知识</text>
+  <rect class="n" x="434" y="128" width="108" height="44" rx="5"/>
+  <text class="c s" x="488" y="155">事实数据</text>
+  <text class="s" x="562" y="155">按需检索</text>
+  <rect class="p" x="60" y="196" width="640" height="68" rx="6"/>
+  <text class="t" x="76" y="228">任务层</text>
+  <text class="g" x="76" y="247">Task</text>
+  <rect class="n" x="198" y="208" width="108" height="44" rx="5"/>
+  <text class="c s" x="252" y="235">当前任务说明</text>
+  <rect class="n" x="316" y="208" width="108" height="44" rx="5"/>
+  <text class="c s" x="370" y="235">输出要求</text>
+  <rect class="n" x="434" y="208" width="108" height="44" rx="5"/>
+  <text class="c s" x="488" y="235">示例</text>
+  <text class="s" x="562" y="235">按任务变化</text>
+  <rect class="p" x="60" y="276" width="640" height="68" rx="6"/>
+  <text class="t" x="76" y="308">交互层</text>
+  <text class="g" x="76" y="327">Interaction</text>
+  <rect class="n" x="198" y="288" width="108" height="44" rx="5"/>
+  <text class="c s" x="252" y="315">对话历史</text>
+  <rect class="n" x="316" y="288" width="108" height="44" rx="5"/>
+  <text class="c s" x="370" y="315">用户输入</text>
+  <text class="s" x="562" y="315">每轮对话</text>
+  <text class="c g" x="30" y="48">稳定</text>
+  <text class="c g" x="30" y="344">多变</text>
+  <path class="e" d="M30 58L30 328" marker-end="url(#ch07-context-layers-a)"/>
+</svg>

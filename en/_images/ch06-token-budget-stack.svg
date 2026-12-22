@@ -1,64 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
-  <title id="title">Allocating the token budget</title>
-  <desc id="desc">A sample allocation for the system prompt, retrieved material, conversation history, and output, with adjustments for different tasks.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="346" viewBox="0 0 720 346" id="ch06-token-budget-stack" role="img" aria-labelledby="ch06-token-budget-stack-title ch06-token-budget-stack-desc">
+  <title id="ch06-token-budget-stack-title">Starting token budget and how to adjust it</title>
+  <desc id="ch06-token-budget-stack-desc">Starting allocation: system prompt 10%, retrieved content 40%, conversation history 25%, and output reserve 25%. Typical ranges are 5–15%, 30–50%, 20–30%, and 15–25%. Knowledge-intensive tasks get more retrieved content and summarize history. Long conversations get more room for history and checkpoints and keep the system prompt fixed. Long-form writing gets a larger output reserve and compresses retrieved content again.</desc>
+  <style>
+    #ch06-token-budget-stack { max-width: 100%; height: auto }
+    #ch06-token-budget-stack text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #ch06-token-budget-stack .c { text-anchor: middle }
+    #ch06-token-budget-stack .r { text-anchor: end }
+    #ch06-token-budget-stack .s { font-size: 13px }
+    #ch06-token-budget-stack .g { font-size: 12px; fill: #525252 }
+    #ch06-token-budget-stack .t { font-weight: bold }
+    #ch06-token-budget-stack .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #ch06-token-budget-stack .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #ch06-token-budget-stack .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #ch06-token-budget-stack .b { fill: #EDF5FF; stroke: #4589FF }
+    #ch06-token-budget-stack .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #ch06-token-budget-stack .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #ch06-token-budget-stack .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #ch06-token-budget-stack .d { stroke-dasharray: 4 3 }
+    #ch06-token-budget-stack .er { stroke: #FA4D56 }
+    #ch06-token-budget-stack .eb { stroke: #4589FF }
+  </style>
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f9fbfd" />
-      <stop offset="100%" stop-color="#eef6f7" />
-    </linearGradient>
-    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#16324f" flood-opacity="0.12" />
-    </filter>
+    <marker id="ch06-token-budget-stack-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="ch06-token-budget-stack-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="ch06-token-budget-stack-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
   </defs>
-
-  <rect width="960" height="520" rx="28" fill="url(#bg)" />
-  <text x="56" y="62" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#16324f">Allocating the token budget</text>
-  <text x="56" y="92" font-family="Arial, sans-serif" font-size="15" fill="#486581">Reserve space for fixed content first. Divide the rest among retrieval, history, and output.</text>
-
-  <g filter="url(#shadow)">
-    <rect x="76" y="132" width="808" height="124" rx="22" fill="#ffffff" stroke="#d6e2ee" />
-    <text x="104" y="170" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#16324f">Sample allocation for the full context window</text>
-
-    <rect x="104" y="194" width="81" height="34" rx="10" fill="#264653" />
-    <rect x="185" y="194" width="323" height="34" rx="10" fill="#2a9d8f" />
-    <rect x="508" y="194" width="202" height="34" rx="10" fill="#e9c46a" />
-    <rect x="710" y="194" width="146" height="34" rx="10" fill="#e76f51" />
-
-    <text x="145" y="217" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#ffffff">System 10%</text>
-    <text x="347" y="217" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#ffffff">Retrieved material 40%</text>
-    <text x="609" y="217" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#3b2f16">History 25%</text>
-    <text x="783" y="217" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#ffffff">Output 25%</text>
-
-    <text x="104" y="244" font-family="Arial, sans-serif" font-size="13" fill="#627d98">Keep the prefix short and stable. Give more space to the content that matters most for answer quality.</text>
-  </g>
-
-  <g filter="url(#shadow)">
-    <rect x="76" y="286" width="248" height="160" rx="20" fill="#ffffff" stroke="#d6e2ee" />
-    <text x="100" y="324" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#16324f">Research tasks</text>
-    <text x="100" y="352" font-family="Arial, sans-serif" font-size="14" fill="#486581">Allow more room for evidence.</text>
-    <rect x="100" y="378" width="36" height="12" rx="6" fill="#2a9d8f" />
-    <text x="148" y="389" font-family="Arial, sans-serif" font-size="13" fill="#334e68">Retrieve more</text>
-    <rect x="100" y="408" width="36" height="12" rx="6" fill="#e9c46a" />
-    <text x="148" y="419" font-family="Arial, sans-serif" font-size="13" fill="#334e68">Summarize history</text>
-  </g>
-
-  <g filter="url(#shadow)">
-    <rect x="356" y="286" width="248" height="160" rx="20" fill="#ffffff" stroke="#d6e2ee" />
-    <text x="380" y="324" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#16324f">Multi-turn tasks</text>
-    <text x="380" y="352" font-family="Arial, sans-serif" font-size="14" fill="#486581">Keep history and checkpoints.</text>
-    <rect x="380" y="378" width="36" height="12" rx="6" fill="#e9c46a" />
-    <text x="428" y="389" font-family="Arial, sans-serif" font-size="13" fill="#334e68">Keep more history</text>
-    <rect x="380" y="408" width="36" height="12" rx="6" fill="#264653" />
-    <text x="428" y="419" font-family="Arial, sans-serif" font-size="13" fill="#334e68">Fix the prefix</text>
-  </g>
-
-  <g filter="url(#shadow)">
-    <rect x="636" y="286" width="248" height="160" rx="20" fill="#ffffff" stroke="#d6e2ee" />
-    <text x="660" y="324" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#16324f">Long-form writing</text>
-    <text x="660" y="352" font-family="Arial, sans-serif" font-size="14" fill="#486581">Trim background to fit the output.</text>
-    <rect x="660" y="378" width="36" height="12" rx="6" fill="#e76f51" />
-    <text x="708" y="389" font-family="Arial, sans-serif" font-size="13" fill="#334e68">Reserve more output</text>
-    <rect x="660" y="408" width="36" height="12" rx="6" fill="#2a9d8f" />
-    <text x="708" y="419" font-family="Arial, sans-serif" font-size="13" fill="#334e68">Condense evidence</text>
-  </g>
+  <rect width="720" height="346" fill="#FFFFFF"/>
+  <text class="c t" x="173.7" y="34">System prompt</text>
+  <rect class="m" x="147" y="48" width="53.4" height="46" rx="4"/>
+  <text class="c t" x="173.7" y="76">10%</text>
+  <text class="c g" x="173.7" y="114">5–15%</text>
+  <text class="c t" x="312.2" y="34">Retrieved content</text>
+  <rect class="m" x="202.4" y="48" width="219.6" height="46" rx="4"/>
+  <text class="c t" x="312.2" y="76">40%</text>
+  <text class="c g" x="312.2" y="114">30–50%</text>
+  <text class="c t" x="492.25" y="34">History</text>
+  <rect class="m" x="424" y="48" width="136.5" height="46" rx="4"/>
+  <text class="c t" x="492.25" y="76">25%</text>
+  <text class="c g" x="492.25" y="114">20–30%</text>
+  <text class="c t" x="630.75" y="34">Output reserve</text>
+  <rect class="m" x="562.5" y="48" width="136.5" height="46" rx="4"/>
+  <text class="c t" x="630.75" y="76">25%</text>
+  <text class="c g" x="630.75" y="114">15–25%</text>
+  <text x="20" y="76">Starting share</text>
+  <text class="g" x="20" y="114">Typical range</text>
+  <path class="e" style="stroke:#DDE1E6" d="M20 134H700"/>
+  <text class="g" x="20" y="160">Adjust by task</text>
+  <text x="20" y="190">Knowledge-</text>
+  <text x="20" y="208">intensive tasks</text>
+  <text class="c g" x="173.7" y="199">—</text>
+  <rect class="b" x="203.4" y="172" width="217.6" height="44" rx="4"/>
+  <text class="c t" x="312.2" y="199">More</text>
+  <rect class="n" x="425" y="172" width="134.5" height="44" rx="4"/>
+  <text class="c s" x="492.25" y="199">Summarize</text>
+  <text class="c g" x="630.75" y="199">—</text>
+  <text x="20" y="246">Long</text>
+  <text x="20" y="264">conversations</text>
+  <rect class="n" x="148" y="228" width="51.4" height="44" rx="4"/>
+  <text class="c s" x="173.7" y="255">Fixed</text>
+  <text class="c g" x="312.2" y="255">—</text>
+  <rect class="b" x="425" y="228" width="134.5" height="44" rx="4"/>
+  <text class="c t" x="492.25" y="246.5">More</text>
+  <text class="c s" x="492.25" y="263.5">with checkpoints</text>
+  <text class="c g" x="630.75" y="255">—</text>
+  <text x="20" y="302">Long-form</text>
+  <text x="20" y="320">writing</text>
+  <text class="c g" x="173.7" y="311">—</text>
+  <rect class="n" x="203.4" y="284" width="217.6" height="44" rx="4"/>
+  <text class="c s" x="312.2" y="311">Compress again</text>
+  <text class="c g" x="492.25" y="311">—</text>
+  <rect class="b" x="563.5" y="284" width="134.5" height="44" rx="4"/>
+  <text class="c t" x="630.75" y="311">More</text>
 </svg>

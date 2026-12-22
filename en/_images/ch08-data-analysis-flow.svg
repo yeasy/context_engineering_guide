@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="410" viewBox="0 0 720 410" id="ch08-data-analysis-flow" role="img" aria-labelledby="ch08-data-analysis-flow-title ch08-data-analysis-flow-desc">
+  <title id="ch08-data-analysis-flow-title">End-to-end data analysis workflow</title>
+  <desc id="ch08-data-analysis-flow-desc">After the user request, the model calls read_csv to learn about the data and receives column names, the row count, summary statistics, and a file reference. It then writes analysis code for run_python in the sandbox and receives monthly totals and a chart file reference. Finally it writes the response. The full CSV and the chart file stay outside the context, where the tools read and write them.</desc>
+  <style>
+    #ch08-data-analysis-flow { max-width: 100%; height: auto }
+    #ch08-data-analysis-flow text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #ch08-data-analysis-flow .c { text-anchor: middle }
+    #ch08-data-analysis-flow .r { text-anchor: end }
+    #ch08-data-analysis-flow .s { font-size: 13px }
+    #ch08-data-analysis-flow .g { font-size: 12px; fill: #525252 }
+    #ch08-data-analysis-flow .t { font-weight: bold }
+    #ch08-data-analysis-flow .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #ch08-data-analysis-flow .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #ch08-data-analysis-flow .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #ch08-data-analysis-flow .b { fill: #EDF5FF; stroke: #4589FF }
+    #ch08-data-analysis-flow .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #ch08-data-analysis-flow .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #ch08-data-analysis-flow .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #ch08-data-analysis-flow .d { stroke-dasharray: 4 3 }
+    #ch08-data-analysis-flow .er { stroke: #FA4D56 }
+    #ch08-data-analysis-flow .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="ch08-data-analysis-flow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="ch08-data-analysis-flow-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="ch08-data-analysis-flow-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="410" fill="#FFFFFF"/>
+  <rect class="p" x="8" y="8" width="704" height="104" rx="6"/>
+  <text class="t" x="22" y="30">Model</text>
+  <text class="g" x="70" y="30">The context holds only requests, code, totals, and file references</text>
+  <rect class="n" x="20" y="50" width="92" height="44" rx="22"/>
+  <text class="c" x="66" y="77">Request</text>
+  <rect class="n" x="132" y="49" width="116" height="46" rx="5"/>
+  <text class="c" x="190" y="68.5">Understand</text>
+  <text class="c" x="190" y="85.5">the data</text>
+  <rect class="n" x="348" y="49" width="128" height="46" rx="5"/>
+  <text class="c" x="412" y="68.5">Write the</text>
+  <text class="c" x="412" y="85.5">analysis code</text>
+  <rect class="n" x="580" y="49" width="120" height="46" rx="23"/>
+  <text class="c" x="640" y="67.5">Write the</text>
+  <text class="c" x="640" y="86.5">response</text>
+  <path class="e" d="M112 72L131 72" marker-end="url(#ch08-data-analysis-flow-a)"/>
+  <rect class="p" x="8" y="204" width="704" height="198" rx="6"/>
+  <text class="t" x="22" y="342">Tools and files</text>
+  <text class="g" x="22" y="364">Full data and the chart</text>
+  <text class="g" x="22" y="381">stay outside the context</text>
+  <rect class="n" x="236" y="231" width="120" height="46" rx="5"/>
+  <text class="c" x="296" y="259">read_csv</text>
+  <rect class="n" x="482" y="231" width="124" height="46" rx="5"/>
+  <text class="c" x="544" y="250.5">run_python</text>
+  <text class="c" x="544" y="267.5">sandbox</text>
+  <path class="e" d="M190 95L190 248Q190 254 196 254L235 254" marker-end="url(#ch08-data-analysis-flow-a)"/>
+  <rect x="173.2" y="148.5" width="33.6" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="190" y="162.5">Call</text>
+  <path class="e" d="M356 254L378 254Q384 254 384 248L384 96" marker-end="url(#ch08-data-analysis-flow-a)"/>
+  <rect x="317.6" y="131.5" width="116.8" height="53" fill="#FFFFFF"/>
+  <text class="c s" x="376" y="145.5">Column names,</text>
+  <text class="c s" x="376" y="162.5">row count, stats,</text>
+  <text class="c s" x="376" y="179.5">file reference</text>
+  <path class="e" d="M450 95L450 248Q450 254 456 254L481 254" marker-end="url(#ch08-data-analysis-flow-a)"/>
+  <rect x="433.2" y="148.5" width="33.6" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="450" y="162.5">Code</text>
+  <path class="e" d="M606 254L634 254Q640 254 640 248L640 96" marker-end="url(#ch08-data-analysis-flow-a)"/>
+  <rect x="572" y="140" width="136" height="36" fill="#FFFFFF"/>
+  <text class="c s" x="640" y="154">Monthly totals,</text>
+  <text class="c s" x="640" y="171">chart file reference</text>
+  <path class="n" d="M231 336A65 9 0 0 1 361 336V376A65 9 0 0 1 231 376Z"/>
+  <path class="n" style="fill:none" d="M231 336A65 9 0 0 0 361 336"/>
+  <text class="c" x="296" y="367">Uploaded CSV</text>
+  <path class="n" d="M553 336A59 9 0 0 1 671 336V376A59 9 0 0 1 553 376Z"/>
+  <path class="n" style="fill:none" d="M553 336A59 9 0 0 0 671 336"/>
+  <text class="c" x="612" y="367">Chart file</text>
+  <path class="e" d="M296 327L296 278" marker-end="url(#ch08-data-analysis-flow-a)"/>
+  <rect x="279.2" y="292.5" width="33.6" height="19" fill="#F7F8FA"/>
+  <text class="c s" x="296" y="306.5">Read</text>
+  <path class="e" d="M361 356L510 356Q516 356 516 350L516 278" marker-end="url(#ch08-data-analysis-flow-a)"/>
+  <rect x="391.2" y="346.5" width="97.6" height="19" fill="#F7F8FA"/>
+  <text class="c s" x="440" y="360.5">Read full data</text>
+  <path class="e" d="M588 277L588 329" marker-end="url(#ch08-data-analysis-flow-a)"/>
+  <rect x="568" y="292.5" width="40" height="19" fill="#F7F8FA"/>
+  <text class="c s" x="588" y="306.5">Write</text>
+</svg>

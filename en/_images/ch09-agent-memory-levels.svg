@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="290" viewBox="0 0 720 290" id="ch09-agent-memory-levels" role="img" aria-labelledby="ch09-agent-memory-levels-title ch09-agent-memory-levels-desc">
+  <title id="ch09-agent-memory-levels-title">Agent memory hierarchy</title>
+  <desc id="ch09-agent-memory-levels-desc">Immediate memory is the current context window. It is compressed into session memory, the full history of this session, and then distilled into persistent memory, the external storage across sessions. Persistent memory is retrieved back into immediate memory. If a distilled conclusion turns out to be wrong, it is checked against the original records in session memory. From left to right, information lasts longer and becomes more condensed.</desc>
+  <style>
+    #ch09-agent-memory-levels { max-width: 100%; height: auto }
+    #ch09-agent-memory-levels text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #ch09-agent-memory-levels .c { text-anchor: middle }
+    #ch09-agent-memory-levels .r { text-anchor: end }
+    #ch09-agent-memory-levels .s { font-size: 13px }
+    #ch09-agent-memory-levels .g { font-size: 12px; fill: #525252 }
+    #ch09-agent-memory-levels .t { font-weight: bold }
+    #ch09-agent-memory-levels .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #ch09-agent-memory-levels .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #ch09-agent-memory-levels .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #ch09-agent-memory-levels .b { fill: #EDF5FF; stroke: #4589FF }
+    #ch09-agent-memory-levels .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #ch09-agent-memory-levels .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #ch09-agent-memory-levels .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #ch09-agent-memory-levels .d { stroke-dasharray: 4 3 }
+    #ch09-agent-memory-levels .er { stroke: #FA4D56 }
+    #ch09-agent-memory-levels .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="ch09-agent-memory-levels-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="ch09-agent-memory-levels-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="ch09-agent-memory-levels-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="290" fill="#FFFFFF"/>
+  <rect class="n" x="24" y="80" width="176" height="64" rx="5"/>
+  <text class="c t" x="112" y="107">Immediate memory</text>
+  <text class="c g" x="112" y="127">Current context window</text>
+  <rect class="n" x="272" y="80" width="176" height="64" rx="5"/>
+  <text class="c t" x="360" y="107">Session memory</text>
+  <text class="c g" x="360" y="127">Full history of this session</text>
+  <rect class="n" x="520" y="80" width="176" height="64" rx="5"/>
+  <text class="c t" x="608" y="107">Persistent memory</text>
+  <text class="c g" x="608" y="127">External, across sessions</text>
+  <path class="e" d="M200 112L271 112" marker-end="url(#ch09-agent-memory-levels-a)"/>
+  <text class="c s" x="232.5" y="100">Compress</text>
+  <path class="e" d="M448 112L519 112" marker-end="url(#ch09-agent-memory-levels-a)"/>
+  <text class="c s" x="480.5" y="100">Distill</text>
+  <path class="e d" d="M608 80L608 42Q608 36 602 36L366 36Q360 36 360 42L360 79" marker-end="url(#ch09-agent-memory-levels-a)"/>
+  <rect x="390.4" y="18" width="187.2" height="36" fill="#FFFFFF"/>
+  <text class="c s" x="484" y="32">Check a wrong conclusion</text>
+  <text class="c s" x="484" y="49">against the original records</text>
+  <path class="e" d="M608 144L608 190Q608 196 602 196L118 196Q112 196 112 190L112 145" marker-end="url(#ch09-agent-memory-levels-a)"/>
+  <rect x="330.4" y="186.5" width="59.2" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="360" y="200.5">Retrieve</text>
+  <path class="e" d="M24 246L696 246" marker-end="url(#ch09-agent-memory-levels-a)"/>
+  <text class="g" x="24" y="270">Shorter-lived, detailed</text>
+  <text class="r g" x="696" y="270">Longer-lived, condensed</text>
+</svg>

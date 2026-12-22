@@ -1,64 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
-  <title id="title">Token 预算堆叠图</title>
-  <desc id="desc">展示系统提示词、知识检索、对话历史和输出预留在上下文预算中的典型占比与动态调整方向。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="346" viewBox="0 0 720 346" id="ch06-token-budget-stack" role="img" aria-labelledby="ch06-token-budget-stack-title ch06-token-budget-stack-desc">
+  <title id="ch06-token-budget-stack-title">Token 预算的起始分配与调整方向</title>
+  <desc id="ch06-token-budget-stack-desc">起始分配：系统提示词 10%，知识/检索内容 40%，对话历史 25%，输出预留 25%。典型范围依次为 5–15%、30–50%、20–30% 和 15–25%。知识密集任务增加检索内容，历史改为摘要；多轮对话增加历史与检查点空间，系统提示词保持不变；长文生成增加输出预留，检索内容二次压缩。</desc>
+  <style>
+    #ch06-token-budget-stack { max-width: 100%; height: auto }
+    #ch06-token-budget-stack text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #ch06-token-budget-stack .c { text-anchor: middle }
+    #ch06-token-budget-stack .r { text-anchor: end }
+    #ch06-token-budget-stack .s { font-size: 13px }
+    #ch06-token-budget-stack .g { font-size: 12px; fill: #525252 }
+    #ch06-token-budget-stack .t { font-weight: bold }
+    #ch06-token-budget-stack .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #ch06-token-budget-stack .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #ch06-token-budget-stack .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #ch06-token-budget-stack .b { fill: #EDF5FF; stroke: #4589FF }
+    #ch06-token-budget-stack .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #ch06-token-budget-stack .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #ch06-token-budget-stack .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #ch06-token-budget-stack .d { stroke-dasharray: 4 3 }
+    #ch06-token-budget-stack .er { stroke: #FA4D56 }
+    #ch06-token-budget-stack .eb { stroke: #4589FF }
+  </style>
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f9fbfd" />
-      <stop offset="100%" stop-color="#eef6f7" />
-    </linearGradient>
-    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#16324f" flood-opacity="0.12" />
-    </filter>
+    <marker id="ch06-token-budget-stack-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="ch06-token-budget-stack-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="ch06-token-budget-stack-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
   </defs>
-
-  <rect width="960" height="520" rx="28" fill="url(#bg)" />
-  <text x="56" y="62" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="28" font-weight="700" fill="#16324f">Token 预算堆叠图</text>
-  <text x="56" y="92" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="15" fill="#486581">先给稳定部分预留固定预算，再把动态空间留给检索、历史和输出。</text>
-
-  <g filter="url(#shadow)">
-    <rect x="76" y="132" width="808" height="124" rx="22" fill="#ffffff" stroke="#d6e2ee" />
-    <text x="104" y="170" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="18" font-weight="700" fill="#16324f">典型起始分配（100% 上下文预算）</text>
-
-    <rect x="104" y="194" width="81" height="34" rx="10" fill="#264653" />
-    <rect x="185" y="194" width="323" height="34" rx="10" fill="#2a9d8f" />
-    <rect x="508" y="194" width="202" height="34" rx="10" fill="#e9c46a" />
-    <rect x="710" y="194" width="146" height="34" rx="10" fill="#e76f51" />
-
-    <text x="145" y="217" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#ffffff">系统提示词 10%</text>
-    <text x="347" y="217" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#ffffff">知识/检索内容 40%</text>
-    <text x="609" y="217" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#3b2f16">对话历史 25%</text>
-    <text x="783" y="217" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#ffffff">输出预留 25%</text>
-
-    <text x="104" y="244" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#627d98">原则：稳定前缀尽量短且固定，波动预算优先给最影响结果质量的部分。</text>
-  </g>
-
-  <g filter="url(#shadow)">
-    <rect x="76" y="286" width="248" height="160" rx="20" fill="#ffffff" stroke="#d6e2ee" />
-    <text x="100" y="324" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="18" font-weight="700" fill="#16324f">知识密集任务</text>
-    <text x="100" y="352" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" fill="#486581">把预算更多分给检索与证据。</text>
-    <rect x="100" y="378" width="36" height="12" rx="6" fill="#2a9d8f" />
-    <text x="148" y="389" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#334e68">检索预算上调</text>
-    <rect x="100" y="408" width="36" height="12" rx="6" fill="#e9c46a" />
-    <text x="148" y="419" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#334e68">历史摘要化</text>
-  </g>
-
-  <g filter="url(#shadow)">
-    <rect x="356" y="286" width="248" height="160" rx="20" fill="#ffffff" stroke="#d6e2ee" />
-    <text x="380" y="324" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="18" font-weight="700" fill="#16324f">多轮协作任务</text>
-    <text x="380" y="352" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" fill="#486581">增加历史与检查点空间。</text>
-    <rect x="380" y="378" width="36" height="12" rx="6" fill="#e9c46a" />
-    <text x="428" y="389" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#334e68">历史预算上调</text>
-    <rect x="380" y="408" width="36" height="12" rx="6" fill="#264653" />
-    <text x="428" y="419" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#334e68">系统前缀保持冻结</text>
-  </g>
-
-  <g filter="url(#shadow)">
-    <rect x="636" y="286" width="248" height="160" rx="20" fill="#ffffff" stroke="#d6e2ee" />
-    <text x="660" y="324" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="18" font-weight="700" fill="#16324f">长文生成任务</text>
-    <text x="660" y="352" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" fill="#486581">宁可少放背景，也要留足输出空间。</text>
-    <rect x="660" y="378" width="36" height="12" rx="6" fill="#e76f51" />
-    <text x="708" y="389" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#334e68">输出预留上调</text>
-    <rect x="660" y="408" width="36" height="12" rx="6" fill="#2a9d8f" />
-    <text x="708" y="419" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#334e68">检索内容二次压缩</text>
-  </g>
+  <rect width="720" height="346" fill="#FFFFFF"/>
+  <text class="c t" x="173.7" y="34">系统提示词</text>
+  <rect class="m" x="147" y="48" width="53.4" height="46" rx="4"/>
+  <text class="c t" x="173.7" y="76">10%</text>
+  <text class="c g" x="173.7" y="114">5–15%</text>
+  <text class="c t" x="312.2" y="34">知识/检索内容</text>
+  <rect class="m" x="202.4" y="48" width="219.6" height="46" rx="4"/>
+  <text class="c t" x="312.2" y="76">40%</text>
+  <text class="c g" x="312.2" y="114">30–50%</text>
+  <text class="c t" x="492.25" y="34">对话历史</text>
+  <rect class="m" x="424" y="48" width="136.5" height="46" rx="4"/>
+  <text class="c t" x="492.25" y="76">25%</text>
+  <text class="c g" x="492.25" y="114">20–30%</text>
+  <text class="c t" x="630.75" y="34">输出预留</text>
+  <rect class="m" x="562.5" y="48" width="136.5" height="46" rx="4"/>
+  <text class="c t" x="630.75" y="76">25%</text>
+  <text class="c g" x="630.75" y="114">15–25%</text>
+  <text x="20" y="76">起始分配</text>
+  <text class="g" x="20" y="114">典型范围</text>
+  <path class="e" style="stroke:#DDE1E6" d="M20 134H700"/>
+  <text class="g" x="20" y="160">按任务调整</text>
+  <text x="20" y="199">知识密集任务</text>
+  <text class="c g" x="173.7" y="199">—</text>
+  <rect class="b" x="203.4" y="172" width="217.6" height="44" rx="4"/>
+  <text class="c t" x="312.2" y="199">增加</text>
+  <rect class="n" x="425" y="172" width="134.5" height="44" rx="4"/>
+  <text class="c s" x="492.25" y="199">改为摘要</text>
+  <text class="c g" x="630.75" y="199">—</text>
+  <text x="20" y="255">多轮对话</text>
+  <rect class="n" x="148" y="228" width="51.4" height="44" rx="4"/>
+  <text class="c s" x="173.7" y="255">不变</text>
+  <text class="c g" x="312.2" y="255">—</text>
+  <rect class="b" x="425" y="228" width="134.5" height="44" rx="4"/>
+  <text class="c t" x="492.25" y="246.5">增加</text>
+  <text class="c s" x="492.25" y="263.5">含检查点空间</text>
+  <text class="c g" x="630.75" y="255">—</text>
+  <text x="20" y="311">长文生成</text>
+  <text class="c g" x="173.7" y="311">—</text>
+  <rect class="n" x="203.4" y="284" width="217.6" height="44" rx="4"/>
+  <text class="c s" x="312.2" y="311">二次压缩</text>
+  <text class="c g" x="492.25" y="311">—</text>
+  <rect class="b" x="563.5" y="284" width="134.5" height="44" rx="4"/>
+  <text class="c t" x="630.75" y="311">增加</text>
 </svg>

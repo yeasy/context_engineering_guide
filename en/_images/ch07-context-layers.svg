@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="366" viewBox="0 0 720 366" id="ch07-context-layers" role="img" aria-labelledby="ch07-context-layers-title ch07-context-layers-desc">
+  <title id="ch07-context-layers-title">A typical context structure</title>
+  <desc id="ch07-context-layers-desc">Context has four layers, from stable at the top to changing at the bottom. The system layer holds the role, rules of conduct, and core constraints, and changes with each version. The knowledge layer holds reference documents, domain knowledge, and factual data, retrieved as needed. The task layer holds the current task, output requirements, and examples, and varies by task. The interaction layer holds conversation history and user input, and changes every turn.</desc>
+  <style>
+    #ch07-context-layers { max-width: 100%; height: auto }
+    #ch07-context-layers text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #ch07-context-layers .c { text-anchor: middle }
+    #ch07-context-layers .r { text-anchor: end }
+    #ch07-context-layers .s { font-size: 13px }
+    #ch07-context-layers .g { font-size: 12px; fill: #525252 }
+    #ch07-context-layers .t { font-weight: bold }
+    #ch07-context-layers .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #ch07-context-layers .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #ch07-context-layers .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #ch07-context-layers .b { fill: #EDF5FF; stroke: #4589FF }
+    #ch07-context-layers .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #ch07-context-layers .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #ch07-context-layers .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #ch07-context-layers .d { stroke-dasharray: 4 3 }
+    #ch07-context-layers .er { stroke: #FA4D56 }
+    #ch07-context-layers .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="ch07-context-layers-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="ch07-context-layers-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="ch07-context-layers-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="366" fill="#FFFFFF"/>
+  <text class="g" x="76" y="24">Layer</text>
+  <text class="g" x="198" y="24">Contents</text>
+  <text class="g" x="562" y="24">Update frequency</text>
+  <rect class="p" x="60" y="36" width="640" height="68" rx="6"/>
+  <text class="t" x="76" y="75">System</text>
+  <rect class="n" x="198" y="48" width="108" height="44" rx="5"/>
+  <text class="c s" x="252" y="75">Role</text>
+  <rect class="n" x="316" y="48" width="108" height="44" rx="5"/>
+  <text class="c s" x="370" y="66.5">Rules of</text>
+  <text class="c s" x="370" y="83.5">conduct</text>
+  <rect class="n" x="434" y="48" width="108" height="44" rx="5"/>
+  <text class="c s" x="488" y="66.5">Core</text>
+  <text class="c s" x="488" y="83.5">constraints</text>
+  <text class="s" x="562" y="75">With each version</text>
+  <rect class="p" x="60" y="116" width="640" height="68" rx="6"/>
+  <text class="t" x="76" y="155">Knowledge</text>
+  <rect class="n" x="198" y="128" width="108" height="44" rx="5"/>
+  <text class="c s" x="252" y="146.5">Reference</text>
+  <text class="c s" x="252" y="163.5">documents</text>
+  <rect class="n" x="316" y="128" width="108" height="44" rx="5"/>
+  <text class="c s" x="370" y="146.5">Domain</text>
+  <text class="c s" x="370" y="163.5">knowledge</text>
+  <rect class="n" x="434" y="128" width="108" height="44" rx="5"/>
+  <text class="c s" x="488" y="146.5">Factual</text>
+  <text class="c s" x="488" y="163.5">data</text>
+  <text class="s" x="562" y="155">Retrieved as needed</text>
+  <rect class="p" x="60" y="196" width="640" height="68" rx="6"/>
+  <text class="t" x="76" y="235">Task</text>
+  <rect class="n" x="198" y="208" width="108" height="44" rx="5"/>
+  <text class="c s" x="252" y="226.5">Current</text>
+  <text class="c s" x="252" y="243.5">task</text>
+  <rect class="n" x="316" y="208" width="108" height="44" rx="5"/>
+  <text class="c s" x="370" y="226.5">Output</text>
+  <text class="c s" x="370" y="243.5">requirements</text>
+  <rect class="n" x="434" y="208" width="108" height="44" rx="5"/>
+  <text class="c s" x="488" y="235">Examples</text>
+  <text class="s" x="562" y="235">Varies by task</text>
+  <rect class="p" x="60" y="276" width="640" height="68" rx="6"/>
+  <text class="t" x="76" y="315">Interaction</text>
+  <rect class="n" x="198" y="288" width="108" height="44" rx="5"/>
+  <text class="c s" x="252" y="306.5">Conversation</text>
+  <text class="c s" x="252" y="323.5">history</text>
+  <rect class="n" x="316" y="288" width="108" height="44" rx="5"/>
+  <text class="c s" x="370" y="306.5">User</text>
+  <text class="c s" x="370" y="323.5">input</text>
+  <text class="s" x="562" y="315">Every turn</text>
+  <text class="c g" x="30" y="48">Stable</text>
+  <text class="c g" x="30" y="344">Volatile</text>
+  <path class="e" d="M30 58L30 328" marker-end="url(#ch07-context-layers-a)"/>
+</svg>

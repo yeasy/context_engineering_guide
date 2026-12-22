@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330" id="ch09-subagent-context" role="img" aria-labelledby="ch09-subagent-context-title ch09-subagent-context-desc">
+  <title id="ch09-subagent-context-title">子智能体上下文隔离</title>
+  <desc id="ch09-subagent-context-desc">主智能体的上下文只有任务目标、计划和各项结论。它委派子智能体 A 查找日志中的异常，A 的上下文容纳完整日志，返回 3 个异常及日志行号；委派子智能体 B 分析查询性能，B 的上下文容纳相关代码和执行计划，返回 2 处瓶颈及文件位置。搜索和工具结果留在子智能体的上下文中。</desc>
+  <style>
+    #ch09-subagent-context { max-width: 100%; height: auto }
+    #ch09-subagent-context text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #ch09-subagent-context .c { text-anchor: middle }
+    #ch09-subagent-context .r { text-anchor: end }
+    #ch09-subagent-context .s { font-size: 13px }
+    #ch09-subagent-context .g { font-size: 12px; fill: #525252 }
+    #ch09-subagent-context .t { font-weight: bold }
+    #ch09-subagent-context .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #ch09-subagent-context .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #ch09-subagent-context .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #ch09-subagent-context .b { fill: #EDF5FF; stroke: #4589FF }
+    #ch09-subagent-context .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #ch09-subagent-context .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #ch09-subagent-context .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #ch09-subagent-context .d { stroke-dasharray: 4 3 }
+    #ch09-subagent-context .er { stroke: #FA4D56 }
+    #ch09-subagent-context .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="ch09-subagent-context-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="ch09-subagent-context-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="ch09-subagent-context-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="330" fill="#FFFFFF"/>
+  <rect class="p" x="12" y="12" width="182" height="306" rx="6"/>
+  <text class="c t" x="103" y="40">主智能体的上下文</text>
+  <rect class="n" x="32" y="70" width="142" height="48" rx="5"/>
+  <text class="c" x="103" y="99">任务目标</text>
+  <rect class="n" x="32" y="148" width="142" height="48" rx="5"/>
+  <text class="c" x="103" y="177">计划</text>
+  <rect class="n" x="32" y="226" width="142" height="48" rx="5"/>
+  <text class="c" x="103" y="255">各项结论</text>
+  <rect class="p" x="444" y="12" width="264" height="148" rx="6"/>
+  <text class="c t" x="576" y="39">子智能体 A 的上下文</text>
+  <rect class="n" x="462" y="56" width="228" height="40" rx="5"/>
+  <text class="c s" x="576" y="81">完整日志</text>
+  <rect class="n d" x="462" y="106" width="228" height="40" rx="5"/>
+  <text class="c s" x="576" y="131">搜索和工具结果，不返回</text>
+  <path class="e" d="M194 60L443 60" marker-end="url(#ch09-subagent-context-a)"/>
+  <path class="e" d="M444 124L195 124" marker-end="url(#ch09-subagent-context-a)"/>
+  <text class="c t s" x="319" y="52">委派</text>
+  <text class="c s" x="319" y="79">查找日志中的异常</text>
+  <text class="c t s" x="319" y="116">返回</text>
+  <text class="c s" x="319" y="143">3 个异常及日志行号</text>
+  <rect class="p" x="444" y="170" width="264" height="148" rx="6"/>
+  <text class="c t" x="576" y="197">子智能体 B 的上下文</text>
+  <rect class="n" x="462" y="214" width="228" height="40" rx="5"/>
+  <text class="c s" x="576" y="239">相关代码和执行计划</text>
+  <rect class="n d" x="462" y="264" width="228" height="40" rx="5"/>
+  <text class="c s" x="576" y="289">搜索和工具结果，不返回</text>
+  <path class="e" d="M194 218L443 218" marker-end="url(#ch09-subagent-context-a)"/>
+  <path class="e" d="M444 282L195 282" marker-end="url(#ch09-subagent-context-a)"/>
+  <text class="c t s" x="319" y="210">委派</text>
+  <text class="c s" x="319" y="237">分析查询性能</text>
+  <text class="c t s" x="319" y="274">返回</text>
+  <text class="c s" x="319" y="301">2 处瓶颈及文件位置</text>
+</svg>

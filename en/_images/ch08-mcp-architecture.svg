@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="316" viewBox="0 0 720 316" id="ch08-mcp-architecture" role="img" aria-labelledby="ch08-mcp-architecture-title ch08-mcp-architecture-desc">
+  <title id="ch08-mcp-architecture-title">MCP architecture</title>
+  <desc id="ch08-mcp-architecture-desc">The user works with the host, which is the AI application. The host handles authorization, context assembly, and approval, and contains MCP clients A and B. Client A connects over stdio to a local MCP server that reaches files and local tools. Client B connects over Streamable HTTP to a remote MCP server that reaches business APIs and databases. Each client connects to one server, and the servers cannot see one another.</desc>
+  <style>
+    #ch08-mcp-architecture { max-width: 100%; height: auto }
+    #ch08-mcp-architecture text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #ch08-mcp-architecture .c { text-anchor: middle }
+    #ch08-mcp-architecture .r { text-anchor: end }
+    #ch08-mcp-architecture .s { font-size: 13px }
+    #ch08-mcp-architecture .g { font-size: 12px; fill: #525252 }
+    #ch08-mcp-architecture .t { font-weight: bold }
+    #ch08-mcp-architecture .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #ch08-mcp-architecture .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #ch08-mcp-architecture .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #ch08-mcp-architecture .b { fill: #EDF5FF; stroke: #4589FF }
+    #ch08-mcp-architecture .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #ch08-mcp-architecture .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #ch08-mcp-architecture .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #ch08-mcp-architecture .d { stroke-dasharray: 4 3 }
+    #ch08-mcp-architecture .er { stroke: #FA4D56 }
+    #ch08-mcp-architecture .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="ch08-mcp-architecture-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="ch08-mcp-architecture-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="ch08-mcp-architecture-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="316" fill="#FFFFFF"/>
+  <rect class="n" x="10" y="58" width="72" height="44" rx="22"/>
+  <text class="c" x="46" y="85">User</text>
+  <rect class="p" x="104" y="12" width="216" height="292" rx="6"/>
+  <path class="e" d="M82 80L103 80" marker-end="url(#ch08-mcp-architecture-a)"/>
+  <text class="c t" x="212" y="36">Host (AI application)</text>
+  <rect class="n" x="120" y="57" width="184" height="46" rx="5"/>
+  <text class="c s" x="212" y="76.5">Authorization, approval,</text>
+  <text class="c s" x="212" y="93.5">context assembly</text>
+  <rect class="n" x="142" y="135" width="140" height="46" rx="5"/>
+  <text class="c t" x="212" y="163">MCP client A</text>
+  <rect class="n" x="468" y="135" width="132" height="46" rx="5"/>
+  <text class="c t s" x="534" y="163">Local MCP server</text>
+  <path class="e" d="M282 158L467 158" marker-end="url(#ch08-mcp-architecture-a)"/>
+  <rect x="368" y="148.5" width="40" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="388" y="162.5">stdio</text>
+  <rect class="n" x="620" y="135" width="88" height="46" rx="5"/>
+  <text class="c g" x="664" y="154.5">Files,</text>
+  <text class="c g" x="664" y="171.5">local tools</text>
+  <path class="e" d="M600 158L619 158" marker-end="url(#ch08-mcp-architecture-a)"/>
+  <rect class="n" x="142" y="231" width="140" height="46" rx="5"/>
+  <text class="c t" x="212" y="259">MCP client B</text>
+  <rect class="n" x="468" y="231" width="132" height="46" rx="5"/>
+  <text class="c t s" x="534" y="259">Remote MCP server</text>
+  <path class="e" d="M282 254L467 254" marker-end="url(#ch08-mcp-architecture-a)"/>
+  <rect x="328" y="244.5" width="120" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="388" y="258.5">Streamable HTTP</text>
+  <rect class="n" x="620" y="231" width="88" height="46" rx="5"/>
+  <text class="c g" x="664" y="250.5">Business APIs,</text>
+  <text class="c g" x="664" y="267.5">databases</text>
+  <path class="e" d="M600 254L619 254" marker-end="url(#ch08-mcp-architecture-a)"/>
+  <path class="e d" d="M468 206H708"/>
+  <rect x="488" y="196.5" width="200" height="19" fill="#FFFFFF"/>
+  <text class="c g" x="588" y="210.5">Servers cannot see one another</text>
+</svg>

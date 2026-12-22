@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" id="ch09-chain-of-agents" role="img" aria-labelledby="ch09-chain-of-agents-title ch09-chain-of-agents-desc">
+  <title id="ch09-chain-of-agents-title">Chain-of-Agents collaboration</title>
+  <desc id="ch09-chain-of-agents-desc">A long document is split into chunk 1, chunk 2, and so on to chunk n. Worker 1 reads chunk 1 and passes the evidence collected so far to worker 2, which reads chunk 2, updates the evidence, and passes it on. The last worker, worker n, passes the updated evidence to the manager, which generates the final answer. The chunks are processed in order.</desc>
+  <style>
+    #ch09-chain-of-agents { max-width: 100%; height: auto }
+    #ch09-chain-of-agents text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #ch09-chain-of-agents .c { text-anchor: middle }
+    #ch09-chain-of-agents .r { text-anchor: end }
+    #ch09-chain-of-agents .s { font-size: 13px }
+    #ch09-chain-of-agents .g { font-size: 12px; fill: #525252 }
+    #ch09-chain-of-agents .t { font-weight: bold }
+    #ch09-chain-of-agents .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #ch09-chain-of-agents .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #ch09-chain-of-agents .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #ch09-chain-of-agents .b { fill: #EDF5FF; stroke: #4589FF }
+    #ch09-chain-of-agents .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #ch09-chain-of-agents .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #ch09-chain-of-agents .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #ch09-chain-of-agents .d { stroke-dasharray: 4 3 }
+    #ch09-chain-of-agents .er { stroke: #FA4D56 }
+    #ch09-chain-of-agents .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="ch09-chain-of-agents-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="ch09-chain-of-agents-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="ch09-chain-of-agents-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="300" fill="#FFFFFF"/>
+  <text class="g" x="28" y="26">Long document</text>
+  <rect class="m" x="28" y="38" width="140" height="42" rx="4"/>
+  <text class="c" x="98" y="64">Chunk 1</text>
+  <rect class="m" x="198" y="38" width="140" height="42" rx="4"/>
+  <text class="c" x="268" y="64">Chunk 2</text>
+  <rect class="m" x="368" y="38" width="140" height="42" rx="4"/>
+  <text class="c" x="438" y="64">Chunk n</text>
+  <text class="c" x="353" y="64">…</text>
+  <path class="e" d="M98 80L98 140" marker-end="url(#ch09-chain-of-agents-a)"/>
+  <rect x="81.2" y="98.5" width="33.6" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="98" y="112.5">Read</text>
+  <rect class="n" x="52" y="141" width="92" height="50" rx="5"/>
+  <text class="c t" x="98" y="171">Worker 1</text>
+  <path class="e" d="M268 80L268 140" marker-end="url(#ch09-chain-of-agents-a)"/>
+  <rect x="251.2" y="98.5" width="33.6" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="268" y="112.5">Read</text>
+  <rect class="n" x="222" y="141" width="92" height="50" rx="5"/>
+  <text class="c t" x="268" y="171">Worker 2</text>
+  <path class="e" d="M438 80L438 140" marker-end="url(#ch09-chain-of-agents-a)"/>
+  <rect x="421.2" y="98.5" width="33.6" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="438" y="112.5">Read</text>
+  <rect class="n" x="392" y="141" width="92" height="50" rx="5"/>
+  <text class="c t" x="438" y="171">Worker n</text>
+  <rect class="n" x="568" y="141" width="108" height="50" rx="5"/>
+  <text class="c t" x="622" y="171">Manager</text>
+  <path class="e" d="M144 166L221 166" marker-end="url(#ch09-chain-of-agents-a)"/>
+  <text class="c g" x="182.5" y="137">Evidence</text>
+  <text class="c g" x="182.5" y="153">so far</text>
+  <path class="e d" d="M314 166L391 166" marker-end="url(#ch09-chain-of-agents-a)"/>
+  <text class="c g" x="352.5" y="137">Updated</text>
+  <text class="c g" x="352.5" y="153">evidence</text>
+  <path class="e" d="M484 166L567 166" marker-end="url(#ch09-chain-of-agents-a)"/>
+  <text class="c g" x="525.5" y="137">Updated</text>
+  <text class="c g" x="525.5" y="153">evidence</text>
+  <path class="e" d="M622 191L622 236" marker-end="url(#ch09-chain-of-agents-a)"/>
+  <rect class="n" x="562" y="237" width="120" height="46" rx="23"/>
+  <text class="c" x="622" y="265">Final answer</text>
+  <path class="e" d="M28 260L508 260" marker-end="url(#ch09-chain-of-agents-a)"/>
+  <rect x="158.4" y="250.5" width="219.2" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="268" y="264.5">In order: more chunks take longer</text>
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="350" viewBox="0 0 720 350" id="ch07-multi-agent-isolation" role="img" aria-labelledby="ch07-multi-agent-isolation-title ch07-multi-agent-isolation-desc">
+  <title id="ch07-multi-agent-isolation-title">Multi-agent isolation architecture</title>
+  <desc id="ch07-multi-agent-isolation-desc">The coordinator context holds the earlier conversation and the conclusions from each agent. The coordinator passes a goal, scope, and output format to agents A, B, and C. Each agent works in its own context. The full record of its work stays there, and only conclusions and evidence are returned. The agents cannot see one another’s contexts.</desc>
+  <style>
+    #ch07-multi-agent-isolation { max-width: 100%; height: auto }
+    #ch07-multi-agent-isolation text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #ch07-multi-agent-isolation .c { text-anchor: middle }
+    #ch07-multi-agent-isolation .r { text-anchor: end }
+    #ch07-multi-agent-isolation .s { font-size: 13px }
+    #ch07-multi-agent-isolation .g { font-size: 12px; fill: #525252 }
+    #ch07-multi-agent-isolation .t { font-weight: bold }
+    #ch07-multi-agent-isolation .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #ch07-multi-agent-isolation .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #ch07-multi-agent-isolation .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #ch07-multi-agent-isolation .b { fill: #EDF5FF; stroke: #4589FF }
+    #ch07-multi-agent-isolation .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #ch07-multi-agent-isolation .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #ch07-multi-agent-isolation .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #ch07-multi-agent-isolation .d { stroke-dasharray: 4 3 }
+    #ch07-multi-agent-isolation .er { stroke: #FA4D56 }
+    #ch07-multi-agent-isolation .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="ch07-multi-agent-isolation-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="ch07-multi-agent-isolation-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="ch07-multi-agent-isolation-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="350" fill="#FFFFFF"/>
+  <rect class="p" x="20" y="12" width="680" height="82" rx="6"/>
+  <text class="t" x="36" y="58">Coordinator context</text>
+  <rect class="n" x="245" y="30" width="170" height="46" rx="5"/>
+  <text class="c s" x="330" y="58">Earlier conversation</text>
+  <rect class="n" x="440" y="30" width="200" height="46" rx="5"/>
+  <text class="c s" x="540" y="58">Conclusions from each agent</text>
+  <rect class="p" x="20" y="190" width="212" height="112" rx="6"/>
+  <text class="c t" x="126" y="214">Agent A context</text>
+  <rect class="n d" x="36" y="235" width="180" height="50" rx="5"/>
+  <text class="c s" x="126" y="256.5">Full record of its work</text>
+  <text class="c g" x="126" y="273.5">not returned</text>
+  <path class="e" d="M72 94L72 189" marker-end="url(#ch07-multi-agent-isolation-a)"/>
+  <rect x="26.4" y="123" width="91.2" height="36" fill="#FFFFFF"/>
+  <text class="c s" x="72" y="137">Goal, scope,</text>
+  <text class="c s" x="72" y="154">output format</text>
+  <path class="e" d="M180 190L180 95" marker-end="url(#ch07-multi-agent-isolation-a)"/>
+  <rect x="137.6" y="123" width="84.8" height="36" fill="#FFFFFF"/>
+  <text class="c s" x="180" y="137">Conclusions,</text>
+  <text class="c s" x="180" y="154">evidence</text>
+  <rect class="p" x="254" y="190" width="212" height="112" rx="6"/>
+  <text class="c t" x="360" y="214">Agent B context</text>
+  <rect class="n d" x="270" y="235" width="180" height="50" rx="5"/>
+  <text class="c s" x="360" y="256.5">Full record of its work</text>
+  <text class="c g" x="360" y="273.5">not returned</text>
+  <path class="e" d="M306 94L306 189" marker-end="url(#ch07-multi-agent-isolation-a)"/>
+  <rect x="260.4" y="123" width="91.2" height="36" fill="#FFFFFF"/>
+  <text class="c s" x="306" y="137">Goal, scope,</text>
+  <text class="c s" x="306" y="154">output format</text>
+  <path class="e" d="M414 190L414 95" marker-end="url(#ch07-multi-agent-isolation-a)"/>
+  <rect x="371.6" y="123" width="84.8" height="36" fill="#FFFFFF"/>
+  <text class="c s" x="414" y="137">Conclusions,</text>
+  <text class="c s" x="414" y="154">evidence</text>
+  <rect class="p" x="488" y="190" width="212" height="112" rx="6"/>
+  <text class="c t" x="594" y="214">Agent C context</text>
+  <rect class="n d" x="504" y="235" width="180" height="50" rx="5"/>
+  <text class="c s" x="594" y="256.5">Full record of its work</text>
+  <text class="c g" x="594" y="273.5">not returned</text>
+  <path class="e" d="M540 94L540 189" marker-end="url(#ch07-multi-agent-isolation-a)"/>
+  <rect x="494.4" y="123" width="91.2" height="36" fill="#FFFFFF"/>
+  <text class="c s" x="540" y="137">Goal, scope,</text>
+  <text class="c s" x="540" y="154">output format</text>
+  <path class="e" d="M648 190L648 95" marker-end="url(#ch07-multi-agent-isolation-a)"/>
+  <rect x="605.6" y="123" width="84.8" height="36" fill="#FFFFFF"/>
+  <text class="c s" x="648" y="137">Conclusions,</text>
+  <text class="c s" x="648" y="154">evidence</text>
+  <text class="c g" x="360" y="328">Agents cannot see one another’s contexts</text>
+</svg>

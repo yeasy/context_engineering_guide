@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="318" viewBox="0 0 720 318" id="ch08-multi-round-context" role="img" aria-labelledby="ch08-multi-round-context-title ch08-multi-round-context-desc">
+  <title id="ch08-multi-round-context-title">How context accumulates over tool-calling rounds</title>
+  <desc id="ch08-multi-round-context-desc">In round 1, the model reads the tool definitions and user request and calls tool A. The application runs it and returns result A. In round 2, call A and result A are appended to the context. The model analyzes them and calls tool B, and the application returns result B. In round 3, call B and result B are appended, and the model combines the results into the final response.</desc>
+  <style>
+    #ch08-multi-round-context { max-width: 100%; height: auto }
+    #ch08-multi-round-context text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #ch08-multi-round-context .c { text-anchor: middle }
+    #ch08-multi-round-context .r { text-anchor: end }
+    #ch08-multi-round-context .s { font-size: 13px }
+    #ch08-multi-round-context .g { font-size: 12px; fill: #525252 }
+    #ch08-multi-round-context .t { font-weight: bold }
+    #ch08-multi-round-context .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #ch08-multi-round-context .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #ch08-multi-round-context .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #ch08-multi-round-context .b { fill: #EDF5FF; stroke: #4589FF }
+    #ch08-multi-round-context .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #ch08-multi-round-context .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #ch08-multi-round-context .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #ch08-multi-round-context .d { stroke-dasharray: 4 3 }
+    #ch08-multi-round-context .er { stroke: #FA4D56 }
+    #ch08-multi-round-context .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="ch08-multi-round-context-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="ch08-multi-round-context-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="ch08-multi-round-context-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="318" fill="#FFFFFF"/>
+  <text class="g" x="84" y="24">Context the model reads</text>
+  <text class="c g" x="544" y="24">Model output</text>
+  <text class="c g" x="660" y="24">Application</text>
+  <rect class="p" x="76" y="36" width="394" height="268" rx="6"/>
+  <text x="14" y="79">Round 1</text>
+  <rect class="n" x="86" y="50" width="116" height="48" rx="5"/>
+  <text class="c s" x="144" y="70.5">Tool definitions</text>
+  <text class="c s" x="144" y="87.5">User request</text>
+  <path class="e" d="M202 74L485 74" marker-end="url(#ch08-multi-round-context-a)"/>
+  <rect class="n" x="486" y="50" width="116" height="48" rx="5"/>
+  <text class="c s" x="544" y="79">Call tool A</text>
+  <rect class="n" x="614" y="50" width="92" height="48" rx="5"/>
+  <text class="c s" x="660" y="70.5">Run tool A</text>
+  <text class="c s" x="660" y="87.5">Return result</text>
+  <path class="e" d="M602 74L613 74" marker-end="url(#ch08-multi-round-context-a)"/>
+  <path class="e" d="M660 98L660 116Q660 122 654 122L307 122Q301 122 301 128L301 145" marker-end="url(#ch08-multi-round-context-a)"/>
+  <rect x="491.6" y="112.5" width="116.8" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="550" y="126.5">Append to context</text>
+  <text x="14" y="175">Round 2</text>
+  <rect class="n" x="86" y="146" width="116" height="48" rx="5"/>
+  <text class="c s" x="144" y="166.5">Tool definitions</text>
+  <text class="c s" x="144" y="183.5">User request</text>
+  <rect class="b" x="208" y="146" width="58" height="48" rx="5"/>
+  <text class="c s" x="237" y="175">Call A</text>
+  <rect class="b" x="272" y="146" width="58" height="48" rx="5"/>
+  <text class="c s" x="301" y="175">Result A</text>
+  <path class="e" d="M330 170L485 170" marker-end="url(#ch08-multi-round-context-a)"/>
+  <rect class="n" x="486" y="146" width="116" height="48" rx="5"/>
+  <text class="c s" x="544" y="166.5">Analyze result A</text>
+  <text class="c s" x="544" y="183.5">Call tool B</text>
+  <rect class="n" x="614" y="146" width="92" height="48" rx="5"/>
+  <text class="c s" x="660" y="166.5">Run tool B</text>
+  <text class="c s" x="660" y="183.5">Return result</text>
+  <path class="e" d="M602 170L613 170" marker-end="url(#ch08-multi-round-context-a)"/>
+  <path class="e" d="M660 194L660 212Q660 218 654 218L435 218Q429 218 429 224L429 241" marker-end="url(#ch08-multi-round-context-a)"/>
+  <rect x="491.6" y="208.5" width="116.8" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="550" y="222.5">Append to context</text>
+  <text x="14" y="271">Round 3</text>
+  <rect class="n" x="86" y="242" width="116" height="48" rx="5"/>
+  <text class="c s" x="144" y="262.5">Tool definitions</text>
+  <text class="c s" x="144" y="279.5">User request</text>
+  <rect class="n" x="208" y="242" width="58" height="48" rx="5"/>
+  <text class="c s" x="237" y="271">Call A</text>
+  <rect class="n" x="272" y="242" width="58" height="48" rx="5"/>
+  <text class="c s" x="301" y="271">Result A</text>
+  <rect class="b" x="336" y="242" width="58" height="48" rx="5"/>
+  <text class="c s" x="365" y="271">Call B</text>
+  <rect class="b" x="400" y="242" width="58" height="48" rx="5"/>
+  <text class="c s" x="429" y="271">Result B</text>
+  <path class="e" d="M458 266L485 266" marker-end="url(#ch08-multi-round-context-a)"/>
+  <rect class="n" x="486" y="242" width="116" height="48" rx="5"/>
+  <text class="c s" x="544" y="262.5">Combine results</text>
+  <text class="c s" x="544" y="279.5">Final response</text>
+</svg>
