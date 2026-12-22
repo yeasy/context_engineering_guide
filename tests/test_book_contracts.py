@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import ast
 import re
 import tempfile
 import unittest
@@ -101,7 +102,7 @@ class VolatileFactsTests(unittest.TestCase):
             "2026-07-09",
             "https://www.anthropic.com/news/redeploying-fable-5",
             "https://www.anthropic.com/news/claude-sonnet-5",
-            "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash",
+            "https://aistudio.google.com/docs/models/gemini-3.5-flash",
         ):
             self.assertIn(marker, text)
         current_snapshot = text.split("## E.1 当前模型快照", 1)[1].split("## E.2 冲突记录", 1)[0]
@@ -135,7 +136,6 @@ class VolatileFactsTests(unittest.TestCase):
 
     def test_mythos_access_is_current_across_chapters_and_keeps_restoration_history(self):
         current_surfaces = {
-            "2.1": (ROOT / "02_llm_basics" / "2.1_how_llm_works.md").read_text(encoding="utf-8"),
             "2.4": (ROOT / "02_llm_basics" / "2.4_model_comparison.md").read_text(encoding="utf-8"),
         }
         ledger = LEDGER.read_text(encoding="utf-8")
@@ -206,12 +206,98 @@ class LongHorizonContractTests(unittest.TestCase):
         self.assertIn("10.9_context_harness_external_loop.md", advanced)
 
     def test_model_comparison_routes_volatile_claims_to_ledger(self):
-        text = (ROOT / "02_llm_basics" / "2.4_model_comparison.md").read_text(encoding="utf-8")
-        self.assertIn("../appendix/volatile_facts.md", text)
-        for marker in ("GPT-5.6 Sol", "GPT-5.6 Terra", "GPT-5.6 Luna", "GPT-5.3-Codex", "GPT-6.1 Sol", "Claude Sonnet 5.6", "Claude Opus 5.6", "Gemini 3.5 Flash"):
-            self.assertIn(marker, text)
-        for stale_claim in ("推荐生产旗舰 GPT-5.5", "受限 preview GPT-5.6"):
-            self.assertNotIn(stale_claim, text)
+        # Versions, prices, and access states live only in the ledger.
+        versioned = r"GPT-\d|(?:Opus|Sonnet|Haiku|Fable) \d|Gemini \d|\$\d"
+        for root in (ROOT, ROOT / "en"):
+            for name in ("2.1_how_llm_works.md", "2.4_model_comparison.md"):
+                with self.subTest(root=root, name=name):
+                    text = (root / "02_llm_basics" / name).read_text(encoding="utf-8")
+                    self.assertIn("../appendix/volatile_facts.md", text)
+                    self.assertNotRegex(text.replace("GPT-3", ""), versioned)
+            ledger = (root / "appendix/volatile_facts.md").read_text(encoding="utf-8")
+            for marker in ("GPT-6.1 Sol", "Claude Sonnet 5.6", "Claude Opus 5.6"):
+                self.assertIn(marker, ledger)
+
+
+class BookStructureTests(unittest.TestCase):
+    """Navigation, figures, terms, and code stay aligned across the book and its two editions."""
+
+    EDITIONS = (ROOT, ROOT / "en")
+
+    def pages(self, root: Path) -> list[Path]:
+        return sorted(root.glob("[0-9]*/*.md")) + sorted((root / "appendix").glob("*.md"))
+
+    def test_table_of_contents_matches_page_titles(self):
+        for root in self.EDITIONS:
+            entries = re.findall(r"\[([^\]]+)\]\(([^)#]+\.md)\)", (root / "SUMMARY.md").read_text(encoding="utf-8"))
+            self.assertGreater(len(entries), 80)
+            for title, target in entries:
+                heading = (root / target).read_text(encoding="utf-8").splitlines()[0].lstrip("# ")
+                with self.subTest(target=target):
+                    self.assertEqual(title, heading)
+
+    def test_figures_are_numbered_without_gaps(self):
+        numbers = []
+        for root in self.EDITIONS:
+            found: dict[str, list[int]] = {}
+            for page in self.pages(root):
+                for chapter, number in re.findall(
+                    r"^\**(?:图|Figure) (\d+)-(\d+)[.：:]", page.read_text(encoding="utf-8"), re.M
+                ):
+                    found.setdefault(chapter, []).append(int(number))
+            for chapter, listed in found.items():
+                with self.subTest(root=root, chapter=chapter):
+                    self.assertEqual(sorted(listed), list(range(1, len(listed) + 1)))
+            numbers.append({chapter: sorted(listed) for chapter, listed in found.items()})
+        self.assertTrue(numbers[0])
+        self.assertEqual(numbers[0], numbers[1])
+
+    def test_every_image_is_used(self):
+        for root in self.EDITIONS:
+            text = "".join(page.read_text(encoding="utf-8") for page in self.pages(root))
+            images = [image.name for image in (root / "_images").iterdir() if image.suffix == ".svg"]
+            self.assertTrue(images)
+            self.assertEqual([name for name in images if name not in text], [])
+
+    def test_retired_terms_do_not_return(self):
+        for page in self.pages(ROOT):
+            self.assertNotRegex(page.read_text(encoding="utf-8"), r"驭具|驾驭系统|首字延迟", page)
+
+    def test_glossary_has_the_same_number_of_entries(self):
+        counts = [
+            len(re.findall(r"^\*\*.+\*\*$", (root / "appendix/glossary.md").read_text(encoding="utf-8"), re.M))
+            for root in self.EDITIONS
+        ]
+        self.assertGreater(counts[0], 50)
+        self.assertEqual(counts[0], counts[1])
+
+    def test_both_editions_run_the_same_code(self):
+        class Normalize(ast.NodeTransformer):
+            """Ignore prose in strings and the repetition counts that size sample text."""
+
+            def visit_JoinedStr(self, node):
+                return ast.Constant("")
+
+            def visit_Constant(self, node):
+                return ast.Constant("") if isinstance(node.value, str) else node
+
+            def visit_BinOp(self, node):
+                self.generic_visit(node)
+                text = isinstance(node.left, ast.Constant) and node.left.value == ""
+                return node.left if text and isinstance(node.op, ast.Mult) else node
+
+            def visit_Call(self, node):
+                self.generic_visit(node)
+                node.args = [a for a in node.args if getattr(a, "attr", "") != "IGNORECASE"]
+                return node
+
+        def shapes(page: Path) -> list[str]:
+            blocks = re.findall(r"^```python\n(.*?)^```$", page.read_text(encoding="utf-8"), re.M | re.S)
+            return [ast.dump(Normalize().visit(ast.parse(block))) for block in blocks]
+
+        for page in self.pages(ROOT):
+            with self.subTest(page=page.name):
+                self.assertEqual(shapes(page), shapes(ROOT / "en" / page.relative_to(ROOT)))
 
 
 if __name__ == "__main__":
