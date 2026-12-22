@@ -1,29 +1,21 @@
 # 第十四章 综合实战 - 构建企业知识库问答系统
 
-本章通过一个端到端教学案例构建企业知识库问答系统的核心路径，综合运用前面各章的 RAG 架构、上下文压缩、记忆管理、工具调用等技术，说明可靠 AI 应用的主要工程边界。
+企业知识库问答要同时避免三类失败：该找到的制度没有找到，无权查看的内容被检索出来，资料不足时模型仍给出答案。本章以 EnterpriseKnow 为例，说明怎样在索引、检索和上下文组装中逐一处理，并用评估集确认每次改动有效。
 
-本章代码分为两层：正文解释生产系统的设计边界，配套 [EnterpriseKnow 可运行最小实验](../examples/enterprise_know/README.md) 提供可本地执行的检索、权限过滤、来源引用和评估集回归闭环。生产化还需要补齐租户级权限、数据脱敏、运维告警、依赖锁定和发布流程。
+EnterpriseKnow 帮助员工查询规章制度、技术文档和业务流程。正文说明生产系统的设计，配套的 [EnterpriseKnow 可运行最小实验](../examples/enterprise_know/README.md) 只用标准库实现检索、权限过滤、来源引用和评估集回归；对话历史管理的代码见 14.7.2 节。
 
-## 实战目标
+## 章节地图
 
-通过本章的学习，你将掌握：
-
-1.  **系统架构设计**：如何设计一个高可用、可扩展的上下文感知系统。
-2.  **全流程实现**：从数据处理、索引构建到检索生成、对话管理的全流程开发。
-3.  **工程化落地**：掌握性能优化、评估测试和持续迭代的方法。
-
-## 案例背景
-
-本章构建的系统名为 “EnterpriseKnow”，用于帮助企业员工快速查询内部规章制度、技术文档和业务流程。该系统需要处理多格式文档（PDF, Markdown, Office），支持多轮对话，并能根据用户反馈不断自我优化。
-
-## 本章内容
-
-- [14.1 项目需求与架构设计](14.1_requirements.md)
-- [14.2 知识库构建与向量化](14.2_knowledge_base_vectorization.md)
-- [14.3 检索系统实现](14.3_retrieval_implementation.md)
-- [14.4 对话历史管理](14.4_conversation_history.md)
-- [14.5 性能优化与部署](14.5_deployment_optimization.md)
-- [14.6 持续迭代与改进](14.6_optimization.md)
-- [14.7 可运行的代码示例与实现模式](14.7_runnable_code_examples.md)
-- [EnterpriseKnow 可运行最小实验](../examples/enterprise_know/README.md)
+- [14.1 项目需求与架构设计](14.1_requirements.md)：功能与性能目标，离线和在线两条链路
+- [14.2 知识库构建与向量化](14.2_knowledge_base_vectorization.md)：解析、清洗、分块，以及权限和版本元数据
+- [14.3 检索系统实现](14.3_retrieval_implementation.md)：混合检索、重排序和查询改写
+- [14.4 对话历史管理](14.4_conversation_history.md)：滑动窗口、摘要和提示词结构
+- [14.5 性能优化与部署](14.5_deployment_optimization.md)：语义缓存、流式输出、推理服务与扩缩容
+- [14.6 持续迭代与改进](14.6_optimization.md)：评估集、用户反馈和线上监控
+- [14.7 可运行的代码示例与实现模式](14.7_runnable_code_examples.md)：检索、历史压缩、上下文选择和记忆的示例代码
+- [EnterpriseKnow 可运行最小实验](../examples/enterprise_know/README.md)：带样本文档和评估集的本地管道
 - [本章小结](summary.md)
+
+---
+
+**下一节**：[14.1 项目需求与架构设计](14.1_requirements.md)

@@ -1,12 +1,12 @@
 # EnterpriseKnow 可运行最小实验
 
-本目录把第 14 章的企业知识库问答案例落成一个本地可运行实验。它只依赖 Python 标准库，用小样本文档演示以下闭环：
+本实验用少量样本文档实现第 14 章的企业知识库问答案例，只依赖 Python 标准库，可在本地运行。它包括：
 
 - 文档读取、元数据解析和分块。
-- 混合检索：BM25 稀疏检索 + 本地向量相似度近似。
-- 权限过滤：按部门隔离受限知识。
+- 混合检索：BM25 关键词检索，加上用词频向量近似的语义检索。
+- 权限过滤：按部门隔离受限知识；文档开头没有写明 `department` 时拒绝载入。
 - 上下文组装：控制上下文大小并保留来源。
-- 带引用回答：只基于检索片段生成答案。
+- 带引用回答：只从纳入上下文的片段中抽取句子，并标注来源。
 - 评估集回归：同时覆盖正例、否定提问、越权、冲突来源、信息缺失和无关问题。
 
 ## 快速运行
@@ -17,16 +17,16 @@
 python3 examples/enterprise_know/enterprise_know.py --query "差旅报销需要在多久内提交？"
 ```
 
-输出应包含 `answer`、`context` 和 `results` 字段。`answer` 应说明差旅报销需要在完成后 30 天内提交，`results[0].source` 应指向命中的制度文档。
+输出应包含 `answer`、`context` 和 `results` 字段。`answer` 应说明差旅报销须在行程结束后 30 天内提交，`results[0].source` 应指向命中的制度文档。
 
-权限过滤可以用同一问题做对照：
+用不同部门的身份问同一个问题，可以检查权限过滤：
 
 ```bash
 python3 examples/enterprise_know/enterprise_know.py --query "生产数据库访问需要什么审批？" --department hr
 python3 examples/enterprise_know/enterprise_know.py --query "生产数据库访问需要什么审批？" --department engineering
 ```
 
-第一条命令应拒绝回答并返回空 `results`；第二条命令应命中 `security_access.md`，并说明生产数据库访问需要堡垒机、MFA 和已批准工单。这组对照用于确认检索阶段和回答阶段都没有绕过部门权限。
+第一条命令应拒绝回答并返回空 `results`；第二条命令应命中 `security_access.md`，并说明生产数据库访问需要堡垒机、MFA 和已批准工单。两者对比，可以确认检索和回答都遵守部门权限。
 
 运行评估集：
 
@@ -35,7 +35,15 @@ python3 examples/enterprise_know/enterprise_know.py --eval
 python3 -m unittest examples/enterprise_know/test_enterprise_know.py
 ```
 
-评估通过时，`--eval` 输出应包含 `passed: true`，并且 `source_hit_rate`、`answer_term_hit_rate` 与 `source_precision` 都为 `1.0`。对回答类 case，`expected_sources` 表示必须命中的来源，`allowed_sources` 是检索与回答可引用来源的白名单（未填写时默认等于 `expected_sources`），`forbidden_sources` 则显式标记禁止命中的来源。任一 case 失败时命令返回非零状态；逐条报告会给出 `missing_terms`、`actual_sources`、`unexpected_sources`、`forbidden_retrieved_sources`、`cited_sources`、回答证据污染字段和 `failure_reason`，用于区分关键项缺失、来源错配、越权命中、回答污染和拒答失败。
+评估通过时，`--eval` 输出应包含 `passed: true`，并且 `source_hit_rate`、`answer_term_hit_rate` 与 `source_precision` 都为 `1.0`。任一用例失败时，命令返回非零状态。
+
+应当回答的用例用三个字段约束来源：
+
+- `expected_sources`：必须检索到的来源。
+- `allowed_sources`：允许检索和引用的来源，未填写时等于 `expected_sources`。
+- `forbidden_sources`：禁止检索和引用的来源。
+
+每个用例的报告都有 `failure_reason`，说明失败原因：缺少关键词、来源不符、越权命中、引用了不允许的来源，或作答与拒答不符合预期。`missing_terms`、`actual_sources`、`cited_sources` 等字段给出对应的明细。
 
 ## 文件说明
 
@@ -48,10 +56,10 @@ python3 -m unittest examples/enterprise_know/test_enterprise_know.py
 
 ## 生产化差距
 
-这个实验故意保持小而透明，适合解释第 14 章的接口边界。真实生产系统还需要替换或补齐：
+为便于阅读，实验省略了许多生产环境必需的部分。真实系统还需要替换或补齐：
 
 - 领域嵌入模型、重排序模型和持久化向量库。
 - 文档解析流水线、版本化索引和回滚流程。
 - 租户级权限系统、审计日志、DLP 和密钥管理。
 - 线上可观测性、SLO 告警和事故响应手册。
-- 更大的黄金评估集、人工抽检和分场景阈值。
+- 更大的评估集、人工抽检和分场景阈值。

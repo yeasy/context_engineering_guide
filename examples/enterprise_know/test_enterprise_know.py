@@ -10,7 +10,8 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from enterprise_know import (
-    DEFAULT_DOC_DIR, HybridRetriever, assemble_context, evaluate, load_chunks, run_query,
+    DEFAULT_DOC_DIR, MAX_CONTEXT_CHARS, HybridRetriever, answer_query, assemble_context,
+    evaluate, load_chunks, run_query, split_sentences,
 )
 
 
@@ -34,6 +35,51 @@ class EnterpriseKnowTest(unittest.TestCase):
         self.assertTrue(result["results"])
         self.assertEqual(result["context"], "")
         self.assertNotIn("来源", result["answer"])
+        # Matching documents exist, so the answer must not claim that none were found.
+        self.assertIn("超出上下文预算", result["answer"])
+
+    def test_document_without_department_is_rejected(self):
+        body = "# 薪酬调整\n\n薪酬调整方案尚未公布。\n"
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "salary.md"
+            for text in (body, f"---\nDepartment: finance\n---\n{body}", f"---\ndepartment:\n---\n{body}"):
+                path.write_text(text, encoding="utf-8")
+                with self.subTest(text=text), self.assertRaisesRegex(ValueError, "department"):
+                    load_chunks(Path(directory))
+
+            path.write_text(f"---\ndepartment: finance\n---\n{body}", encoding="utf-8-sig")
+            retriever = HybridRetriever(load_chunks(Path(directory)))
+        self.assertEqual([], retriever.search("薪酬调整方案", department="hr"))
+        self.assertTrue(retriever.search("薪酬调整方案", department="finance"))
+
+    def test_long_paragraph_is_split_and_can_be_answered(self):
+        filler = "本条说明设备领用的一般流程。" * 80
+        for paragraph in (filler + "显示器须在离职当天归还。", "长" * 1200 + "显示器须在离职当天归还。"):
+            with tempfile.TemporaryDirectory() as directory:
+                (Path(directory) / "asset.md").write_text(
+                    f"---\ndepartment: all\n---\n# 设备\n\n{paragraph}\n", encoding="utf-8")
+                chunks = load_chunks(Path(directory))
+            self.assertTrue(all(len(chunk.content) < MAX_CONTEXT_CHARS / 2 for chunk in chunks))
+            answer, _, _ = answer_query(HybridRetriever(chunks), "显示器何时归还？", "all")
+            self.assertIn("离职当天归还", answer)
+
+    def test_overlap_never_starts_mid_sentence(self):
+        rule = "未经信息安全部负责人和所在部门负责人共同书面批准，任何员工一律不得把存有客户资料的笔记本电脑、" \
+               "移动硬盘、存储卡和纸质合同等介质带离公司园区，也不得交给外部人员使用、复制或者代为保管。"
+        body = "各部门每季度盘点一次客户资料并更新台账。" * 12 + rule + "\n\n" + "盘点结果交档案室保存。" * 25
+        with tempfile.TemporaryDirectory() as directory:
+            (Path(directory) / "data.md").write_text(f"---\ndepartment: all\n---\n{body}\n", encoding="utf-8")
+            chunks = load_chunks(Path(directory))
+        self.assertGreater(len(chunks), 1)
+        answer, _, _ = answer_query(HybridRetriever(chunks), "笔记本电脑可以带离公司园区吗？", "all")
+        self.assertTrue(answer.startswith(rule), answer)
+        self.assertEqual(1, answer.count("带离公司园区"))
+
+    def test_sentences_keep_version_numbers(self):
+        self.assertEqual(
+            ["需要 Python 3.11 以上版本。", "See a.com for details.", "Then restart."],
+            split_sentences("需要 Python 3.11 以上版本。See a.com for details. Then restart."),
+        )
 
     def test_retrieves_hr_policy(self):
         results = self.retriever.search("差旅报销需要多久内提交？", department="all")
@@ -163,6 +209,14 @@ class EnterpriseKnowTest(unittest.TestCase):
         self.assertIn("forbidden source", case["failure_reason"])
         self.assertIn("unexpected answer evidence", case["failure_reason"])
         self.assertIn("forbidden answer evidence", case["failure_reason"])
+
+    def test_eval_fails_when_evidence_does_not_fit_the_budget(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "budget.jsonl"
+            path.write_text('{"query":"VPN 登录失败怎么办？","expected_sources":["it_support"]}\n', encoding="utf-8")
+            self.assertTrue(evaluate(path)["passed"])
+            with patch("enterprise_know.MAX_CONTEXT_CHARS", 1):
+                self.assertFalse(evaluate(path)["passed"])
 
     def test_eval_cli_returns_nonzero_when_a_case_fails(self):
         with tempfile.TemporaryDirectory() as directory:

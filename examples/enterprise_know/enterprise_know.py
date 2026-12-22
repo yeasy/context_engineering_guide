@@ -15,6 +15,7 @@ DEFAULT_DOC_DIR = ROOT / "sample_docs"
 DEFAULT_EVAL_SET = ROOT / "eval_set.jsonl"
 MIN_QUERY_TERM_COVERAGE = 0.25
 MAX_CONTEXT_CHARS = 900
+SENTENCE_END = r"(?<=[。！？])|(?<=[.!?])(?=\s)"
 
 
 @dataclass(frozen=True)
@@ -81,11 +82,48 @@ def extract_title(text: str, fallback: str) -> str:
     return fallback
 
 
+def split_paragraph(paragraph: str, max_chars: int) -> List[str]:
+    """Split a long paragraph at sentence ends, and mid-sentence only as a last resort."""
+    if len(paragraph) <= max_chars:
+        return [paragraph]
+
+    pieces: List[str] = []
+    current = ""
+    for sentence in re.split(SENTENCE_END, paragraph):
+        if len(current) + len(sentence) > max_chars:
+            pieces.append(current)
+            current = ""
+        while len(sentence) > max_chars:
+            pieces.append(sentence[:max_chars])
+            sentence = sentence[max_chars:]
+        current += sentence
+    pieces.append(current)
+    return [piece.strip() for piece in pieces if piece.strip()]
+
+
+def overlap_tail(text: str, max_chars: int) -> str:
+    """Return whole sentences from the end of text; a fragment could lose its subject or negation."""
+    tail = ""
+    for sentence in reversed(re.split(SENTENCE_END, text)):
+        if len(sentence) + len(tail) > max_chars:
+            break
+        tail = sentence + tail
+    return tail
+
+
 def split_markdown(path: Path, max_chars: int = 360, overlap_chars: int = 80) -> List[Chunk]:
-    metadata, body = parse_front_matter(path.read_text(encoding="utf-8"))
+    metadata, body = parse_front_matter(path.read_text(encoding="utf-8-sig"))
     title = extract_title(body, path.stem)
-    department = metadata.get("department", "all")
-    paragraphs = [block.strip() for block in re.split(r"\n\s*\n", body) if block.strip()]
+    department = metadata.get("department")
+    if not department:
+        # Never fall back to "all": that would publish a restricted document.
+        raise ValueError(f"{path}: front matter must set 'department'")
+    paragraphs = [
+        piece
+        for block in re.split(r"\n\s*\n", body)
+        if block.strip()
+        for piece in split_paragraph(block.strip(), max_chars)
+    ]
 
     chunks: List[Chunk] = []
     current = ""
@@ -112,8 +150,7 @@ def split_markdown(path: Path, max_chars: int = 360, overlap_chars: int = 80) ->
             continue
 
         emit(current)
-        prefix = current[-overlap_chars:] if overlap_chars and current else ""
-        current = f"{prefix}\n\n{paragraph}".strip()
+        current = f"{overlap_tail(current, overlap_chars)}\n\n{paragraph}".strip()
 
     emit(current)
     return chunks
@@ -214,7 +251,7 @@ def split_sentences(text: str) -> List[str]:
     )
     return [
         sentence.strip()
-        for sentence in re.split(r"(?<=[。！？.!?])\s*", text)
+        for sentence in re.split(r"(?<=[。！？])\s*|(?<=[.!?])\s+", text)
         if sentence.strip()
     ]
 
@@ -268,17 +305,27 @@ def answer_from_context(query: str, results: Sequence[RetrievalResult]) -> str:
             break
 
     citation = " ".join(f"[来源: {source}]" for source in dict.fromkeys(sources))
-    return f"{'；'.join(selected)} {citation}"
+    return f"{''.join(selected)} {citation}"
+
+
+def answer_query(
+    retriever: HybridRetriever, query: str, department: str, top_k: int = 4
+) -> tuple[str, str, List[RetrievalResult]]:
+    """Return the answer, the context it was drawn from, and every search result."""
+    results = retriever.search(query, department=department, top_k=top_k)
+    context, included = _pack_context(results, MAX_CONTEXT_CHARS)
+    if results and not included:
+        return "检索到相关资料，但超出上下文预算，无法作答。", context, results
+    return answer_from_context(query, included), context, results
 
 
 def run_query(query: str, department: str = "all", top_k: int = 4) -> Dict[str, object]:
     retriever = HybridRetriever(load_chunks(DEFAULT_DOC_DIR))
-    results = retriever.search(query, department=department, top_k=top_k)
-    context, included = _pack_context(results, MAX_CONTEXT_CHARS)
+    answer, context, results = answer_query(retriever, query, department, top_k)
     return {
         "query": query,
         "department": department,
-        "answer": answer_from_context(query, included),
+        "answer": answer,
         "context": context,
         "results": [
             {
@@ -330,8 +377,7 @@ def evaluate(path: Path = DEFAULT_EVAL_SET) -> Dict[str, object]:
         ]
         forbidden_sources = [str(item) for item in case.get("forbidden_sources", [])]
         required_terms = [str(item) for item in case.get("required_terms", [])]
-        results = retriever.search(query, department=department, top_k=4)
-        answer = answer_from_context(query, results)
+        answer, _, results = answer_query(retriever, query, department)
         result_ids = [result.chunk.id for result in results]
 
         source_hit = all(
@@ -367,7 +413,7 @@ def evaluate(path: Path = DEFAULT_EVAL_SET) -> Dict[str, object]:
             if source_matches(source_id, forbidden_sources)
         ]
         behavior_hit = (
-            not result_ids if expected_behavior == "abstain" else bool(result_ids)
+            not result_ids if expected_behavior == "abstain" else bool(cited_sources)
         )
 
         failures: List[str] = []
@@ -395,7 +441,7 @@ def evaluate(path: Path = DEFAULT_EVAL_SET) -> Dict[str, object]:
             failures.append(
                 "expected abstention but retrieved sources"
                 if expected_behavior == "abstain"
-                else "expected answer but no supported result"
+                else "expected answer but no cited answer"
             )
         passed = (
             source_hit
@@ -457,7 +503,11 @@ def evaluate(path: Path = DEFAULT_EVAL_SET) -> Dict[str, object]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="EnterpriseKnow local RAG lab.")
-    parser.add_argument("--query", help="Question to ask the local knowledge base.")
+    parser.add_argument(
+        "--query",
+        default="差旅报销需要在多久内提交？",
+        help="Question to ask the local knowledge base.",
+    )
     parser.add_argument("--department", default="all", help="Department ACL to apply.")
     parser.add_argument("--top-k", type=int, default=4)
     parser.add_argument("--eval", action="store_true", help="Run the bundled eval set.")
@@ -474,10 +524,9 @@ def main() -> None:
         print(json.dumps(report, ensure_ascii=False, indent=2))
         raise SystemExit(0 if report["passed"] else 1)
 
-    query = args.query or "差旅报销需要在多久内提交？"
     print(
         json.dumps(
-            run_query(query, department=args.department, top_k=args.top_k),
+            run_query(args.query, department=args.department, top_k=args.top_k),
             ensure_ascii=False,
             indent=2,
         )
