@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 356" width="720" height="356" role="img" aria-labelledby="ch05-hybrid-search-t ch05-hybrid-search-d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="ch05-hybrid-search-t">混合检索的并行、融合与重排序</title>
+<desc id="ch05-hybrid-search-d">查询同时交给语义检索和关键词检索。语义检索匹配同义表达，文档甲排第 1，乙排第 2；关键词检索匹配精确词语，乙排第 2，甲排第 10。倒数排名融合按 1 除以 60 加排名求和，乙约 0.0323，甲约 0.0307，乙排在前面。融合结果再经重排序得到最终结果。</desc>
+<defs><marker id="ch05-hybrid-search-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="ch05-hybrid-search-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="356" fill="#FFFFFF"/>
+<rect x="112" y="10" width="188" height="162" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="206" y="33" font-weight="600" text-anchor="middle">语义检索</text>
+<text x="206" y="52" font-size="12.5" text-anchor="middle" fill="#525252">匹配同义表达</text>
+<rect x="126" y="64" width="160" height="28" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="138" y="83" font-size="12.5" fill="#525252">第 1 名</text>
+<text x="274" y="83" font-size="13.5" text-anchor="end">文档甲</text>
+<rect x="126" y="97" width="160" height="28" rx="4" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="138" y="116" font-size="12.5" fill="#525252">第 2 名</text>
+<text x="274" y="116" font-size="13.5" text-anchor="end">文档乙</text>
+<text x="206" y="148" text-anchor="middle" fill="#525252">……</text>
+<rect x="112" y="184" width="188" height="162" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="206" y="207" font-weight="600" text-anchor="middle">关键词检索</text>
+<text x="206" y="226" font-size="12.5" text-anchor="middle" fill="#525252">匹配精确词语</text>
+<text x="206" y="256" text-anchor="middle" fill="#525252">……</text>
+<rect x="126" y="271" width="160" height="28" rx="4" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="138" y="290" font-size="12.5" fill="#525252">第 2 名</text>
+<text x="274" y="290" font-size="13.5" text-anchor="end">文档乙</text>
+<rect x="126" y="304" width="160" height="28" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="138" y="323" font-size="12.5" fill="#525252">第 10 名</text>
+<text x="274" y="323" font-size="13.5" text-anchor="end">文档甲</text>
+<rect x="10" y="158" width="70" height="40" rx="20" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="45" y="183" text-anchor="middle">查询</text>
+<path d="M45 158L45 99Q45 91 53 91L111 91" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch05-hybrid-search-a)"/>
+<path d="M45 198L45 257Q45 265 53 265L111 265" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch05-hybrid-search-a)"/>
+<rect x="346" y="88" width="216" height="180" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="454" y="111" font-weight="600" text-anchor="middle">结果融合</text>
+<text x="454" y="130" font-size="12.5" text-anchor="middle" fill="#525252">以 RRF 为例，k = 60</text>
+<rect x="360" y="144" width="188" height="50" rx="4" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="372" y="164" font-size="13.5">文档乙</text>
+<text x="536" y="164" font-size="13.5" font-weight="600" text-anchor="end">≈ 0.0323</text>
+<text x="372" y="183" font-size="12.5" fill="#525252">1/62 + 1/62</text>
+<rect x="360" y="202" width="188" height="50" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="372" y="222" font-size="13.5">文档甲</text>
+<text x="536" y="222" font-size="13.5" font-weight="600" text-anchor="end">≈ 0.0307</text>
+<text x="372" y="241" font-size="12.5" fill="#525252">1/61 + 1/70</text>
+<path d="M300 91L315 91Q323 91 323 99L323 142Q323 150 331 150L345 150" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch05-hybrid-search-a)"/>
+<path d="M300 265L315 265Q323 265 323 257L323 214Q323 206 331 206L345 206" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch05-hybrid-search-a)"/>
+<rect x="608" y="148" width="102" height="60" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="659" y="173.5" text-anchor="middle">重排序</text>
+<text x="659" y="192.5" font-size="12.5" text-anchor="middle" fill="#525252">精细排序</text>
+<path d="M562 178L607 178" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch05-hybrid-search-a)"/>
+<rect x="608" y="254" width="102" height="44" rx="22" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="659" y="281" text-anchor="middle">最终结果</text>
+<path d="M659 208L659 253" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch05-hybrid-search-a)"/>
+</svg>

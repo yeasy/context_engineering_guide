@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 356" width="720" height="356" role="img" aria-labelledby="ch05-hybrid-search-t ch05-hybrid-search-d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="ch05-hybrid-search-t">Hybrid search runs two searches in parallel, fuses the results, and reranks them</title>
+<desc id="ch05-hybrid-search-d">The query goes to semantic search and keyword search at the same time. Semantic search matches meaning and ranks document A first and B second. Keyword search matches exact terms and ranks B second and A tenth. Reciprocal rank fusion adds 1 divided by 60 plus the rank. B scores about 0.0323 and A about 0.0307, so B comes first. The fused results are then reranked to give the final results.</desc>
+<defs><marker id="ch05-hybrid-search-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="ch05-hybrid-search-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="356" fill="#FFFFFF"/>
+<rect x="112" y="10" width="188" height="162" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="206" y="33" font-weight="600" text-anchor="middle">Semantic search</text>
+<text x="206" y="52" font-size="12.5" text-anchor="middle" fill="#525252">Matches meaning</text>
+<rect x="126" y="64" width="160" height="28" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="138" y="83" font-size="12.5" fill="#525252">Rank 1</text>
+<text x="274" y="83" font-size="13.5" text-anchor="end">Document A</text>
+<rect x="126" y="97" width="160" height="28" rx="4" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="138" y="116" font-size="12.5" fill="#525252">Rank 2</text>
+<text x="274" y="116" font-size="13.5" text-anchor="end">Document B</text>
+<text x="206" y="148" text-anchor="middle" fill="#525252">...</text>
+<rect x="112" y="184" width="188" height="162" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="206" y="207" font-weight="600" text-anchor="middle">Keyword search</text>
+<text x="206" y="226" font-size="12.5" text-anchor="middle" fill="#525252">Matches exact terms</text>
+<text x="206" y="256" text-anchor="middle" fill="#525252">...</text>
+<rect x="126" y="271" width="160" height="28" rx="4" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="138" y="290" font-size="12.5" fill="#525252">Rank 2</text>
+<text x="274" y="290" font-size="13.5" text-anchor="end">Document B</text>
+<rect x="126" y="304" width="160" height="28" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="138" y="323" font-size="12.5" fill="#525252">Rank 10</text>
+<text x="274" y="323" font-size="13.5" text-anchor="end">Document A</text>
+<rect x="10" y="158" width="70" height="40" rx="20" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="45" y="183" text-anchor="middle">Query</text>
+<path d="M45 158L45 99Q45 91 53 91L111 91" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch05-hybrid-search-a)"/>
+<path d="M45 198L45 257Q45 265 53 265L111 265" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch05-hybrid-search-a)"/>
+<rect x="346" y="88" width="216" height="180" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="454" y="111" font-weight="600" text-anchor="middle">Result fusion</text>
+<text x="454" y="130" font-size="12.5" text-anchor="middle" fill="#525252">Example: RRF with k = 60</text>
+<rect x="360" y="144" width="188" height="50" rx="4" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="372" y="164" font-size="13.5">Document B</text>
+<text x="536" y="164" font-size="13.5" font-weight="600" text-anchor="end">≈ 0.0323</text>
+<text x="372" y="183" font-size="12.5" fill="#525252">1/62 + 1/62</text>
+<rect x="360" y="202" width="188" height="50" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="372" y="222" font-size="13.5">Document A</text>
+<text x="536" y="222" font-size="13.5" font-weight="600" text-anchor="end">≈ 0.0307</text>
+<text x="372" y="241" font-size="12.5" fill="#525252">1/61 + 1/70</text>
+<path d="M300 91L315 91Q323 91 323 99L323 142Q323 150 331 150L345 150" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch05-hybrid-search-a)"/>
+<path d="M300 265L315 265Q323 265 323 257L323 214Q323 206 331 206L345 206" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch05-hybrid-search-a)"/>
+<rect x="608" y="148" width="102" height="60" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="659" y="173.5" text-anchor="middle">Reranking</text>
+<text x="659" y="192.5" font-size="12.5" text-anchor="middle" fill="#525252">Fine sorting</text>
+<path d="M562 178L607 178" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch05-hybrid-search-a)"/>
+<rect x="608" y="254" width="102" height="44" rx="22" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="659" y="281" text-anchor="middle">Final results</text>
+<path d="M659 208L659 253" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch05-hybrid-search-a)"/>
+</svg>

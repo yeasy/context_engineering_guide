@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 342" width="720" height="342" role="img" aria-labelledby="ch03-strategy-flow-t ch03-strategy-flow-d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="ch03-strategy-flow-t">四类策略的衔接与返工</title>
+<desc id="ch03-strategy-flow-d">原始信息经写入保存到窗口之外的外部存储，选择从中取回相关信息，压缩只保留必需的 Token，隔离把上下文拆开处理，得到最终上下文。选择后发现信息不足，返回写入补充；压缩后发现关键信息丢失，返回外部存储取回原文并调整压缩方式。每一步都保留来源、权限、时间戳和可信等级。</desc>
+<defs><marker id="ch03-strategy-flow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="ch03-strategy-flow-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="342" fill="#FFFFFF"/>
+<rect x="18" y="29" width="104" height="48" rx="24" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="70" y="58" text-anchor="middle">原始信息</text>
+<rect x="154" y="20" width="122" height="66" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="215" y="49" font-weight="600" text-anchor="middle">写入</text>
+<text x="215" y="67" font-size="12.5" text-anchor="middle" fill="#525252">保存到窗口之外</text>
+<path d="M294 23A66 9 0 0 1 426 23V85A66 9 0 0 1 294 85Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<path d="M294 23A66 9 0 0 0 426 23" fill="none" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360" y="55.5" font-weight="600" text-anchor="middle">外部存储</text>
+<text x="360" y="74.5" font-size="12.5" text-anchor="middle" fill="#525252">上下文窗口之外</text>
+<rect x="154" y="204" width="122" height="66" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="215" y="233" font-weight="600" text-anchor="middle">选择</text>
+<text x="215" y="251" font-size="12.5" text-anchor="middle" fill="#525252">取回相关信息</text>
+<rect x="299" y="204" width="122" height="66" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360" y="233" font-weight="600" text-anchor="middle">压缩</text>
+<text x="360" y="251" font-size="12.5" text-anchor="middle" fill="#525252">只留必需 Token</text>
+<rect x="444" y="204" width="122" height="66" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="505" y="233" font-weight="600" text-anchor="middle">隔离</text>
+<text x="505" y="251" font-size="12.5" text-anchor="middle" fill="#525252">拆开，分别处理</text>
+<rect x="594" y="213" width="112" height="48" rx="24" fill="#D0E2FF" stroke="#0F62FE" stroke-width="2"/>
+<text x="650" y="242" text-anchor="middle">最终上下文</text>
+<path d="M122 53L153 53" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch03-strategy-flow-a)"/>
+<path d="M276 53L293 53" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch03-strategy-flow-a)"/>
+<path d="M324 94L324 128Q324 136 316 136L261 136Q253 136 253 144L253 203" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch03-strategy-flow-a)"/>
+<path d="M276 237L298 237" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch03-strategy-flow-a)"/>
+<path d="M421 237L443 237" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch03-strategy-flow-a)"/>
+<path d="M566 237L593 237" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch03-strategy-flow-a)"/>
+<path d="M181 204L181 87" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#ch03-strategy-flow-r)"/>
+<rect x="114" y="126" width="64" height="38" fill="#FFFFFF"/>
+<text x="171" y="141" font-size="12.5" text-anchor="end" fill="#393939">信息不足</text>
+<text x="171" y="158" font-size="12.5" text-anchor="end" fill="#393939">补充写入</text>
+<path d="M394 204L394 95" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#ch03-strategy-flow-r)"/>
+<rect x="397" y="126" width="126.5" height="38" fill="#FFFFFF"/>
+<text x="404" y="141" font-size="12.5" fill="#393939">关键信息丢失</text>
+<text x="404" y="158" font-size="12.5" fill="#393939">取回原文，调整压缩</text>
+<rect x="154" y="296" width="552" height="32" rx="6" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="430" y="317" font-size="12.5" text-anchor="middle" fill="#393939">每一步都保留来源、权限、时间戳和可信等级</text>
+</svg>

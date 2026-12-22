@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 316" width="720" height="316" role="img" aria-labelledby="ch05-two-stage-funnel-t ch05-two-stage-funnel-d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="ch05-two-stage-funnel-t">Two-stage retrieval narrows the results step by step</title>
+<desc id="ch05-two-stage-funnel-d">Stage 1, recall, uses vector search, which costs little per item, on all chunks and returns a candidate set, for example 100 items. Stage 2, reranking, uses a cross-encoder, which costs more per item, to score each candidate against the query and returns the final results, for example 5 items. Reranking cannot recover anything stage 1 missed.</desc>
+<defs><marker id="ch05-two-stage-funnel-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="ch05-two-stage-funnel-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="316" fill="#FFFFFF"/>
+<rect x="10" y="68" width="96" height="180" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="58" y="154" font-weight="600" text-anchor="middle">All</text>
+<text x="58" y="173" font-weight="600" text-anchor="middle">chunks</text>
+<path d="M114 68.0L292 106.0V210.0L114 248.0Z" fill="#F7F8FA" stroke="#DDE1E6"/>
+<text x="203" y="144" font-weight="600" text-anchor="middle">Stage 1: Recall</text>
+<text x="203" y="165" font-size="12.5" text-anchor="middle" fill="#525252">Vector search</text>
+<text x="203" y="184" font-size="12.5" text-anchor="middle" fill="#525252">Low cost per item</text>
+<rect x="300" y="106" width="104" height="104" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="352" y="153.5" font-weight="600" text-anchor="middle">Candidates</text>
+<text x="352" y="172.5" font-size="12.5" text-anchor="middle" fill="#525252">such as 100</text>
+<path d="M412 106.0L590 124.0V192.0L412 210.0Z" fill="#F7F8FA" stroke="#DDE1E6"/>
+<text x="501" y="144" font-weight="600" text-anchor="middle">Stage 2: Reranking</text>
+<text x="501" y="165" font-size="12.5" text-anchor="middle" fill="#525252">Cross-encoder scores each</text>
+<text x="501" y="184" font-size="12.5" text-anchor="middle" fill="#525252">High cost per item</text>
+<rect x="598" y="124" width="112" height="68" rx="6" fill="#D0E2FF" stroke="#0F62FE" stroke-width="2"/>
+<text x="654" y="153.5" font-weight="600" text-anchor="middle">Final results</text>
+<text x="654" y="172.5" font-size="12.5" text-anchor="middle" fill="#525252">such as 5</text>
+<rect x="297" y="10" width="110" height="36" rx="18" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="352" y="33" text-anchor="middle">Query</text>
+<path d="M297 28L211 28Q203 28 203 36L203 86" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch05-two-stage-funnel-a)"/>
+<path d="M407 28L493 28Q501 28 501 36L501 115" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch05-two-stage-funnel-a)"/>
+<path d="M203 230L203 262" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#ch05-two-stage-funnel-r)"/>
+<rect x="103" y="263" width="200" height="46" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="203" y="281.5" text-anchor="middle">Missed content</text>
+<text x="203" y="300.5" font-size="12.5" text-anchor="middle" fill="#525252">Reranking cannot recover it</text>
+</svg>

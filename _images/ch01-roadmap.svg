@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" role="img" aria-labelledby="ch01-roadmap-t ch01-roadmap-d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="ch01-roadmap-t">全书结构与学习路径</title>
+<desc id="ch01-roadmap-d">全书分四部分十五章。第一部分：第 1 章概念与价值，第 2 章窗口与限制，第 3 章原则与评估。第二部分：第 4 章写入，第 5 章选择，第 6 章压缩，第 7 章隔离。第三部分：第 8 章工具调用，第 9 章智能体，第 10 章进阶技术，第 11 章反模式。第四部分：第 12 章生产环境，第 13 章案例，第 14 章综合实战，第 15 章未来趋势。初学者按顺序通读；有经验的开发者快速浏览第一部分，细读第二部分，选读第三、四部分；架构师和技术负责人重点阅读第 3、10、12 章。</desc>
+<defs><marker id="ch01-roadmap-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="ch01-roadmap-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="440" fill="#FFFFFF"/>
+<text x="493" y="34" font-size="12.5" font-weight="600" text-anchor="middle">初学者</text>
+<text x="582" y="24" font-size="12.5" font-weight="600" text-anchor="middle">有经验的</text>
+<text x="582" y="40" font-size="12.5" font-weight="600" text-anchor="middle">开发者</text>
+<text x="671" y="24" font-size="12.5" font-weight="600" text-anchor="middle">架构师、</text>
+<text x="671" y="40" font-size="12.5" font-weight="600" text-anchor="middle">技术负责人</text>
+<rect x="10" y="52" width="432" height="86" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="22" y="74" font-weight="600">第一部分</text>
+<text x="90" y="74" font-size="12.5" fill="#525252">认识上下文工程</text>
+<rect x="22" y="84" width="97" height="44" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="70.5" y="101" font-size="12" text-anchor="middle" fill="#525252">第 1 章</text>
+<text x="70.5" y="119" text-anchor="middle">概念与价值</text>
+<rect x="125" y="84" width="97" height="44" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="173.5" y="101" font-size="12" text-anchor="middle" fill="#525252">第 2 章</text>
+<text x="173.5" y="119" text-anchor="middle">窗口与限制</text>
+<rect x="228" y="84" width="97" height="44" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="276.5" y="101" font-size="12" text-anchor="middle" fill="#525252">第 3 章</text>
+<text x="276.5" y="119" text-anchor="middle">原则与评估</text>
+<rect x="10" y="149" width="432" height="86" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="22" y="171" font-weight="600">第二部分</text>
+<text x="90" y="171" font-size="12.5" fill="#525252">核心技术与策略</text>
+<rect x="22" y="181" width="97" height="44" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="70.5" y="198" font-size="12" text-anchor="middle" fill="#525252">第 4 章</text>
+<text x="70.5" y="216" text-anchor="middle">写入</text>
+<rect x="125" y="181" width="97" height="44" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="173.5" y="198" font-size="12" text-anchor="middle" fill="#525252">第 5 章</text>
+<text x="173.5" y="216" text-anchor="middle">选择</text>
+<rect x="228" y="181" width="97" height="44" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="276.5" y="198" font-size="12" text-anchor="middle" fill="#525252">第 6 章</text>
+<text x="276.5" y="216" text-anchor="middle">压缩</text>
+<rect x="331" y="181" width="97" height="44" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="379.5" y="198" font-size="12" text-anchor="middle" fill="#525252">第 7 章</text>
+<text x="379.5" y="216" text-anchor="middle">隔离</text>
+<rect x="10" y="246" width="432" height="86" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="22" y="268" font-weight="600">第三部分</text>
+<text x="90" y="268" font-size="12.5" fill="#525252">进阶技术与架构</text>
+<rect x="22" y="278" width="97" height="44" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="70.5" y="295" font-size="12" text-anchor="middle" fill="#525252">第 8 章</text>
+<text x="70.5" y="313" text-anchor="middle">工具调用</text>
+<rect x="125" y="278" width="97" height="44" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="173.5" y="295" font-size="12" text-anchor="middle" fill="#525252">第 9 章</text>
+<text x="173.5" y="313" text-anchor="middle">智能体</text>
+<rect x="228" y="278" width="97" height="44" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="276.5" y="295" font-size="12" text-anchor="middle" fill="#525252">第 10 章</text>
+<text x="276.5" y="313" text-anchor="middle">进阶技术</text>
+<rect x="331" y="278" width="97" height="44" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="379.5" y="295" font-size="12" text-anchor="middle" fill="#525252">第 11 章</text>
+<text x="379.5" y="313" text-anchor="middle">反模式</text>
+<rect x="10" y="343" width="432" height="86" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="22" y="365" font-weight="600">第四部分</text>
+<text x="90" y="365" font-size="12.5" fill="#525252">工程实战与未来演进</text>
+<rect x="22" y="375" width="97" height="44" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="70.5" y="392" font-size="12" text-anchor="middle" fill="#525252">第 12 章</text>
+<text x="70.5" y="410" text-anchor="middle">生产环境</text>
+<rect x="125" y="375" width="97" height="44" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="173.5" y="392" font-size="12" text-anchor="middle" fill="#525252">第 13 章</text>
+<text x="173.5" y="410" text-anchor="middle">案例</text>
+<rect x="228" y="375" width="97" height="44" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="276.5" y="392" font-size="12" text-anchor="middle" fill="#525252">第 14 章</text>
+<text x="276.5" y="410" text-anchor="middle">综合实战</text>
+<rect x="331" y="375" width="97" height="44" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="379.5" y="392" font-size="12" text-anchor="middle" fill="#525252">第 15 章</text>
+<text x="379.5" y="410" text-anchor="middle">未来趋势</text>
+<rect x="454" y="52" width="78" height="377" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="493" y="236" text-anchor="middle">按顺序</text>
+<text x="493" y="255" text-anchor="middle">通读</text>
+<rect x="543" y="52" width="78" height="86" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="582" y="100" font-size="13" text-anchor="middle">快速浏览</text>
+<rect x="543" y="149" width="78" height="86" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="582" y="197" font-size="13" text-anchor="middle">细读</text>
+<rect x="543" y="246" width="78" height="183" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="582" y="342.5" font-size="13" text-anchor="middle">按需选读</text>
+<rect x="632" y="52" width="78" height="86" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="671" y="100" font-size="13" text-anchor="middle">第 3 章</text>
+<text x="671" y="197" text-anchor="middle" fill="#525252">—</text>
+<rect x="632" y="246" width="78" height="86" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="671" y="294" font-size="13" text-anchor="middle">第 10 章</text>
+<rect x="632" y="343" width="78" height="86" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="671" y="391" font-size="13" text-anchor="middle">第 12 章</text>
+</svg>

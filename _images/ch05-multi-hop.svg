@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 424" width="720" height="424" role="img" aria-labelledby="ch05-multi-hop-t ch05-multi-hop-d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="ch05-multi-hop-t">多跳检索：后一跳的查询来自前一跳的结果</title>
+<desc id="ch05-multi-hop-d">初始问题是某产品负责人所在部门的预算是多少。第一跳查询谁负责该产品、属于哪个部门，检索后提取出负责人和部门。第二跳用提取出的部门生成新查询，检索该部门的预算，提取出预算金额。最后综合两跳的结果，附上每一步的来源。</desc>
+<defs><marker id="ch05-multi-hop-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="ch05-multi-hop-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="424" fill="#FFFFFF"/>
+<rect x="210" y="10" width="300" height="54" rx="27" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360" y="32.5" font-weight="600" text-anchor="middle">初始问题</text>
+<text x="360" y="51.5" font-size="12.5" text-anchor="middle" fill="#525252">某产品负责人所在部门的预算是多少？</text>
+<rect x="10" y="96" width="700" height="100" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="24" y="151" font-weight="600">第一跳</text>
+<rect x="92" y="110" width="182" height="72" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="183" y="132" text-anchor="middle">生成查询</text>
+<text x="183" y="151" font-size="12.5" text-anchor="middle" fill="#525252">谁负责该产品，</text>
+<text x="183" y="170" font-size="12.5" text-anchor="middle" fill="#525252">属于哪个部门？</text>
+<rect x="330" y="110" width="110" height="72" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="385" y="151" text-anchor="middle">检索</text>
+<rect x="520" y="110" width="176" height="72" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="608" y="141.5" text-anchor="middle">提取关键信息</text>
+<text x="608" y="160.5" font-size="12.5" text-anchor="middle" fill="#525252">负责人、所在部门</text>
+<path d="M274 146L329 146" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch05-multi-hop-a)"/>
+<path d="M440 146L519 146" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch05-multi-hop-a)"/>
+<rect x="10" y="236" width="700" height="100" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="24" y="291" font-weight="600">第二跳</text>
+<rect x="92" y="250" width="182" height="72" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="183" y="272" text-anchor="middle">生成新查询</text>
+<text x="183" y="291" font-size="12.5" text-anchor="middle" fill="#525252">该部门的</text>
+<text x="183" y="310" font-size="12.5" text-anchor="middle" fill="#525252">预算是多少？</text>
+<rect x="330" y="250" width="110" height="72" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="385" y="291" text-anchor="middle">检索</text>
+<rect x="520" y="250" width="176" height="72" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="608" y="281.5" text-anchor="middle">提取关键信息</text>
+<text x="608" y="300.5" font-size="12.5" text-anchor="middle" fill="#525252">部门预算</text>
+<path d="M274 286L329 286" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch05-multi-hop-a)"/>
+<path d="M440 286L519 286" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch05-multi-hop-a)"/>
+<path d="M360 64L360 72Q360 80 352 80L191 80Q183 80 183 88L183 109" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch05-multi-hop-a)"/>
+<path d="M608 182L608 208Q608 216 600 216L191 216Q183 216 183 224L183 249" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch05-multi-hop-a)"/>
+<rect x="319.25" y="205.5" width="151.5" height="21" fill="#FFFFFF"/>
+<text x="395" y="220.5" font-size="12.5" text-anchor="middle" fill="#393939">用查到的部门生成新查询</text>
+<rect x="497" y="366" width="214" height="50" rx="25" fill="#D0E2FF" stroke="#0F62FE" stroke-width="2"/>
+<text x="604" y="386.5" font-weight="600" text-anchor="middle">综合结果</text>
+<text x="604" y="405.5" font-size="12.5" text-anchor="middle" fill="#525252">附每一步的来源</text>
+<path d="M608 322L608 365" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch05-multi-hop-a)"/>
+</svg>

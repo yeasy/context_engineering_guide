@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 232" width="720" height="232" role="img" aria-labelledby="ch05-embedding-steps-t ch05-embedding-steps-d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="ch05-embedding-steps-t">一段文本怎样变成一个向量</title>
+<desc id="ch05-embedding-steps-d">示例文本“检索增强生成”先分词为检索、增强、生成三个 Token，再经 Transformer 编码，每个 Token 得到一个向量，池化把三个向量合并为一个，可选的归一化把它缩放为单位长度。Token 的切分仅为示意。</desc>
+<defs><marker id="ch05-embedding-steps-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="ch05-embedding-steps-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="232" fill="#FFFFFF"/>
+<text x="50" y="30" font-size="12.5" font-weight="600" text-anchor="middle">输入文本</text>
+<text x="194" y="30" font-size="12.5" font-weight="600" text-anchor="middle">Token 序列</text>
+<text x="347" y="22" font-size="12.5" font-weight="600" text-anchor="middle">每个 Token</text>
+<text x="347" y="39" font-size="12.5" font-weight="600" text-anchor="middle">一个向量</text>
+<text x="509" y="22" font-size="12.5" font-weight="600" text-anchor="middle">整段文本</text>
+<text x="509" y="39" font-size="12.5" font-weight="600" text-anchor="middle">一个向量</text>
+<text x="666" y="22" font-size="12.5" font-weight="600" text-anchor="middle">单位长度</text>
+<text x="666" y="39" font-size="12.5" font-weight="600" text-anchor="middle">的向量</text>
+<rect x="10" y="90" width="80" height="68" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="50" y="119.5" font-size="13" text-anchor="middle">检索增强</text>
+<text x="50" y="138.5" font-size="13" text-anchor="middle">生成</text>
+<rect x="154" y="74" width="80" height="28" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="194" y="93" font-size="13" text-anchor="middle">检索</text>
+<rect x="154" y="110" width="80" height="28" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="194" y="129" font-size="13" text-anchor="middle">增强</text>
+<rect x="154" y="146" width="80" height="28" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="194" y="165" font-size="13" text-anchor="middle">生成</text>
+<rect x="298" y="77" width="14" height="22" rx="0" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<rect x="312" y="77" width="14" height="22" rx="0" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<rect x="326" y="77" width="14" height="22" rx="0" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<rect x="340" y="77" width="14" height="22" rx="0" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<rect x="354" y="77" width="14" height="22" rx="0" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<rect x="368" y="77" width="14" height="22" rx="0" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<rect x="382" y="77" width="14" height="22" rx="0" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<rect x="298" y="113" width="14" height="22" rx="0" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<rect x="312" y="113" width="14" height="22" rx="0" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<rect x="326" y="113" width="14" height="22" rx="0" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<rect x="340" y="113" width="14" height="22" rx="0" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<rect x="354" y="113" width="14" height="22" rx="0" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<rect x="368" y="113" width="14" height="22" rx="0" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<rect x="382" y="113" width="14" height="22" rx="0" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<rect x="298" y="149" width="14" height="22" rx="0" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<rect x="312" y="149" width="14" height="22" rx="0" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<rect x="326" y="149" width="14" height="22" rx="0" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<rect x="340" y="149" width="14" height="22" rx="0" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<rect x="354" y="149" width="14" height="22" rx="0" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<rect x="368" y="149" width="14" height="22" rx="0" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<rect x="382" y="149" width="14" height="22" rx="0" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<rect x="460" y="113" width="14" height="22" rx="0" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<rect x="474" y="113" width="14" height="22" rx="0" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<rect x="488" y="113" width="14" height="22" rx="0" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<rect x="502" y="113" width="14" height="22" rx="0" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<rect x="516" y="113" width="14" height="22" rx="0" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<rect x="530" y="113" width="14" height="22" rx="0" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<rect x="544" y="113" width="14" height="22" rx="0" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<rect x="622" y="113" width="12.5" height="22" fill="#EDF5FF" stroke="#4589FF" stroke-dasharray="3 2"/>
+<rect x="634.5" y="113" width="12.5" height="22" fill="#EDF5FF" stroke="#4589FF" stroke-dasharray="3 2"/>
+<rect x="647" y="113" width="12.5" height="22" fill="#EDF5FF" stroke="#4589FF" stroke-dasharray="3 2"/>
+<rect x="659.5" y="113" width="12.5" height="22" fill="#EDF5FF" stroke="#4589FF" stroke-dasharray="3 2"/>
+<rect x="672" y="113" width="12.5" height="22" fill="#EDF5FF" stroke="#4589FF" stroke-dasharray="3 2"/>
+<rect x="684.5" y="113" width="12.5" height="22" fill="#EDF5FF" stroke="#4589FF" stroke-dasharray="3 2"/>
+<rect x="697" y="113" width="12.5" height="22" fill="#EDF5FF" stroke="#4589FF" stroke-dasharray="3 2"/>
+<path d="M94 124L149 124" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch05-embedding-steps-a)"/>
+<text x="121" y="114.5" font-size="12.5" text-anchor="middle" fill="#393939">分词</text>
+<path d="M238 124L293 124" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch05-embedding-steps-a)"/>
+<text x="265" y="114.5" font-size="12.5" text-anchor="middle" fill="#393939">编码</text>
+<path d="M400 124L455 124" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch05-embedding-steps-a)"/>
+<text x="427" y="114.5" font-size="12.5" text-anchor="middle" fill="#393939">池化</text>
+<path d="M562 124L617 124" fill="none" stroke="#8D8D8D" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ch05-embedding-steps-a)"/>
+<text x="589" y="114.5" font-size="12.5" text-anchor="middle" fill="#393939">归一化</text>
+<text x="589" y="143.5" font-size="12" text-anchor="middle" fill="#393939">可选</text>
+<text x="360" y="214" font-size="12" text-anchor="middle" fill="#525252">Token 切分和向量格数仅为示意</text>
+</svg>

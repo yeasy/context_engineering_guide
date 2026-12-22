@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 316" width="720" height="316" role="img" aria-labelledby="ch05-two-stage-funnel-t ch05-two-stage-funnel-d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="ch05-two-stage-funnel-t">两阶段检索逐步缩小范围</title>
+<desc id="ch05-two-stage-funnel-d">第一阶段召回用计算量小的向量检索处理全部文档块，得到候选集，例如 100 条。第二阶段重排序用计算量大的交叉编码器逐条计算候选与查询的相关性，得到最终结果，例如 5 条。第一阶段漏掉的内容，重排序无法补回。</desc>
+<defs><marker id="ch05-two-stage-funnel-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="ch05-two-stage-funnel-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="316" fill="#FFFFFF"/>
+<rect x="10" y="68" width="96" height="180" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="58" y="154" font-weight="600" text-anchor="middle">全部</text>
+<text x="58" y="173" font-weight="600" text-anchor="middle">文档块</text>
+<path d="M114 68.0L292 106.0V210.0L114 248.0Z" fill="#F7F8FA" stroke="#DDE1E6"/>
+<text x="203" y="144" font-weight="600" text-anchor="middle">第一阶段：召回</text>
+<text x="203" y="165" font-size="12.5" text-anchor="middle" fill="#525252">向量检索</text>
+<text x="203" y="184" font-size="12.5" text-anchor="middle" fill="#525252">每条计算量小</text>
+<rect x="300" y="106" width="104" height="104" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="352" y="153.5" font-weight="600" text-anchor="middle">候选集</text>
+<text x="352" y="172.5" font-size="12.5" text-anchor="middle" fill="#525252">如 100 条</text>
+<path d="M412 106.0L590 124.0V192.0L412 210.0Z" fill="#F7F8FA" stroke="#DDE1E6"/>
+<text x="501" y="144" font-weight="600" text-anchor="middle">第二阶段：重排序</text>
+<text x="501" y="165" font-size="12.5" text-anchor="middle" fill="#525252">交叉编码器逐条计算</text>
+<text x="501" y="184" font-size="12.5" text-anchor="middle" fill="#525252">每条计算量大</text>
+<rect x="598" y="124" width="112" height="68" rx="6" fill="#D0E2FF" stroke="#0F62FE" stroke-width="2"/>
+<text x="654" y="153.5" font-weight="600" text-anchor="middle">最终结果</text>
+<text x="654" y="172.5" font-size="12.5" text-anchor="middle" fill="#525252">如 5 条</text>
+<rect x="297" y="10" width="110" height="36" rx="18" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="352" y="33" text-anchor="middle">查询</text>
+<path d="M297 28L211 28Q203 28 203 36L203 86" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch05-two-stage-funnel-a)"/>
+<path d="M407 28L493 28Q501 28 501 36L501 115" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch05-two-stage-funnel-a)"/>
+<path d="M203 230L203 262" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#ch05-two-stage-funnel-r)"/>
+<rect x="103" y="263" width="200" height="46" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="203" y="281.5" text-anchor="middle">漏掉的内容</text>
+<text x="203" y="300.5" font-size="12.5" text-anchor="middle" fill="#525252">重排序无法补回</text>
+</svg>

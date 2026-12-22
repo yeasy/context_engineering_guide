@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" role="img" aria-labelledby="ch01-roadmap-t ch01-roadmap-d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="ch01-roadmap-t">Book structure and learning paths</title>
+<desc id="ch01-roadmap-d">The book has four parts and fifteen chapters. Part I: 1 concepts, 2 context windows, 3 framework. Part II: 4 write, 5 select, 6 compress, 7 isolate. Part III: 8 tools, 9 agents, 10 advanced techniques, 11 antipatterns. Part IV: 12 production, 13 case studies, 14 project, 15 future trends. Beginners read in order. Experienced developers skim Part I, study Part II, and choose from Parts III and IV. Architects and technical leads focus on Chapters 3, 10, and 12.</desc>
+<defs><marker id="ch01-roadmap-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="ch01-roadmap-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="440" fill="#FFFFFF"/>
+<text x="493" y="34" font-size="12.5" font-weight="600" text-anchor="middle">Beginners</text>
+<text x="582" y="24" font-size="12.5" font-weight="600" text-anchor="middle">Experienced</text>
+<text x="582" y="40" font-size="12.5" font-weight="600" text-anchor="middle">developers</text>
+<text x="671" y="24" font-size="12.5" font-weight="600" text-anchor="middle">Architects,</text>
+<text x="671" y="40" font-size="12.5" font-weight="600" text-anchor="middle">tech leads</text>
+<rect x="10" y="52" width="432" height="86" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="22" y="74" font-weight="600">Part I</text>
+<text x="84" y="74" font-size="12.5" fill="#525252">Introduction to Context Engineering</text>
+<rect x="22" y="84" width="97" height="44" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="70.5" y="101" font-size="12" text-anchor="middle" fill="#525252">Chapter 1</text>
+<text x="70.5" y="119" font-size="13" text-anchor="middle">Concepts</text>
+<rect x="125" y="84" width="97" height="44" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="173.5" y="101" font-size="12" text-anchor="middle" fill="#525252">Chapter 2</text>
+<text x="173.5" y="119" font-size="13" text-anchor="middle">Windows</text>
+<rect x="228" y="84" width="97" height="44" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="276.5" y="101" font-size="12" text-anchor="middle" fill="#525252">Chapter 3</text>
+<text x="276.5" y="119" font-size="13" text-anchor="middle">Framework</text>
+<rect x="10" y="149" width="432" height="86" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="22" y="171" font-weight="600">Part II</text>
+<text x="84" y="171" font-size="12.5" fill="#525252">Core Techniques and Strategies</text>
+<rect x="22" y="181" width="97" height="44" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="70.5" y="198" font-size="12" text-anchor="middle" fill="#525252">Chapter 4</text>
+<text x="70.5" y="216" font-size="13" text-anchor="middle">Write</text>
+<rect x="125" y="181" width="97" height="44" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="173.5" y="198" font-size="12" text-anchor="middle" fill="#525252">Chapter 5</text>
+<text x="173.5" y="216" font-size="13" text-anchor="middle">Select</text>
+<rect x="228" y="181" width="97" height="44" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="276.5" y="198" font-size="12" text-anchor="middle" fill="#525252">Chapter 6</text>
+<text x="276.5" y="216" font-size="13" text-anchor="middle">Compress</text>
+<rect x="331" y="181" width="97" height="44" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="379.5" y="198" font-size="12" text-anchor="middle" fill="#525252">Chapter 7</text>
+<text x="379.5" y="216" font-size="13" text-anchor="middle">Isolate</text>
+<rect x="10" y="246" width="432" height="86" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="22" y="268" font-weight="600">Part III</text>
+<text x="84" y="268" font-size="12.5" fill="#525252">Advanced Techniques and Architectures</text>
+<rect x="22" y="278" width="97" height="44" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="70.5" y="295" font-size="12" text-anchor="middle" fill="#525252">Chapter 8</text>
+<text x="70.5" y="313" font-size="13" text-anchor="middle">Tools</text>
+<rect x="125" y="278" width="97" height="44" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="173.5" y="295" font-size="12" text-anchor="middle" fill="#525252">Chapter 9</text>
+<text x="173.5" y="313" font-size="13" text-anchor="middle">Agents</text>
+<rect x="228" y="278" width="97" height="44" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="276.5" y="295" font-size="12" text-anchor="middle" fill="#525252">Chapter 10</text>
+<text x="276.5" y="313" font-size="13" text-anchor="middle">Advanced</text>
+<rect x="331" y="278" width="97" height="44" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="379.5" y="295" font-size="12" text-anchor="middle" fill="#525252">Chapter 11</text>
+<text x="379.5" y="313" font-size="13" text-anchor="middle">Antipatterns</text>
+<rect x="10" y="343" width="432" height="86" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="22" y="365" font-weight="600">Part IV</text>
+<text x="84" y="365" font-size="12.5" fill="#525252">Engineering Practice and Future Directions</text>
+<rect x="22" y="375" width="97" height="44" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="70.5" y="392" font-size="12" text-anchor="middle" fill="#525252">Chapter 12</text>
+<text x="70.5" y="410" font-size="13" text-anchor="middle">Production</text>
+<rect x="125" y="375" width="97" height="44" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="173.5" y="392" font-size="12" text-anchor="middle" fill="#525252">Chapter 13</text>
+<text x="173.5" y="410" font-size="13" text-anchor="middle">Case studies</text>
+<rect x="228" y="375" width="97" height="44" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="276.5" y="392" font-size="12" text-anchor="middle" fill="#525252">Chapter 14</text>
+<text x="276.5" y="410" font-size="13" text-anchor="middle">Project</text>
+<rect x="331" y="375" width="97" height="44" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="379.5" y="392" font-size="12" text-anchor="middle" fill="#525252">Chapter 15</text>
+<text x="379.5" y="410" font-size="13" text-anchor="middle">Future trends</text>
+<rect x="454" y="52" width="78" height="377" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="493" y="236" text-anchor="middle">Read in</text>
+<text x="493" y="255" text-anchor="middle">order</text>
+<rect x="543" y="52" width="78" height="86" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="582" y="100" font-size="13" text-anchor="middle">Skim</text>
+<rect x="543" y="149" width="78" height="86" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="582" y="197" font-size="13" text-anchor="middle">Study</text>
+<rect x="543" y="246" width="78" height="183" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="582" y="342.5" font-size="13" text-anchor="middle">Choose</text>
+<rect x="632" y="52" width="78" height="86" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="671" y="100" font-size="13" text-anchor="middle">Chapter 3</text>
+<text x="671" y="197" text-anchor="middle" fill="#525252">—</text>
+<rect x="632" y="246" width="78" height="86" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="671" y="294" font-size="13" text-anchor="middle">Chapter 10</text>
+<rect x="632" y="343" width="78" height="86" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="671" y="391" font-size="13" text-anchor="middle">Chapter 12</text>
+</svg>
