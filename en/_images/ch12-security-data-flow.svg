@@ -13,7 +13,7 @@
 
   <rect width="960" height="600" rx="28" fill="url(#bg)" />
   <text x="56" y="62" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#16324f">Context security from input to output</text>
-  <text x="56" y="92" font-family="Arial, sans-serif" font-size="15" fill="#486581">Apply controls when writing, retrieving, assembling, generating, releasing, and auditing content.</text>
+  <text x="56" y="92" font-family="Arial, sans-serif" font-size="15" fill="#486581">Check every stage: input, retrieval, assembly, generation, output, and auditing.</text>
 
   <g filter="url(#shadow)">
     <rect x="54" y="150" width="120" height="70" rx="18" fill="#16324f" />
@@ -22,7 +22,7 @@
   <g filter="url(#shadow)">
     <rect x="206" y="150" width="144" height="70" rx="18" fill="#3e7cb1" />
     <text x="278" y="183" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#ffffff">Validate input</text>
-    <text x="278" y="205" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#ebf4fa">Check for injection</text>
+    <text x="278" y="205" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#ebf4fa">Length limit · flagging</text>
   </g>
   <g filter="url(#shadow)">
     <rect x="382" y="150" width="160" height="70" rx="18" fill="#2a9d8f" />
@@ -32,7 +32,7 @@
   <g filter="url(#shadow)">
     <rect x="574" y="150" width="154" height="70" rx="18" fill="#e9c46a" />
     <text x="651" y="183" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#3b2f16">Build prompt</text>
-    <text x="651" y="205" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#3b2f16">Trust labels · filter PII</text>
+    <text x="651" y="205" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#3b2f16">Trust labels · escaping</text>
   </g>
   <g filter="url(#shadow)">
     <rect x="760" y="150" width="146" height="70" rx="18" fill="#e76f51" />
@@ -43,7 +43,7 @@
   <g filter="url(#shadow)">
     <rect x="638" y="298" width="156" height="72" rx="18" fill="#7c5cff" />
     <text x="716" y="331" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#ffffff">Review output</text>
-    <text x="716" y="353" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#ffffff">Score, redact, or block</text>
+    <text x="716" y="353" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#ffffff">Redact PII · block secrets</text>
   </g>
   <g filter="url(#shadow)">
     <rect x="820" y="298" width="86" height="72" rx="18" fill="#264653" />
@@ -58,7 +58,7 @@
   <g filter="url(#shadow)">
     <rect x="54" y="430" width="852" height="92" rx="20" fill="#ffffff" stroke="#d6e2ee" />
     <text x="82" y="466" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#16324f">Controls across all stages</text>
-    <text x="82" y="494" font-family="Arial, sans-serif" font-size="14" fill="#486581">Immutable logs · Encryption and key management · Least privilege · Retention · Alerts · Compliance reports</text>
+    <text x="82" y="494" font-family="Arial, sans-serif" font-size="14" fill="#486581">Tamper-evident logs · Encryption and key management · Least privilege · Retention · Alerts · Compliance reports</text>
     <text x="82" y="516" font-family="Arial, sans-serif" font-size="13" fill="#627d98">These controls apply throughout the context pipeline.</text>
   </g>
 
@@ -70,8 +70,8 @@
   <polygon points="574,185 560,177 560,193" fill="#9fb3c8" />
   <line x1="728" y1="185" x2="760" y2="185" stroke="#9fb3c8" stroke-width="4" />
   <polygon points="760,185 746,177 746,193" fill="#9fb3c8" />
-  <line x1="833" y1="220" x2="833" y2="298" stroke="#9fb3c8" stroke-width="4" />
-  <polygon points="833,298 825,284 841,284" fill="#9fb3c8" />
+  <line x1="777" y1="220" x2="777" y2="298" stroke="#9fb3c8" stroke-width="4" />
+  <polygon points="777,298 769,284 785,284" fill="#9fb3c8" />
   <line x1="794" y1="334" x2="820" y2="334" stroke="#9fb3c8" stroke-width="4" />
   <polygon points="820,334 806,326 806,342" fill="#9fb3c8" />
   <line x1="366" y1="334" x2="462" y2="220" stroke="#9fb3c8" stroke-width="4" />

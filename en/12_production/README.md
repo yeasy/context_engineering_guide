@@ -1,26 +1,20 @@
 # Chapter 12 Production Best Practices
 
-> **Learning objectives**: Learn to take a prototype into production by designing workflows, optimizing performance, monitoring behavior, and managing security.
+A demo that answers correctly is not ready for release. In production, the same system must cope with a changing knowledge base, users with different permissions, bursts of traffic, and malicious input, and still respond on time and within budget. What a request costs, how long it takes, whether a wrong answer can be traced to its cause, and whether data leaks all depend heavily on how the context for that request was assembled.
 
-Previous chapters covered how to write, select, compress, and isolate context. This chapter examines what it takes to apply these four strategies reliably in production.
+This chapter starts with the process from design to release. It then covers performance and cost, observability, and security, and ends with troubleshooting.
 
-Production systems raise four practical questions.
+## Chapter Map
 
-- **Performance**: In latency-sensitive applications, how do you balance context quality against response time?
-- **Cost**: How do you model, monitor, and optimize token consumption for long contexts?
-- **Reliability**: How can the system degrade gracefully when RAG retrieval fails, the context window overflows, or a cache lookup misses?
-- **Security**: How do you prevent context injection, data leaks, and unauthorized access?
+- [12.1 Context Engineering Workflow](12.1_workflow.md): Design, testing, gradual release, and managing prompts, models, and indexes as one version
+- [12.2 Performance Optimization and Cost Control](12.2_optimization.md): Latency metrics, ordering for prefix caching, model tiers, cost monitoring, and retries
+  - [12.2.7 A Framework for Cost Modeling and ROI Analysis](12.2.7_cost_modeling_roi.md): Calculating the cost of a request, the break-even point for caching, and return on investment
+  - [12.2.8 Estimating Cost Savings by Industry](12.2.8_cost_optimization_industry.md): Four hypothetical cases that show why the same technique gives different results
+- [12.3 Observability and Debugging](12.3_observability.md): Metrics, logs, traces, context snapshots, and choosing tools
+- [12.4 Security and Governance](12.4_security.md): Prompt injection, permissions, governance, and the main regulations
+  - [12.4.7 A Closer Look at Security and Compliance in Context Engineering](12.4.7_security_compliance.md): Runnable implementations of isolation, redaction, and audit logs
+- [12.5 Troubleshooting and Diagnosis](12.5_troubleshooting.md): Steps for each kind of fault and three worked examples
 
-By the end of this chapter, you should be able to establish an operations process for your production context engineering system that you can measure, monitor, and continually improve.
+---
 
-## Chapter Contents
-
-- [12.1 Context Engineering Workflow](12.1_workflow.md)
-- [12.2 Performance Optimization and Cost Control](12.2_optimization.md)
-  - [12.2.7 A Framework for Cost Modeling and ROI Analysis](12.2.7_cost_modeling_roi.md)
-  - [12.2.8 Cost Optimization Estimates by Industry](12.2.8_cost_optimization_industry.md)
-- [12.3 Observability and Debugging](12.3_observability.md)
-- [12.4 Security and Governance](12.4_security.md)
-  - [12.4.7 In Depth: Security and Compliance in Context Engineering](12.4.7_security_compliance.md)
-- [12.5 Troubleshooting and Diagnosis](12.5_troubleshooting.md)
-- [Chapter Summary](summary.md)
+**Next section**: [12.1 Context Engineering Workflow](12.1_workflow.md)

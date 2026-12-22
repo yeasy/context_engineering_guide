@@ -1,63 +1,14 @@
 ## Chapter Summary
 
-This chapter covered best practices for context engineering in production, including workflows, performance optimization, observability, security governance, and troubleshooting.
+**Manage production context like software you release: with versions, budgets, and traces, and with permissions enforced by code rather than prompts.**
 
-### Key Concepts
-
-| Concept | Definition |
-|------|------|
-| Production workflow | The full lifecycle from design through deployment and optimization |
-| Latency optimization | Techniques for reducing response time |
-| Throughput optimization | Methods for increasing system processing capacity |
-| Cost control | Management of token and infrastructure costs |
-| Observability | Understanding system state through logs, metrics, and traces |
-| Prompt injection | An attack in which malicious input attempts to override system instructions |
-| Progressive rollout | A deployment strategy that gradually increases the share of traffic routed to a new version |
-
-### Key Takeaways
-
-1. **Taking a system into production is a systems engineering effort**: It requires full lifecycle management, coordination across roles, and a process for continuous improvement.
-
-2. **Balance performance and cost**: Make trade-offs based on business priorities. Use a tiered model strategy to reduce costs and improve efficiency through caching and reuse.
-
-3. **Observability is essential**: Logs capture key events, metrics track system health, and traces help pinpoint problems.
-
-4. **Security requires attention**: Defend against prompt injection, prevent sensitive information leaks, and establish auditing and compliance mechanisms.
-
-5. **Optimization is ongoing**: Use monitoring data to guide decisions, diagnose problems systematically, and learn from failures.
-
-### Common Misconceptions
-
-- **Misconception 1**: The work is done once the system goes live.
-  **Reality**: Production systems require continuous monitoring and optimization.
-
-- **Misconception 2**: Optimization is solely about speed.
-  **Reality**: Cost, quality, and reliability also matter.
-
-- **Misconception 3**: Security can wait.
-  **Reality**: Address security from the design stage onward.
-
-- **Misconception 4**: Wait until problems occur to address them.
-  **Reality**: Set up early warnings to detect emerging problems.
-
-### Practical Recommendations
-
-1. **Establish a complete workflow**: Cover design, development, testing, deployment, monitoring, and optimization.
-
-2. **Monitor key metrics**: Track token usage, latency distributions, error rates, and cost trends.
-
-3. **Prepare contingency plans**: Establish rapid rollback mechanisms, fallback strategies, and incident response procedures.
-
-4. **Review and optimize regularly**: Analyze data periodically to identify opportunities for improvement.
-
-5. **Design for security from the start**: Include input validation, output filtering, access controls, and audit trails.
-
-6. **Document key decisions**: Record design choices and their rationale to simplify future maintenance.
-
-### Coming Up
-
-The next chapter uses comprehensive case studies to show how to apply the preceding concepts and techniques to complex real-world scenarios.
+- **Workflow (12.1)**: Test, gradually release, and roll back prompts, models, tool definitions, retrieval parameters, and indexes as one version. Feed live failures back into the evaluation set.
+- **Performance and cost (12.2)**: Reduce tokens first, then put unchanging content at the front so that the cache can match it. Compare the cost per successful task, not per request.
+- **Cost estimates (12.2.7 and 12.2.8)**: The hit rate decides whether caching saves money. ROI must include both maintenance costs and business benefits. The same technique can lead to opposite conclusions in different industries.
+- **Observability (12.3)**: Use metrics to spot anomalies, traces to locate the stage, and snapshots to reproduce errors. Store original text separately from ordinary logs.
+- **Security and governance (12.4 and 12.4.7)**: Assume that an injection can succeed. Limit the damage with least privilege, approvals, permission filters at retrieval, redaction, and audit logs. Check which regulations apply to your business and when they take effect.
+- **Troubleshooting (12.5)**: Check whether the correct content reached the context to tell retrieval problems from generation problems. Rule out one kind of cause at each step.
 
 ---
 
-> 📝 **Found an error or have a suggestion?** Open an [Issue](https://github.com/yeasy/context_engineering_guide/issues) or submit a [PR](https://github.com/yeasy/context_engineering_guide/pulls).
+**Next chapter**: [Chapter 13 Industry Applications and Architecture Case Studies](../13_cases/README.md)
