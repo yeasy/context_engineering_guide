@@ -1,18 +1,18 @@
 # 第十章 进阶技术与架构
 
-上下文工程是一个快速发展的领域，新技术不断涌现。本章介绍几项重要的进阶技术：Agentic [RAG](../05_select/5.1_rag_principles.md)、Graph RAG、自适应上下文管理、长上下文模型应用以及多模态上下文管理。
+前面各章的方法可以应付大多数问题，本章讨论它们不够用的情形：一次检索找不齐证据，答案分散在实体关系中，资料长达百万 Token，输入包含图像和音视频，或任务要持续数天。
 
-这些技术代表上下文工程的前沿方向，可用于构建更智能、更强大的 AI 系统。
+对应的技术都有代价。自主检索增加调用轮次，图谱需要构建和维护，长上下文提高费用和延迟，图片带来新的注入途径，长时间运行会累积错误。因此，各节除了说明做法，还会说明什么时候值得采用、怎样检验效果，以及何时停止。
 
-## 本章内容
+## 章节地图
 
-- [10.1 自主检索增强生成与自主检索](10.1_agentic_rag.md)
-- [10.2 Graph RAG 与知识图谱](10.2_graph_rag.md)
-- [10.3 自适应与智能上下文管理](10.3_adaptive_context.md)
-- [10.4 长上下文模型应用](10.4_long_context.md)
-- [10.5 多模态上下文管理](10.5_multimodal_context.md)
-- [10.6 Graph RAG 失败案例分析](10.6_graph_rag_failures.md)
-- [10.7 多模态上下文安全策略](10.7_multimodal_context_security.md)
-- [10.8 长时间任务的上下文策略](10.8_long_horizon_tasks.md)
-- [10.9 Context→Harness→External Loop](10.9_context_harness_external_loop.md)
+- [10.1 自主检索增强生成（Agentic RAG）](10.1_agentic_rag.md)：由模型决定检索什么，由程序决定何时停止
+- [10.2 Graph RAG 与知识图谱](10.2_graph_rag.md)：用图处理关系问题和全局问题，与普通 RAG 的实测对比
+- [10.3 自适应与智能上下文管理](10.3_adaptive_context.md)：根据任务和评估结果调整内容，按需加载，移除失效信息
+- [10.4 长上下文模型应用](10.4_long_context.md)：何时读全文，何时检索，怎样组织和评测长输入
+- [10.5 多模态上下文管理](10.5_multimodal_context.md)：估算和控制图像、音频、视频的 Token，减少误读
+- [10.6 Graph RAG 常见失败与试点评估](10.6_graph_rag_failures.md)：抽取、消歧、查询和更新中的问题，以及用试点决定是否扩大
+- [10.7 多模态上下文安全策略](10.7_multimodal_context_security.md)：图片中的隐藏指令和敏感信息，以及怎样限制后果
+- [10.8 长时间任务的上下文策略](10.8_long_horizon_tasks.md)：拆分任务、留下状态，使后续会话能够继续
+- [10.9 上下文、Harness 与外部循环](10.9_context_harness_external_loop.md)：由谁启动下一轮，依据什么完成，何时交给人
 - [本章小结](summary.md)
