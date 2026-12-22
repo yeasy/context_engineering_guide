@@ -1,261 +1,86 @@
 # Appendix B: Tools and Technologies
 
-This appendix lists commonly used tools, frameworks, datasets, and benchmarks for context engineering.
-
----
+This appendix lists common tools, benchmarks, and datasets for context engineering. Features and versions change quickly, so rely on each project’s official documentation.
 
 ## Development Frameworks
 
-### Orchestration and Application Development
-
-#### LangChain
-
-**Overview**: One of the most popular frameworks for developing LLM applications, with comprehensive support for [RAG](../05_select/5.1_rag_principles.md).
-
-**Features**:
-- Extensive collection of components and integrations
-- Active community
-- Detailed documentation
-
-**Website**: [LangChain](https://langchain.com)
-
-#### LlamaIndex
-
-**Overview**: An LLM framework focused on data indexing and retrieval.
-
-**Features**:
-- Multiple index structures
-- Flexible retrieval strategies
-- Graph RAG support
-
-**Website**: [LlamaIndex](https://llamaindex.ai)
-
-#### Haystack
-
-**Overview**: An end-to-end NLP framework for building complete RAG pipelines.
-
-**Features**:
-- Production readiness
-- Visual pipeline editing
-- Integrated evaluation tools
-
-**Website**: [Haystack](https://haystack.deepset.ai)
-
-### Agent Frameworks
-
-#### LangGraph
-
-**Overview**: A graph-based framework in the LangChain ecosystem for stateful multi-agent orchestration.
-
-**Features**:
-- Fine-grained control over loops
-- Robust state persistence
-
-#### AutoGen
-
-**Overview**: A Microsoft framework for multi-agent conversations.
-
-**Features**:
-- Extensive code execution capabilities
-- Flexible group chat patterns
-
----
+| Tool | Purpose |
+|------|------|
+| [LangChain](https://docs.langchain.com/oss/python/langchain/overview) | A general framework for LLM applications and agents with many integrations for models, tools, and retrieval |
+| [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) | A framework for orchestrating stateful agents as graphs, with persistence and human intervention |
+| [LlamaIndex](https://developers.llamaindex.ai/python/framework/) | A data framework focused on document parsing, indexing, and retrieval |
+| [Haystack](https://docs.haystack.deepset.ai/docs/intro) | An open-source framework for building search, RAG, and agent applications from components and pipelines |
+| [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) | Microsoft’s framework for single-agent and multi-agent systems, which succeeds AutoGen, now [archived](https://github.com/microsoft/autogen) |
+| [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/) | A lightweight agent framework with built-in handoffs, guardrails, and tracing |
+| [CrewAI](https://docs.crewai.com/) | A framework for orchestrating multiple agents with assigned roles |
+| [DSPy](https://dspy.ai/current/) | A framework in which code defines a task’s inputs and outputs and optimizers adjust instructions and examples against a metric |
 
 ## Vector Databases
 
-### Pinecone
+See [4.4.2](../04_write/4.4_vector_database.md) for a comparison of features and use cases. The table below links to the official documentation.
 
-**Type**: Fully managed cloud service
-
-**Features**: Ready to use, requires no infrastructure management, quick to set up
-
-### Weaviate
-
-**Type**: Open source/cloud service
-
-**Features**: Broad feature set, GraphQL API, hybrid search support
-
-### Milvus
-
-**Type**: Open source
-
-**Features**: High performance, scalable, suitable for large deployments
-
-### Qdrant
-
-**Type**: Open source
-
-**Features**: Written in Rust, high performance, lightweight
-
-### Chroma
-
-**Type**: Open source
-
-**Features**: Embeddable, easy to use, suitable for prototyping
-
-### LanceDB
-
-**Type**: Open source/cloud service
-
-**Features**: Uses a columnar data format, supports vector, full-text, and hybrid search, and works well with multimodal datasets
-
-### PostgreSQL: pgvector
-
-**Type**: Open-source extension
-
-**Features**: Integrates with existing PostgreSQL infrastructure and benefits from a mature ecosystem
-
-### Elasticsearch / OpenSearch
-
-**Type**: Search engine/managed service
-
-**Features**: Mature support for full-text and vector search, filtering, aggregation, and access control. Well suited to extending existing search systems.
-
-### Redis
-
-**Type**: In-memory database/cloud service
-
-**Features**: Combines low-latency vector search with caching, making it suitable for real-time query processing
-
-### Oracle AI Database 26ai (Long-Term Support Release Replacing Oracle Database 23ai, Released 2025-10)
-
-**Type**: Commercial/cloud service
-
-**Features**: Native AI vector search, enterprise-grade security, high availability
-
-### MySQL: 9.0+ / HeatWave
-
-**Type**: Open source/cloud service
-
-**Features**: A good fit for existing MySQL environments. MySQL 9.0 introduced the native VECTOR type, which MySQL 8.0 does not support. Check the documentation for the specific MySQL version and HeatWave to confirm vector capabilities and deployment options.
-
----
+| Type | Products |
+|------|------|
+| Fully managed service | [Pinecone](https://docs.pinecone.io/) |
+| Dedicated vector database | [Weaviate](https://docs.weaviate.io/weaviate), [Milvus](https://milvus.io/docs), [Qdrant](https://qdrant.tech/documentation/) |
+| Can run in process | [Chroma](https://docs.trychroma.com/), [LanceDB](https://docs.lancedb.com/) |
+| Relational database | [pgvector](https://github.com/pgvector/pgvector) (a PostgreSQL extension), [Oracle AI Database 26ai](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/), [MySQL](https://dev.mysql.com/doc/refman/en/vector.html) (`VECTOR` type available since 9.0) |
+| Search engine | [Elasticsearch](https://www.elastic.co/docs/solutions/search/vector), [OpenSearch](https://docs.opensearch.org/latest/vector-search/) |
+| In-memory database | [Redis](https://redis.io/docs/latest/develop/ai/search-and-query/vectors/) |
 
 ## Embedding Models
 
-### Commercial Services
+See [5.3.4](../05_select/5.3_embeddings.md) for selection criteria.
 
-| Service Type | Example Model | Features |
-|------|------|------|
-| Commercial embedding service | General-purpose embedding model | High quality, easy integration |
-| Commercial embedding service | Multilingual embedding model | Broad language coverage |
-| Cloud provider embedding service | Built-in platform embedding model | Easy integration with existing cloud services |
+- **Hosted services**: [OpenAI](https://developers.openai.com/api/docs/guides/embeddings), [Gemini](https://aistudio.google.com/docs/embeddings), [Cohere](https://docs.cohere.com/docs/embeddings), [Voyage AI](https://docs.voyageai.com/docs/embeddings)
+- **Open models**: [BGE](https://github.com/FlagOpen/FlagEmbedding), [Qwen3-Embedding](https://github.com/QwenLM/Qwen3-Embedding), [E5](https://huggingface.co/intfloat/multilingual-e5-large)
+- **Loading and training**: [Sentence Transformers](https://www.sbert.net/), a Python library for running and fine-tuning embedding and reranking models
 
-### Open-Source Models
+## Evaluation and Observability
 
-| Model Family | Typical Dimensionality | Features |
-|------|------|------|
-| BGE family | On the order of 1,000 | Strong performance in Chinese, multilingual support |
-| E5 family | On the order of 1,000 | Instruction-based embeddings |
-| sentence-transformers | Varies | Wide selection of models |
+| Tool | Purpose |
+|------|------|
+| [Ragas](https://docs.ragas.io/) | Evaluates RAG systems and agents with metrics such as faithfulness, response relevancy, context precision, and context recall |
+| [TruLens](https://www.trulens.org/) | Traces and evaluates applications, using the “RAG triad” to check context relevance, groundedness, and answer relevance |
+| [DeepEval](https://github.com/confident-ai/deepeval) | Lets you write tests for LLM applications in a style similar to Pytest |
+| [LangSmith](https://docs.langchain.com/langsmith/home) | LangChain’s platform for tracing, evaluation, and monitoring, which also supports other frameworks |
+| [Langfuse](https://langfuse.com/) | An open-source tracing and evaluation platform that you can self-host |
+| [Arize Phoenix](https://arize.com/docs/phoenix) | A source-available (Elastic License 2.0) tracing and evaluation tool that you can self-host; Arize AX is the commercial platform |
+| [W&B Weave](https://docs.coreweave.com/products/wandb/weave) | A tracing and evaluation tool for LLM applications from Weights & Biases |
 
----
+See [3.3](../03_framework/3.3_quality_metrics.md) for what the metrics mean and [12.3](../12_production/12.3_observability.md) for production monitoring.
 
-## Evaluation and Benchmarks
+## Benchmarks and Datasets
 
-### Evaluation Tools
+| Name | What It Tests |
+|------|------|
+| [MTEB](https://docs.mteb.org/) | Embedding models on tasks such as retrieval, classification, and clustering, with a leaderboard |
+| [Needle in a Haystack](https://github.com/gkamradt/needle-in-a-haystack) | Finding a single fact in a long text |
+| [RULER](https://github.com/NVIDIA/RULER) | Retrieval, multi-hop tracing, aggregation, and question answering over long contexts |
+| [LongBench](https://github.com/THUDM/LongBench) | Long-text understanding in Chinese and English, including question answering, summarization, and code completion; the repository also contains LongBench v2 |
+| [MS MARCO](https://microsoft.github.io/msmarco/) | Passage retrieval and question answering based on real Bing queries |
+| [HotpotQA](https://hotpotqa.github.io/) | Multi-hop questions that require combining several documents |
 
-#### RAGAS
-
-**Overview**: An automated framework for evaluating RAG system quality.
-
-**Metrics**: Faithfulness, Answer Relevancy, Context Recall.
-
-#### TruLens
-
-**Overview**: A monitoring and evaluation platform for RAG applications that visualizes the RAG Triad.
-
-#### DeepEval
-
-**Overview**: An evaluation framework for LLM applications.
-
-### Performance Benchmarks
-
-- **Needle In A Haystack**: A standard test suite for long-context recall.
-- **Massive Text Embedding Benchmark (MTEB)**: A leading leaderboard for text embedding models.
-
----
-
-## Public Datasets
-
-### RAG Training and Testing
-
-- **MS MARCO**: Microsoft’s large-scale reading comprehension dataset, a gold standard for retrieval tasks.
-- **HotpotQA**: A multihop reasoning question-answering dataset for testing complex RAG capabilities.
-
-### Long Context
-
-- **LongBench**: A multitask benchmark for long-text comprehension that covers summarization, question answering, and code completion.
-
----
-
-## Observability
-
-### LangSmith
-
-A tracing and monitoring platform for LangChain.
-
-### Weights & Biases
-
-A machine learning experiment tracking platform that supports LLM applications.
-
-### Arize
-
-A model monitoring and observability platform.
-
----
+Scores on public benchmarks do not replace evaluation on your own data.
 
 ## MCP Resources
 
-### MCP SDK
+- [Official SDKs](https://modelcontextprotocol.io/docs/sdk): Implementations in TypeScript, Python, C#, Go, Java, and other languages.
+- [MCP Registry](https://registry.modelcontextprotocol.io/): The official registry for finding published MCP servers.
+- [Reference servers](https://github.com/modelcontextprotocol/servers): Examples that demonstrate protocol features. The maintainers state that they are not production-ready.
 
-The official software development kit for MCP.
-
-### Prebuilt MCP Services
-
-- File system services
-- Database services
-- Web scraping services
-- Various API integrations
-
----
-
-## Selection Matrices
-
-### Vector Database Comparison
-
-| Criterion | Pinecone | Weaviate | Milvus | Qdrant | Chroma | LanceDB | pgvector | Elasticsearch / OpenSearch |
-|------|----------|----------|--------|--------|--------|---------|----------|----------------------------|
-| **Deployment model** | Fully managed cloud | Self-hosted/cloud | Self-hosted/cloud | Self-hosted/cloud | Local/cloud | Local/cloud | PostgreSQL extension | Self-hosted/cloud |
-| **Scalability** | Automatic | Moderate | High (cloud-native) | Moderate | Small to medium | Moderate to high | Depends on PostgreSQL | High |
-| **Hybrid search** | Supported | Native support | Supported | Supported | Supported | Supported | Requires additional configuration | Core native capability |
-| **Ecosystem maturity** | High | Moderate to high | High | Moderate | Moderate | Moderate | High (PostgreSQL ecosystem) | High (search ecosystem) |
-| **Operational complexity** | Low | Moderate | Moderate to high | Moderate | Low | Moderate | Low (with existing PostgreSQL) | Moderate to high |
-| **Suitable scale** | Medium to large | Medium | Large | Medium | Prototypes/small to medium | Medium to large | Small to medium | Medium to large |
-| **Cost model** | Usage-based | Open source/cloud | Open source/cloud | Open source/cloud | Open source/cloud | Open source/cloud | Open source | Open source/cloud |
-| **Distinctive strengths** | No infrastructure management | GraphQL | GPU acceleration | High performance with Rust | Rapid prototyping | Multimodal data/lakehouses | Vectors alongside application data | Unified full-text and vector search |
-
-### Orchestration Framework Comparison
-
-| Criterion | LangChain | LlamaIndex | Haystack |
-|------|-----------|------------|----------|
-| **Primary focus** | General-purpose LLM orchestration | Data indexing and retrieval | End-to-end NLP pipelines |
-| **RAG support** | Comprehensive | Highly optimized | Production-grade |
-| **Agent capabilities** | Via LangGraph | Basic support | Basic support |
-| **Learning curve** | Moderate | Moderate | Relatively gentle |
-| **Community activity** | Very high | High | Moderate |
-| **Visualization tools** | LangSmith | Built in | Pipeline Editor |
-| **Best suited for** | General-purpose development | Knowledge-intensive applications | Production deployments |
-
-*Note: These comparisons summarize capabilities as of 2026-03. Consult each project’s official documentation for version-specific features.*
-
----
+Review the permissions and origin of any third-party server before connecting to it. See [8.4](../08_tools/8.4_mcp_protocol.md).
 
 ## Quick Selection Guide
 
-| Scenario | Recommended Options (Example Combinations) |
-|------|----------|
-| Rapid prototyping | Orchestration framework + lightweight vector store |
-| Production deployment | Orchestration framework + production-grade vector database |
-| Enterprise integration | Converged database (Oracle/PG/MySQL) |
-| Research experiments | Open-source model + open-source database |
+Start with the infrastructure you already have. Add a new component only when you reach a real bottleneck.
+
+| Situation | Recommendation |
+|------|------|
+| Local prototype | Chroma or LanceDB, with no separate service to deploy |
+| Already using PostgreSQL | Start with pgvector, which lets you query business data and vectors together |
+| Already using Elasticsearch or OpenSearch | Add vector search to the existing cluster and combine it with full-text search |
+| No capacity to run infrastructure | Pinecone, or a managed version of one of the open-source products above |
+| Large data volume that must be self-hosted | Milvus, Qdrant, or Weaviate, chosen after load testing on your own data |
+| Fixed workflow with simple calls | The model provider’s SDK, without a framework |
+| Need to resume from checkpoints or require human approval | An orchestration framework that persists state, such as LangGraph |

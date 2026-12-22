@@ -78,27 +78,27 @@
   * [Chapter Summary](09_agents/summary.md)
 
 * [Chapter 10 Advanced Techniques and Architectures](10_advanced/README.md)
-  * [10.1 Agentic Retrieval-Augmented Generation and Autonomous Retrieval](10_advanced/10.1_agentic_rag.md)
+  * [10.1 Agentic Retrieval-Augmented Generation (Agentic RAG)](10_advanced/10.1_agentic_rag.md)
   * [10.2 Graph RAG and Knowledge Graphs](10_advanced/10.2_graph_rag.md)
   * [10.3 Adaptive and Intelligent Context Management](10_advanced/10.3_adaptive_context.md)
   * [10.4 Applications of Long-Context Models](10_advanced/10.4_long_context.md)
   * [10.5 Multimodal Context Management](10_advanced/10.5_multimodal_context.md)
-  * [10.6 Case Studies of Graph RAG Failures](10_advanced/10.6_graph_rag_failures.md)
+  * [10.6 Common Graph RAG Failures and Pilot Evaluation](10_advanced/10.6_graph_rag_failures.md)
   * [10.7 Security Strategies for Multimodal Context](10_advanced/10.7_multimodal_context_security.md)
   * [10.8 Context Strategies for Long-Running Tasks](10_advanced/10.8_long_horizon_tasks.md)
-  * [10.9 Context→Harness→External Loop](10_advanced/10.9_context_harness_external_loop.md)
+  * [10.9 Context, Harness, and External Loop](10_advanced/10.9_context_harness_external_loop.md)
   * [Chapter Summary](10_advanced/summary.md)
 
 * [Chapter 11 Antipatterns and Common Mistakes](11_antipatterns/README.md)
   * [11.1 Overcompression and Information Loss](11_antipatterns/11.1_over_compression.md)
-  * [11.2 Context Contamination and Isolation Failures](11_antipatterns/11.2_context_pollution.md)
+  * [11.2 Context Pollution and Isolation Failures](11_antipatterns/11.2_context_pollution.md)
   * [11.3 Retrieval Failures and Relevance Pitfalls](11_antipatterns/11.3_retrieval_failures.md)
   * [Chapter Summary](11_antipatterns/summary.md)
 
 ## Part IV: Engineering Practice and Future Directions
 
-* [Chapter 12 Best Practices for Production Environments](12_production/README.md)
-  * [12.1 Context Engineering Workflows](12_production/12.1_workflow.md)
+* [Chapter 12 Production Best Practices](12_production/README.md)
+  * [12.1 Context Engineering Workflow](12_production/12.1_workflow.md)
   * [12.2 Performance Optimization and Cost Control](12_production/12.2_optimization.md)
     * [12.2.7 A Framework for Cost Modeling and ROI Analysis](12_production/12.2.7_cost_modeling_roi.md)
     * [12.2.8 Estimating Cost Savings by Industry](12_production/12.2.8_cost_optimization_industry.md)
@@ -113,10 +113,10 @@
   * [13.2 Finance: Building a Risk Management Knowledge Base](13_cases/13.2_financial.md)
   * [13.3 Law: A Contract Review Agent](13_cases/13.3_legal.md)
   * [13.4 Education: A Personalized Learning Assistant](13_cases/13.4_education.md)
-  * [13.5 Case Study: A Fully Autonomous Agent Architecture (Illustrative)](13_cases/13.5_generalist_agent.md)
+  * [13.5 Illustrative Case Study of a Fully Autonomous Agent](13_cases/13.5_generalist_agent.md)
   * [Chapter Summary](13_cases/summary.md)
 
-* [Chapter 14 Hands-On Project - Building an Enterprise Knowledge Base Question-Answering System](14_practice/README.md)
+* [Chapter 14 Hands-On Project — Building a Q&A System for an Enterprise Knowledge Base](14_practice/README.md)
   * [14.1 Project Requirements and Architecture Design](14_practice/14.1_requirements.md)
   * [14.2 Building and Vectorizing the Knowledge Base](14_practice/14.2_knowledge_base_vectorization.md)
   * [14.3 Implementing the Retrieval System](14_practice/14.3_retrieval_implementation.md)
@@ -128,8 +128,8 @@
   * [Chapter Summary](14_practice/summary.md)
 
 * [Chapter 15 Outlook and Emerging Trends](15_future/README.md)
-  * [15.1 The Technical Evolution of Context Engineering](15_future/15.1_tech_evolution.md)
-  * [15.2 Trends in Industry Applications](15_future/15.2_industry_trends.md)
+  * [15.1 The Evolution of Context Engineering](15_future/15.1_tech_evolution.md)
+  * [15.2 Industry Adoption Trends](15_future/15.2_industry_trends.md)
   * [15.3 Challenges and Opportunities](15_future/15.3_challenges.md)
   * [15.4 Becoming a Context Engineering Expert](15_future/15.4_becoming_expert.md)
   * [Chapter Summary](15_future/summary.md)
@@ -137,7 +137,7 @@
 ## Appendixes
 
 * [Appendix A: Glossary](appendix/glossary.md)
-* [Appendix B: Tools and Technology Ecosystem](appendix/tools.md)
+* [Appendix B: Tools and Technologies](appendix/tools.md)
 * [Appendix C: Reference Resources](appendix/resources.md)
 * [Appendix D: References](appendix/references.md)
-* [Appendix E: Checklist for Verifying Rapidly Changing Facts](appendix/volatile_facts.md)
+* [Appendix E: Verification Checklist for Rapidly Changing Facts](appendix/volatile_facts.md)

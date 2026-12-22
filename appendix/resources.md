@@ -1,145 +1,49 @@
 # 附录 C：参考资源
 
-本附录汇集上下文工程领域的重要学习资源。
-
----
+本附录列出延伸阅读的入口。书中引用的论文见[附录 D](references.md)，工具文档见[附录 B](tools.md)。
 
 ## 官方文档
 
-### OpenAI
-
-- **文档首页**：[OpenAI Docs](https://developers.openai.com/api/docs)
-- **提示词工程指南**：[OpenAI Prompt Engineering Guide](https://developers.openai.com/api/docs/guides/prompt-engineering)
-- **函数调用**：[OpenAI Function Calling Guide](https://developers.openai.com/api/docs/guides/function-calling)
-
-### Anthropic
-
-- **Claude 文档**：[Anthropic Docs](https://platform.claude.com/docs/en/home)
-- **提示词最佳实践**：[Claude Prompting Best Practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)（原 Prompt Library 页面已下线，官方入口改为本页）
-- **Claude 系统提示词指南**
-
-### Google
-
-- **Gemini API 文档**：[Google AI Docs](https://ai.google.dev/gemini-api/docs)
-- **Vertex AI 文档**（现名 Gemini Enterprise Agent Platform）：[Agent Platform Docs](https://docs.cloud.google.com/gemini-enterprise-agent-platform)
-
----
+- **OpenAI**：[API 文档](https://developers.openai.com/api/docs)、[提示词工程](https://developers.openai.com/api/docs/guides/prompt-engineering)、[函数调用](https://developers.openai.com/api/docs/guides/function-calling)
+- **Anthropic**：[Claude 开发者文档](https://platform.claude.com/docs/en/home)、[提示词最佳实践](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)、[Claude 应用的系统提示词](https://platform.claude.com/docs/en/release-notes/system-prompts/overview)（用于 claude.ai 与移动应用，不适用于 API）
+- **Google**：[Gemini API 文档](https://aistudio.google.com/docs)、[Google Cloud 的 Gemini 平台文档](https://docs.cloud.google.com/gemini/platform)（包含原 Vertex AI 的内容）
 
 ## 技术博客
 
-### 公司博客
-
-- **OpenAI Blog**：[官方博客](https://openai.com/blog)
-- **Anthropic Research**：[研究主页](https://www.anthropic.com/research)
-- **Anthropic Engineering Blog**：[工程博客](https://www.anthropic.com/engineering) ⭐ *上下文工程核心参考*
-- **Google AI Blog**：[官方博客](https://research.google/blog/)
+- [Anthropic 工程博客](https://www.anthropic.com/engineering)：智能体、工具设计和上下文管理的实践文章
+- [Anthropic 研究](https://www.anthropic.com/research)
+- [OpenAI 新闻与发布](https://openai.com/news/)
+- [Google Research 博客](https://research.google/blog/)
 
 ### 上下文工程专题文章
 
-以下是对本书内容有重要参考价值的官方文章：
+| 文章 | 相关章节 |
+|------|----------|
+| [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) | 第 1、3、6、9 章 |
+| [Writing effective tools for agents — with agents](https://www.anthropic.com/research/writing-tools-for-agents) | 第 8 章 |
+| [Introducing advanced tool use on the Claude Developer Platform](https://www.anthropic.com/research/advanced-tool-use) | 第 8、9 章 |
+| [Building effective agents](https://www.anthropic.com/research/building-effective-agents) | 第 9 章 |
+| [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system) | 第 9 章 |
+| [Context Rot: How Increasing Input Tokens Impacts LLM Performance](https://www.trychroma.com/research/context-rot) | 第 1、3 章 |
 
-| 文章 | 来源 | 相关章节 |
-|------|------|----------|
-| Effective context engineering for AI agents | Anthropic | 第 3、6、9 章 |
-| Writing effective tools for agents | Anthropic | 第 8 章 |
-| Introducing advanced tool use | Anthropic | 第 8 章 |
-| Building effective agents | Anthropic | 第 9 章 |
-| Multi-agent research system | Anthropic | 第 9 章 |
+## 论文检索
 
-### 技术社区
-
-- **Towards Data Science**：[主页](https://towardsdatascience.com)
-- **Medium AI 专栏**
-- **各框架官方博客**
-
----
-
-## 学术论文
-
-### 核心论文
-
-- **Attention Is All You Need** (2017) - Transformer 架构
-- **Retrieval-Augmented Generation** (2020) - [RAG](../05_select/5.1_rag_principles.md) 原论文
-- **Chain-of-Thought Prompting** (2022) - 思维链
-- **[ReAct](../09_agents/9.1_agent_architecture.md)** (arXiv 2022 / ICLR 2023) - 推理与行动结合
-
-### 推荐阅读平台
-
-- **arXiv**：[主页](https://arxiv.org)
-- **Hugging Face Papers**：[主页](https://huggingface.co/papers)（Papers with Code 已于 2025 年 7 月停止运营，原域名跳转至此）
-- **Semantic Scholar**：[主页](https://semanticscholar.org)
-
----
+- [arXiv](https://arxiv.org)：预印本，引用前应核对是否已有正式发表版本
+- [Hugging Face Papers](https://huggingface.co/papers)：社区关注的新论文，附相关模型与代码
+- [Semantic Scholar](https://www.semanticscholar.org/)：查找引用关系和后续工作
 
 ## 在线课程
 
-### DeepLearning.AI
-
-- **ChatGPT Prompt Engineering**
-- **LangChain 系列课程**
-- **Building Systems with the ChatGPT API**
-
-### 其他平台
-
-- **Coursera** LLM 相关课程
-- **Udemy** 实战课程
-- **YouTube** 技术频道
-
----
+- [ChatGPT Prompt Engineering for Developers](https://www.deeplearning.ai/courses/chatgpt-prompt-eng)（DeepLearning.AI）
+- [Building Systems with the ChatGPT API](https://www.deeplearning.ai/courses/chatgpt-building-system)（DeepLearning.AI）
 
 ## 开源项目
 
-### 学习参考
-
-- **LangChain 示例**：[仓库](https://github.com/langchain-ai/langchain)
-- **LlamaIndex 示例**：[仓库](https://github.com/run-llama/llama_index)
-- **Awesome LLM**：[仓库](https://github.com/Hannibal046/Awesome-LLM)
-
-### RAG 实现
-
-- **RAGFlow**：开源 RAG 引擎
-- **Verba**：开源检索助手
-- **PrivateGPT**：本地 RAG 系统
-
----
-
-## 社区资源
-
-### 即时通讯社区
-
-- LangChain Discord
-- Weaviate Slack
-- LlamaIndex Discord
-
-### 论坛
-
-- Reddit r/LocalLLaMA
-- Hacker News
-- Stack Overflow
-
----
+- [RAGFlow](https://ragflow.io/)：开源 RAG 引擎，可用来了解文档解析、分块和引用的完整实现
+- [GraphRAG](https://github.com/microsoft/graphrag)：微软的图检索实现，对应 [10.2](../10_advanced/10.2_graph_rag.md)
 
 ## 书籍推荐
 
-### 中文
-
-- 本书《大模型上下文工程权威指南》
-
-### 英文
-
-- **Building LLM Apps** - O'Reilly
-- **Prompt Engineering for Developers**
-
----
-
-## 持续学习建议
-
-1. **关注官方更新**：各模型厂商的最新文档和博客
-2. **追踪论文**：关键会议如 NeurIPS、ICML、ACL
-3. **参与社区**：加入相关 Discord/Slack
-4. **动手实践**：通过项目积累经验
-5. **分享交流**：输出倒逼输入
-
----
-
-*本附录资源会随时间变化，建议定期检查最新版本。*
+- *AI Engineering*，Chip Huyen，O'Reilly
+- *Prompt Engineering for LLMs*，John Berryman、Albert Ziegler，O'Reilly
+- *Hands-On Large Language Models*，Jay Alammar、Maarten Grootendorst，O'Reilly

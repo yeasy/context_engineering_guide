@@ -1,261 +1,86 @@
 # 附录 B：工具与技术生态
 
-本附录汇集上下文工程领域的常用工具、框架、数据集与测评基准。
-
----
+本附录列出上下文工程常用的工具、评测基准和数据集。功能与版本变化较快，以各项目官方文档为准。
 
 ## 开发框架
 
-### 编排与构建
-
-#### LangChain
-
-**简介**：最流行的 LLM 应用开发框架之一，提供全面的 [RAG](../05_select/5.1_rag_principles.md) 支持。
-
-**特点**：
-- 丰富的组件和集成
-- 活跃的社区
-- 详细的文档
-
-**官网**：[LangChain](https://langchain.com)
-
-#### LlamaIndex
-
-**简介**：专注于数据索引和检索的 LLM 框架。
-
-**特点**：
-- 多种索引结构
-- 灵活的检索策略
-- 支持 Graph RAG
-
-**官网**：[LlamaIndex](https://llamaindex.ai)
-
-#### Haystack
-
-**简介**：端到端 NLP 框架，支持构建完整的 RAG 管道。
-
-**特点**：
-- 生产级就绪
-- 可视化管道编辑
-- 评估工具集成
-
-**官网**：[Haystack](https://haystack.deepset.ai)
-
-### 智能体框架
-
-#### LangGraph
-
-**简介**：LangChain 体系下基于图的有状态多智能体编排框架。
-
-**特点**：
-- 精细的循环控制
-- 强大的状态持久化能力
-
-#### AutoGen
-
-**简介**：微软推出的多智能体对话框架。
-
-**特点**：
-- 强大的代码执行能力
-- 灵活的群聊模式
-
----
+| 工具 | 定位 |
+|------|------|
+| [LangChain](https://docs.langchain.com/oss/python/langchain/overview) | 通用的 LLM 应用与智能体框架，模型、工具和检索组件的集成较多 |
+| [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) | 以图描述流程的有状态智能体编排框架，支持持久化和人工介入 |
+| [LlamaIndex](https://developers.llamaindex.ai/python/framework/) | 侧重文档解析、索引和检索的数据框架 |
+| [Haystack](https://docs.haystack.deepset.ai/docs/intro) | 以组件和管道搭建检索、RAG 与智能体应用的开源框架 |
+| [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) | 微软的智能体与多智能体框架，接替[已归档](https://github.com/microsoft/autogen)的 AutoGen |
+| [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/) | 轻量的智能体框架，内置交接、护栏和追踪 |
+| [CrewAI](https://docs.crewai.com/) | 按角色分工的多智能体编排框架 |
+| [DSPy](https://dspy.ai/current/) | 用代码定义任务的输入输出，再由优化器按评估指标调整指令和示例 |
 
 ## 向量数据库
 
-### Pinecone
+各产品的特点和适用场景对比见 [4.4.2](../04_write/4.4_vector_database.md)，这里列出官方文档入口。
 
-**类型**：全托管云服务
-
-**特点**：开箱即用、免运维、快速启动
-
-### Weaviate
-
-**类型**：开源/云服务
-
-**特点**：功能丰富、GraphQL API、支持混合搜索
-
-### Milvus
-
-**类型**：开源
-
-**特点**：高性能、可扩展、适合大规模部署
-
-### Qdrant
-
-**类型**：开源
-
-**特点**：Rust 实现、高性能、轻量级
-
-### Chroma
-
-**类型**：开源
-
-**特点**：嵌入式、简单易用、适合原型开发
-
-### LanceDB
-
-**类型**：开源/云服务
-
-**特点**：基于列式数据格式，支持向量、全文和混合检索，适合多模态数据集
-
-### PostgreSQL：pgvector
-
-**类型**：开源扩展
-
-**特点**：与现有 PG 基础设施集成、生态成熟
-
-### Elasticsearch / OpenSearch
-
-**类型**：搜索引擎/托管服务
-
-**特点**：全文检索、向量检索、过滤聚合和权限生态成熟，适合已有搜索系统扩展
-
-### Redis
-
-**类型**：内存数据库/云服务
-
-**特点**：低延迟向量检索与缓存能力结合，适合实时查询路径
-
-### Oracle AI Database 26ai（取代 Oracle Database 23ai 的长期支持版本，2025-10 发布）
-
-**类型**：商业/云服务
-
-**特点**：原生 AI 向量搜索、企业级安全与高可用
-
-### MySQL：9.0+ / HeatWave
-
-**类型**：开源/云服务
-
-**特点**：适合已有 MySQL 生态；原生 VECTOR 类型自 MySQL 9.0 引入（8.0 不支持），向量能力与部署形态需按具体版本和 HeatWave 文档确认
-
----
+| 类型 | 产品 |
+|------|------|
+| 全托管服务 | [Pinecone](https://docs.pinecone.io/) |
+| 专用向量数据库 | [Weaviate](https://docs.weaviate.io/weaviate)、[Milvus](https://milvus.io/docs)、[Qdrant](https://qdrant.tech/documentation/) |
+| 可在进程内运行 | [Chroma](https://docs.trychroma.com/)、[LanceDB](https://docs.lancedb.com/) |
+| 关系数据库 | [pgvector](https://github.com/pgvector/pgvector)（PostgreSQL 扩展）、[Oracle AI Database 26ai](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/)、[MySQL](https://dev.mysql.com/doc/refman/en/vector.html)（9.0 起提供 `VECTOR` 类型） |
+| 搜索引擎 | [Elasticsearch](https://www.elastic.co/docs/solutions/search/vector)、[OpenSearch](https://docs.opensearch.org/latest/vector-search/) |
+| 内存数据库 | [Redis](https://redis.io/docs/latest/develop/ai/search-and-query/vectors/) |
 
 ## 嵌入模型
 
-### 商业服务
+选择因素见 [5.3.4](../05_select/5.3_embeddings.md)。
 
-| 服务类型 | 模型（示例） | 特点 |
-|------|------|------|
-| 商用嵌入服务 | 通用嵌入模型 | 质量高、易集成 |
-| 商用嵌入服务 | 多语言嵌入模型 | 多语言支持、覆盖面广 |
-| 云厂商嵌入服务 | 平台内嵌入能力 | 便于与现有云生态集成 |
+- **托管服务**：[OpenAI](https://developers.openai.com/api/docs/guides/embeddings)、[Gemini](https://aistudio.google.com/docs/embeddings)、[Cohere](https://docs.cohere.com/docs/embeddings)、[Voyage AI](https://docs.voyageai.com/docs/embeddings)
+- **开源模型**：[BGE](https://github.com/FlagOpen/FlagEmbedding)、[Qwen3-Embedding](https://github.com/QwenLM/Qwen3-Embedding)、[E5](https://huggingface.co/intfloat/multilingual-e5-large)
+- **加载与训练**：[Sentence Transformers](https://www.sbert.net/)，用于运行和微调嵌入模型与重排序模型的 Python 库
 
-### 开源模型
+## 评估与可观测性
 
-| 模型类型 | 维度（常见量级） | 特点 |
-|------|------|------|
-| BGE 系列 | 千级 | 中文优秀、多语言 |
-| E5 系列 | 千级 | 指令式嵌入 |
-| sentence-transformers | 变化 | 丰富选择 |
+| 工具 | 用途 |
+|------|------|
+| [Ragas](https://docs.ragas.io/) | 评估 RAG 与智能体，指标包括忠实度、回答相关性、上下文精确率和召回率 |
+| [TruLens](https://www.trulens.org/) | 追踪并评估应用，以“RAG 三元组”检查上下文相关性、有据性和回答相关性 |
+| [DeepEval](https://github.com/confident-ai/deepeval) | 以类似 Pytest 的方式为 LLM 应用编写测试 |
+| [LangSmith](https://docs.langchain.com/langsmith/home) | LangChain 公司的追踪、评估和监控平台，也支持其他框架 |
+| [Langfuse](https://langfuse.com/) | 开源的追踪与评估平台，可自托管 |
+| [Arize Phoenix](https://arize.com/docs/phoenix) | 追踪与评估工具，源码公开（Elastic License 2.0），可自托管；商业平台为 Arize AX |
+| [W&B Weave](https://docs.coreweave.com/products/wandb/weave) | Weights & Biases 面向 LLM 应用的追踪与评估工具 |
 
----
+指标含义见 [3.3](../03_framework/3.3_quality_metrics.md)，生产环境的监控做法见 [12.3](../12_production/12.3_observability.md)。
 
-## 评估与基准
+## 基准与数据集
 
-### 评估工具
+| 名称 | 考察内容 |
+|------|------|
+| [MTEB](https://docs.mteb.org/) | 嵌入模型在检索、分类、聚类等任务上的表现，附排行榜 |
+| [Needle in a Haystack](https://github.com/gkamradt/needle-in-a-haystack) | 从长文本中找出单条事实 |
+| [RULER](https://github.com/NVIDIA/RULER) | 长上下文中的检索、多跳追踪、聚合和问答 |
+| [LongBench](https://github.com/THUDM/LongBench) | 中英双语长文本理解，包括问答、摘要和代码补全；同一仓库含第二版 LongBench v2 |
+| [MS MARCO](https://microsoft.github.io/msmarco/) | 来自必应真实查询的段落检索与问答 |
+| [HotpotQA](https://hotpotqa.github.io/) | 需要综合多篇文档的多跳问答 |
 
-#### RAGAS
-
-**简介**：评估 RAG 系统质量的自动化框架。
-
-**指标**：忠实度 (Faithfulness)、答案相关性 (Answer Relevancy)、上下文召回率 (Context Recall)。
-
-#### TruLens
-
-**简介**：RAG 应用的监控和评估平台，提供 RAG 三元组 (Triad) 可视化。
-
-#### DeepEval
-
-**简介**：LLM 应用的评估框架。
-
-### 性能基准测试
-
-- **Needle In A Haystack**: 长上下文召回能力的标准测试套件。
-- **Massive Text Embedding Benchmark (MTEB)**: 文本嵌入模型的权威排行榜。
-
----
-
-## 公共数据集
-
-### RAG 训练与测试
-
-- **MS MARCO**: 微软的大规模阅读理解数据集，检索任务的黄金标准。
-- **HotpotQA**: 多跳推理问答数据集，用于测试复杂 RAG 能力。
-
-### 长上下文
-
-- **LongBench**: 多任务长文本理解基准（包含了摘要、QA、代码补全）。
-
----
-
-## 可观测性
-
-### LangSmith
-
-LangChain 配套的追踪和监控平台。
-
-### Weights & Biases
-
-机器学习实验跟踪，支持 LLM 应用。
-
-### Arize
-
-模型监控和可观测性平台。
-
----
+公开基准的得分不能代替在自有数据上的评估。
 
 ## MCP 相关
 
-### MCP SDK
+- [官方 SDK](https://modelcontextprotocol.io/docs/sdk)：提供 TypeScript、Python、C#、Go、Java 等语言的实现。
+- [MCP Registry](https://registry.modelcontextprotocol.io/)：官方的服务登记处，可查找已发布的 MCP 服务。
+- [参考服务器](https://github.com/modelcontextprotocol/servers)：演示协议功能的示例，官方说明不适合直接用于生产。
 
-官方提供的 MCP 协议开发工具包。
-
-### 预构建 MCP 服务
-
-- 文件系统服务
-- 数据库服务
-- 网页爬取服务
-- 各种 API 集成
-
----
-
-## 选型矩阵
-
-### 向量数据库选型对比
-
-| 维度 | Pinecone | Weaviate | Milvus | Qdrant | Chroma | LanceDB | pgvector | Elasticsearch / OpenSearch |
-|------|----------|----------|--------|--------|--------|---------|----------|----------------------------|
-| **部署模式** | 全托管云 | 自托管/云 | 自托管/云 | 自托管/云 | 本地/云 | 本地/云 | PG 扩展 | 自托管/云 |
-| **扩展性** | 自动 | 中等 | 高（云原生） | 中等 | 中小 | 中到高 | 依赖 PG | 高 |
-| **混合检索** | 支持 | 原生支持 | 支持 | 支持 | 支持 | 支持 | 需额外配置 | 原生强项 |
-| **生态成熟度** | 高 | 中高 | 高 | 中 | 中 | 中 | 高（PG 生态） | 高（搜索生态） |
-| **运维复杂度** | 低 | 中 | 中高 | 中 | 低 | 中 | 低（已有 PG） | 中高 |
-| **适合规模** | 中到大 | 中 | 大规模 | 中 | 原型/中小 | 中到大 | 中小 | 中到大 |
-| **成本模式** | 按用量 | 开源/云 | 开源/云 | 开源/云 | 开源/云 | 开源/云 | 开源 | 开源/云 |
-| **特别优势** | 零运维 | GraphQL | GPU 加速 | Rust 高性能 | 原型快 | 多模态/湖仓 | 业务数据共存 | 全文和向量统一 |
-
-### 编排框架选型对比
-
-| 维度 | LangChain | LlamaIndex | Haystack |
-|------|-----------|------------|----------|
-| **核心定位** | 通用 LLM 编排 | 数据索引与检索 | 端到端 NLP 管道 |
-| **RAG 支持** | 全面 | 深度优化 | 生产级 |
-| **智能体能力** | LangGraph 扩展 | 基础支持 | 基础支持 |
-| **学习曲线** | 中等 | 中等 | 较低 |
-| **社区活跃度** | 非常高 | 高 | 中 |
-| **可视化工具** | LangSmith | 内置 | Pipeline Editor |
-| **适合场景** | 通用构建 | 知识密集型 | 生产部署 |
-
-*注：以上对比为能力概览（2026-03），具体版本能力以各项目官方文档为准。*
-
----
+接入第三方服务前应审查其权限和来源，见 [8.4](../08_tools/8.4_mcp_protocol.md)。
 
 ## 快速选型建议
 
-| 场景 | 推荐选择（示例组合） |
-|------|----------|
-| 快速原型 | 编排框架 + 轻量向量存储 |
-| 生产部署 | 编排框架 + 生产级向量数据库 |
-| 企业集成 | 融合数据库 (Oracle/PG/MySQL) |
-| 研究实验 | 开源模型 + 开源数据库 |
+优先利用已有的基础设施，确有瓶颈再引入新组件。
+
+| 情形 | 建议 |
+|------|------|
+| 本地原型 | Chroma 或 LanceDB，无需单独部署服务 |
+| 已使用 PostgreSQL | 先用 pgvector，业务数据与向量可联合查询 |
+| 已使用 Elasticsearch 或 OpenSearch | 在原集群上增加向量检索，与全文检索组合 |
+| 不想自行运维 | Pinecone，或上述开源产品的托管版 |
+| 数据量大且需自托管 | Milvus、Qdrant 或 Weaviate，用自有数据压测后决定 |
+| 流程固定、调用简单 | 直接使用模型厂商的 SDK，不引入框架 |
+| 需要断点恢复或人工审批 | LangGraph 等支持状态持久化的编排框架 |
