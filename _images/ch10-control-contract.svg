@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="580" viewBox="0 0 720 580" id="ch10-control-contract" role="img" aria-labelledby="ch10-control-contract-title ch10-control-contract-desc">
+  <title id="ch10-control-contract-title">上下文、Harness 与外部循环共享控制契约</title>
+  <desc id="ch10-control-contract-desc">触发事件启动一轮任务。上下文层把目标、证据和约束组织成本轮输入，模型据此提出动作。Harness 检查权限：允许的动作直接执行并验证，需要批准的动作交给人类门控。外部循环根据验证结果或审批决定判断：全部通过则完成；可以继续或已获批准则进入下一轮；达到停止条件、被拒绝或审批超时则停止并报告。右侧为控制契约：goal 供上下文使用，human_gate 和 verification 由 Harness 执行，trigger、stop 和 memory 由外部循环执行。</desc>
+  <style>
+    #ch10-control-contract { max-width: 100%; height: auto }
+    #ch10-control-contract text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #ch10-control-contract .c { text-anchor: middle }
+    #ch10-control-contract .r { text-anchor: end }
+    #ch10-control-contract .s { font-size: 13px }
+    #ch10-control-contract .g { font-size: 12px; fill: #525252 }
+    #ch10-control-contract .t { font-weight: bold }
+    #ch10-control-contract .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #ch10-control-contract .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #ch10-control-contract .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #ch10-control-contract .b { fill: #EDF5FF; stroke: #4589FF }
+    #ch10-control-contract .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #ch10-control-contract .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #ch10-control-contract .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #ch10-control-contract .d { stroke-dasharray: 4 3 }
+    #ch10-control-contract .er { stroke: #FA4D56 }
+    #ch10-control-contract .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="ch10-control-contract-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="ch10-control-contract-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="ch10-control-contract-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="580" fill="#FFFFFF"/>
+  <rect class="n" x="146" y="11" width="120" height="38" rx="19"/>
+  <text class="c" x="206" y="35">触发事件</text>
+  <rect class="p" x="92" y="72" width="478" height="104" rx="6"/>
+  <text class="t" x="106" y="94">上下文</text>
+  <text class="c g" x="326" y="94">提供本轮判断所需的信息</text>
+  <rect class="p" x="92" y="192" width="478" height="168" rx="6"/>
+  <text class="t" x="106" y="214">Harness</text>
+  <text class="c g" x="326" y="214">限制并执行本轮的动作</text>
+  <rect class="p" x="92" y="396" width="478" height="96" rx="6"/>
+  <text class="t" x="106" y="418">外部循环</text>
+  <text class="c g" x="326" y="418">决定是否再运行一轮</text>
+  <rect class="n" x="116" y="114" width="180" height="48" rx="5"/>
+  <text class="c" x="206" y="134">组织本轮输入</text>
+  <text class="c" x="206" y="152">目标、证据、约束</text>
+  <rect class="n" x="371" y="114" width="150" height="48" rx="5"/>
+  <text class="c" x="446" y="143">模型提出动作</text>
+  <path class="e" d="M206 49L206 113" marker-end="url(#ch10-control-contract-a)"/>
+  <path class="e" d="M296 138L371 138" marker-end="url(#ch10-control-contract-a)"/>
+  <path class="n" d="M384.529 227H507.471L521 250L507.471 273H384.529L371 250Z"/>
+  <text class="c" x="446" y="255">检查权限</text>
+  <path class="e" d="M446 162L446 226" marker-end="url(#ch10-control-contract-a)"/>
+  <rect class="n" x="131" y="227" width="150" height="46" rx="5"/>
+  <text class="c" x="206" y="255">执行并验证</text>
+  <path class="e" d="M371 250L282 250" marker-end="url(#ch10-control-contract-a)"/>
+  <text class="c s" x="326" y="243">允许</text>
+  <rect class="n" x="371" y="307" width="150" height="42" rx="5"/>
+  <text class="c" x="446" y="333">人类门控</text>
+  <path class="e" d="M446 273L446 306" marker-end="url(#ch10-control-contract-a)"/>
+  <text class="s" x="456" y="295">需要批准</text>
+  <path class="n" d="M141.294 430H510.706L526 456L510.706 482H141.294L126 456Z"/>
+  <text class="c" x="326" y="451.5">本轮结果如何？</text>
+  <text class="c" x="326" y="470.5">更新检查点与剩余预算</text>
+  <path class="e" d="M206 273L206 429" marker-end="url(#ch10-control-contract-a)"/>
+  <rect x="176" y="368.5" width="60" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="206" y="382.5">验证结果</text>
+  <path class="e" d="M446 349L446 429" marker-end="url(#ch10-control-contract-a)"/>
+  <rect x="416" y="368.5" width="60" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="446" y="382.5">审批决定</text>
+  <path class="e" d="M126 456L50 456Q44 456 44 450L44 144Q44 138 50 138L115 138" marker-end="url(#ch10-control-contract-a)"/>
+  <rect x="7.5" y="272" width="73" height="36" fill="#FFFFFF"/>
+  <text class="c s" x="44" y="286">可以继续</text>
+  <text class="c s" x="44" y="303">或已获批准</text>
+  <rect class="n" x="141" y="529" width="130" height="42" rx="21"/>
+  <text class="c" x="206" y="555">完成</text>
+  <path class="e" d="M206 482L206 528" marker-end="url(#ch10-control-contract-a)"/>
+  <rect x="163" y="499.5" width="86" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="206" y="513.5">全部验证通过</text>
+  <rect class="x" x="371" y="529" width="150" height="42" rx="21"/>
+  <text class="c" x="446" y="555">停止并报告</text>
+  <path class="e er" d="M446 482L446 528" marker-end="url(#ch10-control-contract-ar)"/>
+  <rect x="351" y="499.5" width="190" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="446" y="513.5">达到停止条件，或被拒绝、超时</text>
+  <rect class="b" x="588" y="72" width="126" height="420" rx="6"/>
+  <text class="c t" x="651" y="96">控制契约</text>
+  <text class="c" x="651" y="143">goal</text>
+  <text class="c" x="651" y="261">human_gate</text>
+  <text class="c" x="651" y="301">verification</text>
+  <text class="c" x="651" y="424">trigger</text>
+  <text class="c" x="651" y="449">stop</text>
+  <text class="c" x="651" y="474">memory</text>
+  <path class="e eb" d="M588 138L571 138" marker-end="url(#ch10-control-contract-ab)"/>
+  <path class="e eb" d="M588 276L571 276" marker-end="url(#ch10-control-contract-ab)"/>
+  <path class="e eb" d="M588 444L571 444" marker-end="url(#ch10-control-contract-ab)"/>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="424" viewBox="0 0 720 424" id="ch10-graph-rag-flow" role="img" aria-labelledby="ch10-graph-rag-flow-title ch10-graph-rag-flow-desc">
+  <title id="ch10-graph-rag-flow-title">Graph RAG indexing and query flow</title>
+  <desc id="ch10-graph-rag-flow-desc">Indexing splits documents into chunks, extracts entities and relations, and merges duplicate entities into a knowledge graph. Communities can then be detected and summarized. A local query matches entities in the graph, retrieves the subgraph and source text, and generates an answer. A global query answers from each community summary separately and combines the partial answers.</desc>
+  <style>
+    #ch10-graph-rag-flow { max-width: 100%; height: auto }
+    #ch10-graph-rag-flow text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #ch10-graph-rag-flow .c { text-anchor: middle }
+    #ch10-graph-rag-flow .r { text-anchor: end }
+    #ch10-graph-rag-flow .s { font-size: 13px }
+    #ch10-graph-rag-flow .g { font-size: 12px; fill: #525252 }
+    #ch10-graph-rag-flow .t { font-weight: bold }
+    #ch10-graph-rag-flow .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #ch10-graph-rag-flow .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #ch10-graph-rag-flow .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #ch10-graph-rag-flow .b { fill: #EDF5FF; stroke: #4589FF }
+    #ch10-graph-rag-flow .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #ch10-graph-rag-flow .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #ch10-graph-rag-flow .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #ch10-graph-rag-flow .d { stroke-dasharray: 4 3 }
+    #ch10-graph-rag-flow .er { stroke: #FA4D56 }
+    #ch10-graph-rag-flow .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="ch10-graph-rag-flow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="ch10-graph-rag-flow-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="ch10-graph-rag-flow-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="424" fill="#FFFFFF"/>
+  <rect class="p" x="10" y="10" width="700" height="92" rx="6"/>
+  <text class="t" x="24" y="34">Indexing</text>
+  <rect class="n" x="110" y="37" width="140" height="46" rx="5"/>
+  <text class="c" x="180" y="65">Split into chunks</text>
+  <rect class="n" x="287" y="37" width="150" height="46" rx="5"/>
+  <text class="c" x="362" y="56">Extract entities</text>
+  <text class="c" x="362" y="74">and relations</text>
+  <rect class="n" x="480" y="37" width="160" height="46" rx="5"/>
+  <text class="c" x="560" y="56">Merge duplicate</text>
+  <text class="c" x="560" y="74">entities</text>
+  <path class="e" d="M250 60L287 60" marker-end="url(#ch10-graph-rag-flow-a)"/>
+  <path class="e" d="M437 60L480 60" marker-end="url(#ch10-graph-rag-flow-a)"/>
+  <path class="e" d="M560 83L560 133" marker-end="url(#ch10-graph-rag-flow-a)"/>
+  <path class="n" d="M455 143A105 9 0 0 1 665 143V193A105 9 0 0 1 455 193Z"/>
+  <path class="n" style="fill:none" d="M455 143A105 9 0 0 0 665 143"/>
+  <text class="c t" x="560" y="169.5">Knowledge graph</text>
+  <text class="c g" x="560" y="188.5">entities, relations, source text</text>
+  <path class="n" d="M65 143A105 9 0 0 1 275 143V193A105 9 0 0 1 65 193Z"/>
+  <path class="n" style="fill:none" d="M65 143A105 9 0 0 0 275 143"/>
+  <text class="c t" x="170" y="169.5">Community summaries</text>
+  <text class="c g" x="170" y="188.5">optional, one per community</text>
+  <path class="e" d="M455 168L276 168" marker-end="url(#ch10-graph-rag-flow-a)"/>
+  <text class="c s" x="365" y="160">Detect and summarize</text>
+  <rect class="p" x="10" y="224" width="700" height="190" rx="6"/>
+  <text class="t" x="24" y="248">Query</text>
+  <path class="e" d="M170 202L170 265" marker-end="url(#ch10-graph-rag-flow-a)"/>
+  <path class="e" d="M560 202L560 265" marker-end="url(#ch10-graph-rag-flow-a)"/>
+  <text class="g" x="182" y="248">Global: the whole corpus</text>
+  <text class="r g" x="548" y="248">Local: specific entities</text>
+  <rect class="n" x="65" y="266" width="210" height="52" rx="5"/>
+  <text class="c" x="170" y="288">Answer from each</text>
+  <text class="c" x="170" y="306">community summary</text>
+  <rect class="n" x="65" y="354" width="210" height="44" rx="5"/>
+  <text class="c" x="170" y="381">Combine partial answers</text>
+  <rect class="n" x="455" y="266" width="210" height="52" rx="5"/>
+  <text class="c" x="560" y="288">Match entities, retrieve</text>
+  <text class="c" x="560" y="306">subgraph and source text</text>
+  <rect class="n" x="455" y="354" width="210" height="44" rx="5"/>
+  <text class="c" x="560" y="381">Generate the answer</text>
+  <path class="e" d="M170 318L170 353" marker-end="url(#ch10-graph-rag-flow-a)"/>
+  <path class="e" d="M560 318L560 353" marker-end="url(#ch10-graph-rag-flow-a)"/>
+  <rect class="n" x="305" y="271" width="120" height="42" rx="21"/>
+  <text class="c" x="365" y="297">Question</text>
+  <path class="e" d="M305 292L276 292" marker-end="url(#ch10-graph-rag-flow-a)"/>
+  <path class="e" d="M425 292L454 292" marker-end="url(#ch10-graph-rag-flow-a)"/>
+</svg>

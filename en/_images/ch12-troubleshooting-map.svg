@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="424" viewBox="0 0 720 424" id="ch12-troubleshooting-map" role="img" aria-labelledby="ch12-troubleshooting-map-title ch12-troubleshooting-map-desc">
+  <title id="ch12-troubleshooting-map-title">Common problem categories and where to start</title>
+  <desc id="ch12-troubleshooting-map-desc">Get the trace and the context snapshot, then ask whether the fault began with a recent change. If so, roll back before looking for the cause. If not, go straight to the category. Retrieval problems, Section 12.5.2: first confirm the document is in the knowledge base. Generation problems, 12.5.3: first check whether the context holds the right answer. Performance problems, 12.5.4: find the slowest stage. Cost problems, 12.5.5: see whether requests, tokens, or unit price rose. Stability problems, 12.5.6: use timeouts, retries, and circuit breaking.</desc>
+  <style>
+    #ch12-troubleshooting-map { max-width: 100%; height: auto }
+    #ch12-troubleshooting-map text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #ch12-troubleshooting-map .c { text-anchor: middle }
+    #ch12-troubleshooting-map .r { text-anchor: end }
+    #ch12-troubleshooting-map .s { font-size: 13px }
+    #ch12-troubleshooting-map .g { font-size: 12px; fill: #525252 }
+    #ch12-troubleshooting-map .t { font-weight: bold }
+    #ch12-troubleshooting-map .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #ch12-troubleshooting-map .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #ch12-troubleshooting-map .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #ch12-troubleshooting-map .b { fill: #EDF5FF; stroke: #4589FF }
+    #ch12-troubleshooting-map .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #ch12-troubleshooting-map .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #ch12-troubleshooting-map .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #ch12-troubleshooting-map .d { stroke-dasharray: 4 3 }
+    #ch12-troubleshooting-map .er { stroke: #FA4D56 }
+    #ch12-troubleshooting-map .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="ch12-troubleshooting-map-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="ch12-troubleshooting-map-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="ch12-troubleshooting-map-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="424" fill="#FFFFFF"/>
+  <rect class="n" x="165" y="8" width="270" height="40" rx="20"/>
+  <text class="c" x="300" y="33">Get the trace and context snapshot</text>
+  <path class="n" d="M162.059 79H437.941L455 108L437.941 137H162.059L145 108Z"/>
+  <text class="c s" x="300" y="103.5">Did a recent change cause it?</text>
+  <text class="c s" x="300" y="122.5">prompt, model, data, retrieval settings</text>
+  <path class="e" d="M300 48L300 78" marker-end="url(#ch12-troubleshooting-map-a)"/>
+  <rect class="n" x="525" y="86" width="150" height="44" rx="5"/>
+  <text class="c" x="600" y="113">Roll back first</text>
+  <path class="e" d="M455 108L524 108" marker-end="url(#ch12-troubleshooting-map-a)"/>
+  <text class="c s" x="491" y="100">Yes</text>
+  <rect class="p" x="8" y="174" width="704" height="242" rx="6"/>
+  <text class="t" x="22" y="197">By symptom</text>
+  <path class="e" d="M300 137L300 173" marker-end="url(#ch12-troubleshooting-map-a)"/>
+  <text class="s" x="310" y="161">No</text>
+  <path class="e" d="M600 130L600 173" marker-end="url(#ch12-troubleshooting-map-a)"/>
+  <rect class="n" x="16" y="210" width="126" height="194" rx="5"/>
+  <text class="c t" x="79" y="232">Retrieval</text>
+  <text class="c g" x="79" y="250">12.5.2</text>
+  <path class="e" style="stroke:#DDE1E6" d="M26 262H132M26 340H132"/>
+  <text class="c s" x="79" y="296">Nothing found</text>
+  <text class="c s" x="79" y="316">Irrelevant results</text>
+  <text class="c g" x="79" y="368">Is the document</text>
+  <text class="c g" x="79" y="386">in the index?</text>
+  <rect class="n" x="156.5" y="210" width="126" height="194" rx="5"/>
+  <text class="c t" x="219.5" y="232">Generation</text>
+  <text class="c g" x="219.5" y="250">12.5.3</text>
+  <path class="e" style="stroke:#DDE1E6" d="M166.5 262H272.5M166.5 340H272.5"/>
+  <text class="c s" x="219.5" y="286">Wrong answers</text>
+  <text class="c s" x="219.5" y="306">Ignored instructions</text>
+  <text class="c s" x="219.5" y="326">Inconsistent output</text>
+  <text class="c g" x="219.5" y="368">Is the right answer</text>
+  <text class="c g" x="219.5" y="386">in the context?</text>
+  <rect class="n" x="297" y="210" width="126" height="194" rx="5"/>
+  <text class="c t" x="360" y="232">Performance</text>
+  <text class="c g" x="360" y="250">12.5.4</text>
+  <path class="e" style="stroke:#DDE1E6" d="M307 262H413M307 340H413"/>
+  <text class="c s" x="360" y="296">High latency</text>
+  <text class="c s" x="360" y="316">Low throughput</text>
+  <text class="c g" x="360" y="368">Which stage</text>
+  <text class="c g" x="360" y="386">is slowest?</text>
+  <rect class="n" x="437.5" y="210" width="126" height="194" rx="5"/>
+  <text class="c t" x="500.5" y="232">Cost</text>
+  <text class="c g" x="500.5" y="250">12.5.5</text>
+  <path class="e" style="stroke:#DDE1E6" d="M447.5 262H553.5M447.5 340H553.5"/>
+  <text class="c s" x="500.5" y="306">Over budget</text>
+  <text class="c g" x="500.5" y="368">Did requests, tokens,</text>
+  <text class="c g" x="500.5" y="386">or price rise?</text>
+  <rect class="n" x="578" y="210" width="126" height="194" rx="5"/>
+  <text class="c t" x="641" y="232">Stability</text>
+  <text class="c g" x="641" y="250">12.5.6</text>
+  <path class="e" style="stroke:#DDE1E6" d="M588 262H694M588 340H694"/>
+  <text class="c s" x="641" y="286">Timeouts</text>
+  <text class="c s" x="641" y="306">Rate limits</text>
+  <text class="c s" x="641" y="326">Server errors</text>
+  <text class="c g" x="641" y="368">Can the error</text>
+  <text class="c g" x="641" y="386">be retried?</text>
+</svg>

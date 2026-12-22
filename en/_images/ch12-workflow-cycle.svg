@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="328" viewBox="0 0 720 328" id="ch12-workflow-cycle" role="img" aria-labelledby="ch12-workflow-cycle-title ch12-workflow-cycle-desc">
+  <title id="ch12-workflow-cycle-title">The context engineering design and development cycle</title>
+  <desc id="ch12-workflow-cycle-desc">The cycle runs through design, development, testing, deployment, monitoring, and optimization, then back to design. The evaluation set starts with the first real questions collected in design, is used in testing to compare versions, and grows as redacted production failures are added in optimization.</desc>
+  <style>
+    #ch12-workflow-cycle { max-width: 100%; height: auto }
+    #ch12-workflow-cycle text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #ch12-workflow-cycle .c { text-anchor: middle }
+    #ch12-workflow-cycle .r { text-anchor: end }
+    #ch12-workflow-cycle .s { font-size: 13px }
+    #ch12-workflow-cycle .g { font-size: 12px; fill: #525252 }
+    #ch12-workflow-cycle .t { font-weight: bold }
+    #ch12-workflow-cycle .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #ch12-workflow-cycle .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #ch12-workflow-cycle .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #ch12-workflow-cycle .b { fill: #EDF5FF; stroke: #4589FF }
+    #ch12-workflow-cycle .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #ch12-workflow-cycle .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #ch12-workflow-cycle .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #ch12-workflow-cycle .d { stroke-dasharray: 4 3 }
+    #ch12-workflow-cycle .er { stroke: #FA4D56 }
+    #ch12-workflow-cycle .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="ch12-workflow-cycle-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="ch12-workflow-cycle-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="ch12-workflow-cycle-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="328" fill="#FFFFFF"/>
+  <rect class="n" x="10" y="10" width="204" height="74" rx="5"/>
+  <text class="c t" x="112" y="34">Design</text>
+  <text class="c g" x="112" y="52">collect questions, set constraints</text>
+  <text class="c g" x="112" y="70">choose the simplest workable plan</text>
+  <rect class="n" x="258" y="10" width="204" height="74" rx="5"/>
+  <text class="c t" x="360" y="34">Development</text>
+  <text class="c g" x="360" y="52">bundle prompts, model, tools,</text>
+  <text class="c g" x="360" y="70">and index into one version</text>
+  <rect class="n" x="506" y="10" width="204" height="74" rx="5"/>
+  <text class="c t" x="608" y="34">Testing</text>
+  <text class="c g" x="608" y="52">unit and integration tests</text>
+  <text class="c g" x="608" y="70">evaluation tests</text>
+  <rect class="n" x="506" y="244" width="204" height="74" rx="5"/>
+  <text class="c t" x="608" y="268">Deployment</text>
+  <text class="c g" x="608" y="286">start at 1%–5% of traffic, expand</text>
+  <text class="c g" x="608" y="304">continue or roll back by set rules</text>
+  <rect class="n" x="258" y="244" width="204" height="74" rx="5"/>
+  <text class="c t" x="360" y="268">Monitoring</text>
+  <text class="c g" x="360" y="286">latency, error rate, cost,</text>
+  <text class="c g" x="360" y="304">task success rate</text>
+  <rect class="n" x="10" y="244" width="204" height="74" rx="5"/>
+  <text class="c t" x="112" y="268">Optimization</text>
+  <text class="c g" x="112" y="286">change one factor at a time</text>
+  <text class="c g" x="112" y="304">compare with the current version</text>
+  <path class="e" d="M214 47L257 47" marker-end="url(#ch12-workflow-cycle-a)"/>
+  <path class="e" d="M462 47L505 47" marker-end="url(#ch12-workflow-cycle-a)"/>
+  <path class="e" d="M674 84L674 243" marker-end="url(#ch12-workflow-cycle-a)"/>
+  <path class="e" d="M506 281L463 281" marker-end="url(#ch12-workflow-cycle-a)"/>
+  <path class="e" d="M258 281L215 281" marker-end="url(#ch12-workflow-cycle-a)"/>
+  <path class="e" d="M46 244L46 85" marker-end="url(#ch12-workflow-cycle-a)"/>
+  <path class="k" d="M265 137A95 9 0 0 1 455 137V191A95 9 0 0 1 265 191Z"/>
+  <path class="k" style="fill:none" d="M265 137A95 9 0 0 0 455 137"/>
+  <text class="c t" x="360" y="165.5">Evaluation set</text>
+  <text class="c g" x="360" y="184.5">real questions, correct answers</text>
+  <path class="e" d="M126 84L126 140Q126 146 132 146L264 146" marker-end="url(#ch12-workflow-cycle-a)"/>
+  <path class="e" d="M126 244L126 188Q126 182 132 182L264 182" marker-end="url(#ch12-workflow-cycle-a)"/>
+  <text class="c s" x="195.5" y="138">First questions</text>
+  <text class="c s" x="195.5" y="200">Redacted failures</text>
+  <path class="e" d="M455 164L588 164Q594 164 594 158L594 85" marker-end="url(#ch12-workflow-cycle-a)"/>
+  <text class="c s" x="524.5" y="182">Compare versions</text>
+</svg>

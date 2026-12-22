@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="536" viewBox="0 0 720 536" id="ch14-rag-architecture" role="img" aria-labelledby="ch14-rag-architecture-title ch14-rag-architecture-desc">
+  <title id="ch14-rag-architecture-title">RAG system architecture</title>
+  <desc id="ch14-rag-architecture-desc">The offline pipeline parses documents, splits them into chunks, embeds them, and writes them to the vector database. In the online service, the user question and conversation history are rewritten into a query. After permission filtering, hybrid search, and reranking, the results are assembled into the context with the original question and the history, and the LLM generates the final answer. Hybrid search reads chunks from the vector database.</desc>
+  <style>
+    #ch14-rag-architecture { max-width: 100%; height: auto }
+    #ch14-rag-architecture text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #ch14-rag-architecture .c { text-anchor: middle }
+    #ch14-rag-architecture .r { text-anchor: end }
+    #ch14-rag-architecture .s { font-size: 13px }
+    #ch14-rag-architecture .g { font-size: 12px; fill: #525252 }
+    #ch14-rag-architecture .t { font-weight: bold }
+    #ch14-rag-architecture .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #ch14-rag-architecture .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #ch14-rag-architecture .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #ch14-rag-architecture .b { fill: #EDF5FF; stroke: #4589FF }
+    #ch14-rag-architecture .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #ch14-rag-architecture .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #ch14-rag-architecture .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #ch14-rag-architecture .d { stroke-dasharray: 4 3 }
+    #ch14-rag-architecture .er { stroke: #FA4D56 }
+    #ch14-rag-architecture .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="ch14-rag-architecture-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="ch14-rag-architecture-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="ch14-rag-architecture-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="536" fill="#FFFFFF"/>
+  <rect class="p" x="10" y="10" width="700" height="96" rx="6"/>
+  <text class="t" x="24" y="34">Offline pipeline</text>
+  <rect class="n" x="26" y="46" width="140" height="44" rx="22"/>
+  <text class="c" x="96" y="73">Source documents</text>
+  <rect class="n" x="200" y="46" width="140" height="44" rx="5"/>
+  <text class="c" x="270" y="73">Parse</text>
+  <rect class="n" x="374" y="46" width="140" height="44" rx="5"/>
+  <text class="c" x="444" y="73">Chunk</text>
+  <rect class="n" x="537" y="46" width="150" height="44" rx="5"/>
+  <text class="c" x="612" y="73">Embed</text>
+  <path class="e" d="M166 68L199 68" marker-end="url(#ch14-rag-architecture-a)"/>
+  <path class="e" d="M340 68L373 68" marker-end="url(#ch14-rag-architecture-a)"/>
+  <path class="e" d="M514 68L536 68" marker-end="url(#ch14-rag-architecture-a)"/>
+  <path class="k" d="M524 139A88 9 0 0 1 700 139V189A88 9 0 0 1 524 189Z"/>
+  <path class="k" style="fill:none" d="M524 139A88 9 0 0 0 700 139"/>
+  <text class="c t" x="612" y="165.5">Vector database</text>
+  <text class="c g" x="612" y="184.5">vectors, text, metadata</text>
+  <path class="e" d="M612 90L612 129" marker-end="url(#ch14-rag-architecture-a)"/>
+  <rect class="p" x="10" y="222" width="700" height="304" rx="6"/>
+  <text class="t" x="24" y="246">Online service</text>
+  <rect class="n" x="30" y="264" width="140" height="44" rx="22"/>
+  <text class="c" x="100" y="291">User question</text>
+  <rect class="n" x="276" y="263" width="160" height="46" rx="5"/>
+  <text class="c" x="356" y="291">Rewrite the query</text>
+  <rect class="n" x="524" y="263" width="176" height="46" rx="5"/>
+  <text class="c" x="612" y="282">Permission filter</text>
+  <text class="c" x="612" y="300">and hybrid search</text>
+  <path class="e" d="M612 198L612 262" marker-end="url(#ch14-rag-architecture-a)"/>
+  <path class="e" d="M170 286L275 286" marker-end="url(#ch14-rag-architecture-a)"/>
+  <path class="e" d="M436 286L523 286" marker-end="url(#ch14-rag-architecture-a)"/>
+  <path class="e" d="M612 309L612 388" marker-end="url(#ch14-rag-architecture-a)"/>
+  <path class="n" d="M271 334A85 9 0 0 1 441 334V364A85 9 0 0 1 271 364Z"/>
+  <path class="n" style="fill:none" d="M271 334A85 9 0 0 0 441 334"/>
+  <text class="c" x="356" y="360">Conversation history</text>
+  <path class="e" d="M356 325L356 310" marker-end="url(#ch14-rag-architecture-a)"/>
+  <path class="e" d="M356 373L356 388" marker-end="url(#ch14-rag-architecture-a)"/>
+  <rect class="n" x="537" y="389" width="150" height="46" rx="5"/>
+  <text class="c" x="612" y="417">Rerank</text>
+  <rect class="n" x="276" y="389" width="160" height="46" rx="5"/>
+  <text class="c" x="356" y="417">Assemble the context</text>
+  <path class="e" d="M537 412L437 412" marker-end="url(#ch14-rag-architecture-a)"/>
+  <path class="e" d="M100 308L100 406Q100 412 106 412L275 412" marker-end="url(#ch14-rag-architecture-a)"/>
+  <text class="c s" x="188" y="404">original question</text>
+  <rect class="n" x="276" y="465" width="160" height="46" rx="5"/>
+  <text class="c" x="356" y="493">LLM generation</text>
+  <path class="e" d="M356 435L356 464" marker-end="url(#ch14-rag-architecture-a)"/>
+  <rect class="n" x="20" y="465" width="160" height="46" rx="23"/>
+  <text class="c" x="100" y="484">Final answer</text>
+  <text class="c g" x="100" y="502">sources, or not found</text>
+  <path class="e" d="M276 488L181 488" marker-end="url(#ch14-rag-architecture-a)"/>
+</svg>

@@ -1,79 +1,111 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
-  <title id="title">端到端安全数据流图</title>
-  <desc id="desc">从用户请求到检索、组装、模型生成、输出过滤和审计的全链路安全控制点。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="624" viewBox="0 0 720 624" id="ch12-security-data-flow" role="img" aria-labelledby="ch12-security-data-flow-title ch12-security-data-flow-desc">
+  <title id="ch12-security-data-flow-title">端到端安全数据流图</title>
+  <desc id="ch12-security-data-flow-desc">用户请求依次经过输入、检索、组装、生成、输出和审计，再返回用户。每一环左侧列出风险，右侧列出对应的检查。输入：直接注入或超长请求，用长度上限和可疑内容标记。检索：读到无权查看的资料或文档中藏有指令，按租户和用户组过滤，并在入库时标明信任等级。组装：文档伪造标签冒充系统指令，系统指令单独存放并转义文档标签。生成：误从指令后滥用工具，工具以用户身份执行，写操作须审批。输出：回答带有个人信息或密钥，脱敏并拦截。审计：日志泄露原文或被篡改，只记假名和数量，并用 MAC 串联记录。加密、最小权限、保留期限、异常告警和合规报告适用于每一环。</desc>
+  <style>
+    #ch12-security-data-flow { max-width: 100%; height: auto }
+    #ch12-security-data-flow text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #ch12-security-data-flow .c { text-anchor: middle }
+    #ch12-security-data-flow .r { text-anchor: end }
+    #ch12-security-data-flow .s { font-size: 13px }
+    #ch12-security-data-flow .g { font-size: 12px; fill: #525252 }
+    #ch12-security-data-flow .t { font-weight: bold }
+    #ch12-security-data-flow .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #ch12-security-data-flow .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #ch12-security-data-flow .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #ch12-security-data-flow .b { fill: #EDF5FF; stroke: #4589FF }
+    #ch12-security-data-flow .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #ch12-security-data-flow .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #ch12-security-data-flow .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #ch12-security-data-flow .d { stroke-dasharray: 4 3 }
+    #ch12-security-data-flow .er { stroke: #FA4D56 }
+    #ch12-security-data-flow .eb { stroke: #4589FF }
+  </style>
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fbfcfe" />
-      <stop offset="100%" stop-color="#f3f6fb" />
-    </linearGradient>
-    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#16324f" flood-opacity="0.12" />
-    </filter>
+    <marker id="ch12-security-data-flow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="ch12-security-data-flow-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="ch12-security-data-flow-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
   </defs>
-
-  <rect width="960" height="600" rx="28" fill="url(#bg)" />
-  <text x="56" y="62" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="28" font-weight="700" fill="#16324f">端到端安全数据流图</text>
-  <text x="56" y="92" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="15" fill="#486581">输入、检索、组装、生成、输出和审计，每一环都设置检查。</text>
-
-  <g filter="url(#shadow)">
-    <rect x="54" y="150" width="120" height="70" rx="18" fill="#16324f" />
-    <text x="114" y="192" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="18" font-weight="700" fill="#ffffff">用户请求</text>
-  </g>
-  <g filter="url(#shadow)">
-    <rect x="206" y="150" width="144" height="70" rx="18" fill="#3e7cb1" />
-    <text x="278" y="183" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="17" font-weight="700" fill="#ffffff">输入校验</text>
-    <text x="278" y="205" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#ebf4fa">长度上限 / 可疑标记</text>
-  </g>
-  <g filter="url(#shadow)">
-    <rect x="382" y="150" width="160" height="70" rx="18" fill="#2a9d8f" />
-    <text x="462" y="183" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="17" font-weight="700" fill="#ffffff">检索与授权</text>
-    <text x="462" y="205" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#ebfffb">租户隔离 / 来源标记</text>
-  </g>
-  <g filter="url(#shadow)">
-    <rect x="574" y="150" width="154" height="70" rx="18" fill="#e9c46a" />
-    <text x="651" y="183" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="17" font-weight="700" fill="#3b2f16">安全提示组装</text>
-    <text x="651" y="205" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#3b2f16">信任等级 / 标签转义</text>
-  </g>
-  <g filter="url(#shadow)">
-    <rect x="760" y="150" width="146" height="70" rx="18" fill="#e76f51" />
-    <text x="833" y="183" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="17" font-weight="700" fill="#ffffff">LLM 生成</text>
-    <text x="833" y="205" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#ffffff">最小必要上下文</text>
-  </g>
-
-  <g filter="url(#shadow)">
-    <rect x="638" y="298" width="156" height="72" rx="18" fill="#7c5cff" />
-    <text x="716" y="331" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="17" font-weight="700" fill="#ffffff">输出审查</text>
-    <text x="716" y="353" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#ffffff">个人信息脱敏 / 密钥拦截</text>
-  </g>
-  <g filter="url(#shadow)">
-    <rect x="820" y="298" width="86" height="72" rx="18" fill="#264653" />
-    <text x="863" y="342" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="17" font-weight="700" fill="#ffffff">用户</text>
-  </g>
-
-  <g filter="url(#shadow)">
-    <rect x="206" y="298" width="160" height="72" rx="18" fill="#ffffff" stroke="#d6e2ee" />
-    <text x="286" y="328" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="17" font-weight="700" fill="#16324f">受控知识源</text>
-    <text x="286" y="352" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#486581">文档库 / DB / API / 缓存</text>
-  </g>
-  <g filter="url(#shadow)">
-    <rect x="54" y="430" width="852" height="92" rx="20" fill="#ffffff" stroke="#d6e2ee" />
-    <text x="82" y="466" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="20" font-weight="700" fill="#16324f">全程控制</text>
-    <text x="82" y="494" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" fill="#486581">可发现篡改的审计日志 | 加密与密钥管理 | 最小权限 | 保留期策略 | 异常告警 | 合规报告</text>
-    <text x="82" y="516" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#627d98">以上控制适用于图中每个环节。</text>
-  </g>
-
-  <line x1="174" y1="185" x2="206" y2="185" stroke="#9fb3c8" stroke-width="4" />
-  <polygon points="206,185 192,177 192,193" fill="#9fb3c8" />
-  <line x1="350" y1="185" x2="382" y2="185" stroke="#9fb3c8" stroke-width="4" />
-  <polygon points="382,185 368,177 368,193" fill="#9fb3c8" />
-  <line x1="542" y1="185" x2="574" y2="185" stroke="#9fb3c8" stroke-width="4" />
-  <polygon points="574,185 560,177 560,193" fill="#9fb3c8" />
-  <line x1="728" y1="185" x2="760" y2="185" stroke="#9fb3c8" stroke-width="4" />
-  <polygon points="760,185 746,177 746,193" fill="#9fb3c8" />
-  <line x1="777" y1="220" x2="777" y2="298" stroke="#9fb3c8" stroke-width="4" />
-  <polygon points="777,298 769,284 785,284" fill="#9fb3c8" />
-  <line x1="794" y1="334" x2="820" y2="334" stroke="#9fb3c8" stroke-width="4" />
-  <polygon points="820,334 806,326 806,342" fill="#9fb3c8" />
-  <line x1="366" y1="334" x2="462" y2="220" stroke="#9fb3c8" stroke-width="4" />
-  <polygon points="462,220 447,226 459,236" fill="#9fb3c8" />
+  <rect width="720" height="624" fill="#FFFFFF"/>
+  <text class="c g" x="112" y="20">风险</text>
+  <text class="c g" x="360" y="20">环节</text>
+  <text class="c g" x="608" y="20">检查</text>
+  <rect class="n" x="295" y="32" width="130" height="36" rx="18"/>
+  <text class="c" x="360" y="55">用户请求</text>
+  <path class="e" d="M360 68L360 84" marker-end="url(#ch12-security-data-flow-a)"/>
+  <rect class="n" x="274" y="85" width="172" height="54" rx="5"/>
+  <text class="c t" x="360" y="108">输入</text>
+  <text class="c g" x="360" y="126">用户的问题</text>
+  <rect class="x" x="10" y="85" width="204" height="54" rx="5"/>
+  <text class="c s" x="112" y="108">直接注入</text>
+  <text class="c s" x="112" y="126">超长请求</text>
+  <rect class="b" x="506" y="85" width="204" height="54" rx="5"/>
+  <text class="c s" x="608" y="108">限制长度</text>
+  <text class="c s" x="608" y="126">标记可疑内容</text>
+  <path class="e er" d="M214 112L273 112" marker-end="url(#ch12-security-data-flow-ar)"/>
+  <path class="e eb" d="M506 112L447 112" marker-end="url(#ch12-security-data-flow-ab)"/>
+  <path class="e" d="M360 139L360 160" marker-end="url(#ch12-security-data-flow-a)"/>
+  <rect class="n" x="274" y="161" width="172" height="54" rx="5"/>
+  <text class="c t" x="360" y="184">检索</text>
+  <text class="c g" x="360" y="202">文档库、数据库、API、缓存</text>
+  <rect class="x" x="10" y="161" width="204" height="54" rx="5"/>
+  <text class="c s" x="112" y="184">读到无权查看的资料</text>
+  <text class="c s" x="112" y="202">文档中藏有指令</text>
+  <rect class="b" x="506" y="161" width="204" height="54" rx="5"/>
+  <text class="c s" x="608" y="184">按租户和用户组过滤</text>
+  <text class="c s" x="608" y="202">入库时标明信任等级</text>
+  <path class="e er" d="M214 188L273 188" marker-end="url(#ch12-security-data-flow-ar)"/>
+  <path class="e eb" d="M506 188L447 188" marker-end="url(#ch12-security-data-flow-ab)"/>
+  <path class="e" d="M360 215L360 236" marker-end="url(#ch12-security-data-flow-a)"/>
+  <rect class="n" x="274" y="237" width="172" height="54" rx="5"/>
+  <text class="c t" x="360" y="260">组装</text>
+  <text class="c g" x="360" y="278">系统指令与数据</text>
+  <rect class="x" x="10" y="237" width="204" height="54" rx="5"/>
+  <text class="c s" x="112" y="260">文档伪造标签</text>
+  <text class="c s" x="112" y="278">冒充系统指令</text>
+  <rect class="b" x="506" y="237" width="204" height="54" rx="5"/>
+  <text class="c s" x="608" y="260">系统指令单独存放</text>
+  <text class="c s" x="608" y="278">转义文档中的标签</text>
+  <path class="e er" d="M214 264L273 264" marker-end="url(#ch12-security-data-flow-ar)"/>
+  <path class="e eb" d="M506 264L447 264" marker-end="url(#ch12-security-data-flow-ab)"/>
+  <path class="e" d="M360 291L360 312" marker-end="url(#ch12-security-data-flow-a)"/>
+  <rect class="n" x="274" y="313" width="172" height="54" rx="5"/>
+  <text class="c t" x="360" y="336">生成</text>
+  <text class="c g" x="360" y="354">模型与工具</text>
+  <rect class="x" x="10" y="313" width="204" height="54" rx="5"/>
+  <text class="c s" x="112" y="336">误从文档中的指令</text>
+  <text class="c s" x="112" y="354">滥用工具或外发数据</text>
+  <rect class="b" x="506" y="313" width="204" height="54" rx="5"/>
+  <text class="c s" x="608" y="336">工具以用户身份执行</text>
+  <text class="c s" x="608" y="354">写操作和外发须审批</text>
+  <path class="e er" d="M214 340L273 340" marker-end="url(#ch12-security-data-flow-ar)"/>
+  <path class="e eb" d="M506 340L447 340" marker-end="url(#ch12-security-data-flow-ab)"/>
+  <path class="e" d="M360 367L360 388" marker-end="url(#ch12-security-data-flow-a)"/>
+  <rect class="n" x="274" y="389" width="172" height="54" rx="5"/>
+  <text class="c t" x="360" y="412">输出</text>
+  <text class="c g" x="360" y="430">模型的回答</text>
+  <rect class="x" x="10" y="389" width="204" height="54" rx="5"/>
+  <text class="c s" x="112" y="412">回答中带有</text>
+  <text class="c s" x="112" y="430">个人信息或密钥</text>
+  <rect class="b" x="506" y="389" width="204" height="54" rx="5"/>
+  <text class="c s" x="608" y="412">个人信息脱敏</text>
+  <text class="c s" x="608" y="430">发现密钥即拦截</text>
+  <path class="e er" d="M214 416L273 416" marker-end="url(#ch12-security-data-flow-ar)"/>
+  <path class="e eb" d="M506 416L447 416" marker-end="url(#ch12-security-data-flow-ab)"/>
+  <path class="e" d="M360 443L360 464" marker-end="url(#ch12-security-data-flow-a)"/>
+  <rect class="n" x="274" y="465" width="172" height="54" rx="5"/>
+  <text class="c t" x="360" y="488">审计</text>
+  <text class="c g" x="360" y="506">访问与结果</text>
+  <rect class="x" x="10" y="465" width="204" height="54" rx="5"/>
+  <text class="c s" x="112" y="488">日志泄露原文</text>
+  <text class="c s" x="112" y="506">或被事后篡改</text>
+  <rect class="b" x="506" y="465" width="204" height="54" rx="5"/>
+  <text class="c s" x="608" y="488">只记假名、类别和数量</text>
+  <text class="c s" x="608" y="506">用 MAC 串联各条记录</text>
+  <path class="e er" d="M214 492L273 492" marker-end="url(#ch12-security-data-flow-ar)"/>
+  <path class="e eb" d="M506 492L447 492" marker-end="url(#ch12-security-data-flow-ab)"/>
+  <path class="e" d="M360 519L360 541" marker-end="url(#ch12-security-data-flow-a)"/>
+  <rect class="n" x="295" y="542" width="130" height="36" rx="18"/>
+  <text class="c" x="360" y="565">返回用户</text>
+  <rect class="p" x="10" y="590" width="700" height="28" rx="6"/>
+  <text class="c g" x="360" y="609">全程适用：加密与密钥管理、最小权限、保留期限、异常告警、合规报告</text>
 </svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="328" viewBox="0 0 720 328" id="ch12-workflow-cycle" role="img" aria-labelledby="ch12-workflow-cycle-title ch12-workflow-cycle-desc">
+  <title id="ch12-workflow-cycle-title">上下文工程设计与开发闭环</title>
+  <desc id="ch12-workflow-cycle-desc">流程依次为设计、开发、测试、部署、监控和优化，优化之后回到设计。评估集由设计阶段的首批真实问题建立，测试阶段用它比较新旧版本，优化阶段把脱敏后的线上失败案例补充进去。</desc>
+  <style>
+    #ch12-workflow-cycle { max-width: 100%; height: auto }
+    #ch12-workflow-cycle text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #ch12-workflow-cycle .c { text-anchor: middle }
+    #ch12-workflow-cycle .r { text-anchor: end }
+    #ch12-workflow-cycle .s { font-size: 13px }
+    #ch12-workflow-cycle .g { font-size: 12px; fill: #525252 }
+    #ch12-workflow-cycle .t { font-weight: bold }
+    #ch12-workflow-cycle .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #ch12-workflow-cycle .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #ch12-workflow-cycle .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #ch12-workflow-cycle .b { fill: #EDF5FF; stroke: #4589FF }
+    #ch12-workflow-cycle .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #ch12-workflow-cycle .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #ch12-workflow-cycle .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #ch12-workflow-cycle .d { stroke-dasharray: 4 3 }
+    #ch12-workflow-cycle .er { stroke: #FA4D56 }
+    #ch12-workflow-cycle .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="ch12-workflow-cycle-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="ch12-workflow-cycle-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="ch12-workflow-cycle-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="328" fill="#FFFFFF"/>
+  <rect class="n" x="10" y="10" width="204" height="74" rx="5"/>
+  <text class="c t" x="112" y="34">设计</text>
+  <text class="c g" x="112" y="52">收集真实问题，写出约束</text>
+  <text class="c g" x="112" y="70">选定最简单的可行方案</text>
+  <rect class="n" x="258" y="10" width="204" height="74" rx="5"/>
+  <text class="c t" x="360" y="34">开发</text>
+  <text class="c g" x="360" y="52">提示词、模型、工具与索引</text>
+  <text class="c g" x="360" y="70">组合成一个版本</text>
+  <rect class="n" x="506" y="10" width="204" height="74" rx="5"/>
+  <text class="c t" x="608" y="34">测试</text>
+  <text class="c g" x="608" y="52">单元测试、集成测试</text>
+  <text class="c g" x="608" y="70">评估测试</text>
+  <rect class="n" x="506" y="244" width="204" height="74" rx="5"/>
+  <text class="c t" x="608" y="268">部署</text>
+  <text class="c g" x="608" y="286">从 1%–5% 流量起逐步扩大</text>
+  <text class="c g" x="608" y="304">按预设条件继续或回滚</text>
+  <rect class="n" x="258" y="244" width="204" height="74" rx="5"/>
+  <text class="c t" x="360" y="268">监控</text>
+  <text class="c g" x="360" y="286">延迟、错误率、成本</text>
+  <text class="c g" x="360" y="304">与任务成功率</text>
+  <rect class="n" x="10" y="244" width="204" height="74" rx="5"/>
+  <text class="c t" x="112" y="268">优化</text>
+  <text class="c g" x="112" y="286">每次只改一个因素</text>
+  <text class="c g" x="112" y="304">与当前版本比较</text>
+  <path class="e" d="M214 47L257 47" marker-end="url(#ch12-workflow-cycle-a)"/>
+  <path class="e" d="M462 47L505 47" marker-end="url(#ch12-workflow-cycle-a)"/>
+  <path class="e" d="M674 84L674 243" marker-end="url(#ch12-workflow-cycle-a)"/>
+  <path class="e" d="M506 281L463 281" marker-end="url(#ch12-workflow-cycle-a)"/>
+  <path class="e" d="M258 281L215 281" marker-end="url(#ch12-workflow-cycle-a)"/>
+  <path class="e" d="M46 244L46 85" marker-end="url(#ch12-workflow-cycle-a)"/>
+  <path class="k" d="M270 137A90 9 0 0 1 450 137V191A90 9 0 0 1 270 191Z"/>
+  <path class="k" style="fill:none" d="M270 137A90 9 0 0 0 450 137"/>
+  <text class="c t" x="360" y="165.5">评估集</text>
+  <text class="c g" x="360" y="184.5">真实问题与正确答案</text>
+  <path class="e" d="M138 84L138 140Q138 146 144 146L269 146" marker-end="url(#ch12-workflow-cycle-a)"/>
+  <path class="e" d="M138 244L138 188Q138 182 144 182L269 182" marker-end="url(#ch12-workflow-cycle-a)"/>
+  <text class="c s" x="204" y="138">首批问题</text>
+  <text class="c s" x="204" y="200">脱敏后的失败案例</text>
+  <path class="e" d="M450 164L576 164Q582 164 582 158L582 85" marker-end="url(#ch12-workflow-cycle-a)"/>
+  <text class="c s" x="516" y="182">比较新旧版本</text>
+</svg>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="424" viewBox="0 0 720 424" id="ch12-troubleshooting-map" role="img" aria-labelledby="ch12-troubleshooting-map-title ch12-troubleshooting-map-desc">
+  <title id="ch12-troubleshooting-map-title">常见问题分类与排查入口</title>
+  <desc id="ch12-troubleshooting-map-desc">先取得追踪记录与上下文快照，再判断故障是否始于最近的变更。是，先回滚，再查原因；否，直接按现象分类。检索问题见 12.5.2，先确认文档在库中；生成问题见 12.5.3，先看上下文中有无正确答案；性能问题见 12.5.4，先找耗时最长的阶段；成本问题见 12.5.5，先看请求数、用量和单价哪一项增长；稳定性问题见 12.5.6，用超时、重试和熔断处理。</desc>
+  <style>
+    #ch12-troubleshooting-map { max-width: 100%; height: auto }
+    #ch12-troubleshooting-map text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #ch12-troubleshooting-map .c { text-anchor: middle }
+    #ch12-troubleshooting-map .r { text-anchor: end }
+    #ch12-troubleshooting-map .s { font-size: 13px }
+    #ch12-troubleshooting-map .g { font-size: 12px; fill: #525252 }
+    #ch12-troubleshooting-map .t { font-weight: bold }
+    #ch12-troubleshooting-map .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #ch12-troubleshooting-map .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #ch12-troubleshooting-map .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #ch12-troubleshooting-map .b { fill: #EDF5FF; stroke: #4589FF }
+    #ch12-troubleshooting-map .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #ch12-troubleshooting-map .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #ch12-troubleshooting-map .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #ch12-troubleshooting-map .d { stroke-dasharray: 4 3 }
+    #ch12-troubleshooting-map .er { stroke: #FA4D56 }
+    #ch12-troubleshooting-map .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="ch12-troubleshooting-map-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="ch12-troubleshooting-map-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="ch12-troubleshooting-map-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="424" fill="#FFFFFF"/>
+  <rect class="n" x="185" y="8" width="230" height="40" rx="20"/>
+  <text class="c" x="300" y="33">取得追踪记录与上下文快照</text>
+  <path class="n" d="M177.059 79H422.941L440 108L422.941 137H177.059L160 108Z"/>
+  <text class="c s" x="300" y="103.5">故障始于最近的变更？</text>
+  <text class="c s" x="300" y="122.5">提示词、模型、知识库、检索配置</text>
+  <path class="e" d="M300 48L300 78" marker-end="url(#ch12-troubleshooting-map-a)"/>
+  <rect class="n" x="530" y="86" width="140" height="44" rx="5"/>
+  <text class="c" x="600" y="113">先回滚，再查原因</text>
+  <path class="e" d="M440 108L529 108" marker-end="url(#ch12-troubleshooting-map-a)"/>
+  <text class="c s" x="483.5" y="100">是</text>
+  <rect class="p" x="8" y="174" width="704" height="242" rx="6"/>
+  <text class="t" x="22" y="197">按现象分类</text>
+  <path class="e" d="M300 137L300 173" marker-end="url(#ch12-troubleshooting-map-a)"/>
+  <text class="s" x="310" y="161">否</text>
+  <path class="e" d="M600 130L600 173" marker-end="url(#ch12-troubleshooting-map-a)"/>
+  <rect class="n" x="16" y="210" width="126" height="194" rx="5"/>
+  <text class="c t" x="79" y="232">检索问题</text>
+  <text class="c g" x="79" y="250">12.5.2</text>
+  <path class="e" style="stroke:#DDE1E6" d="M26 262H132M26 340H132"/>
+  <text class="c s" x="79" y="296">检索不到内容</text>
+  <text class="c s" x="79" y="316">结果不相关</text>
+  <text class="c g" x="79" y="368">先确认文档</text>
+  <text class="c g" x="79" y="386">在库中</text>
+  <rect class="n" x="156.5" y="210" width="126" height="194" rx="5"/>
+  <text class="c t" x="219.5" y="232">生成问题</text>
+  <text class="c g" x="219.5" y="250">12.5.3</text>
+  <path class="e" style="stroke:#DDE1E6" d="M166.5 262H272.5M166.5 340H272.5"/>
+  <text class="c s" x="219.5" y="286">答案错误</text>
+  <text class="c s" x="219.5" y="306">不遵循指令</text>
+  <text class="c s" x="219.5" y="326">输出不一致</text>
+  <text class="c g" x="219.5" y="368">先看上下文中</text>
+  <text class="c g" x="219.5" y="386">有无正确答案</text>
+  <rect class="n" x="297" y="210" width="126" height="194" rx="5"/>
+  <text class="c t" x="360" y="232">性能问题</text>
+  <text class="c g" x="360" y="250">12.5.4</text>
+  <path class="e" style="stroke:#DDE1E6" d="M307 262H413M307 340H413"/>
+  <text class="c s" x="360" y="296">响应延迟高</text>
+  <text class="c s" x="360" y="316">吞吐量不足</text>
+  <text class="c g" x="360" y="368">先找耗时</text>
+  <text class="c g" x="360" y="386">最长的阶段</text>
+  <rect class="n" x="437.5" y="210" width="126" height="194" rx="5"/>
+  <text class="c t" x="500.5" y="232">成本问题</text>
+  <text class="c g" x="500.5" y="250">12.5.5</text>
+  <path class="e" style="stroke:#DDE1E6" d="M447.5 262H553.5M447.5 340H553.5"/>
+  <text class="c s" x="500.5" y="306">成本超出预算</text>
+  <text class="c g" x="500.5" y="368">先看请求数、用量</text>
+  <text class="c g" x="500.5" y="386">与单价哪项增长</text>
+  <rect class="n" x="578" y="210" width="126" height="194" rx="5"/>
+  <text class="c t" x="641" y="232">稳定性问题</text>
+  <text class="c g" x="641" y="250">12.5.6</text>
+  <path class="e" style="stroke:#DDE1E6" d="M588 262H694M588 340H694"/>
+  <text class="c s" x="641" y="296">超时、限流</text>
+  <text class="c s" x="641" y="316">服务端错误</text>
+  <text class="c g" x="641" y="368">先区分能否重试</text>
+  <text class="c g" x="641" y="386">再用重试和熔断</text>
+</svg>

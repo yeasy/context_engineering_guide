@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="424" viewBox="0 0 720 424" id="ch10-graph-rag-flow" role="img" aria-labelledby="ch10-graph-rag-flow-title ch10-graph-rag-flow-desc">
+  <title id="ch10-graph-rag-flow-title">Graph RAG 的建库与查询流程</title>
+  <desc id="ch10-graph-rag-flow-desc">建库时，文档先分块，再抽取实体和关系，合并同一实体，得到知识图谱；可以进一步划分社区并生成摘要。局部查询在图中匹配实体，取出子图和对应原文，再生成回答。全局查询让模型分别根据各社区摘要作答，再合并部分答案。</desc>
+  <style>
+    #ch10-graph-rag-flow { max-width: 100%; height: auto }
+    #ch10-graph-rag-flow text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #ch10-graph-rag-flow .c { text-anchor: middle }
+    #ch10-graph-rag-flow .r { text-anchor: end }
+    #ch10-graph-rag-flow .s { font-size: 13px }
+    #ch10-graph-rag-flow .g { font-size: 12px; fill: #525252 }
+    #ch10-graph-rag-flow .t { font-weight: bold }
+    #ch10-graph-rag-flow .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #ch10-graph-rag-flow .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #ch10-graph-rag-flow .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #ch10-graph-rag-flow .b { fill: #EDF5FF; stroke: #4589FF }
+    #ch10-graph-rag-flow .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #ch10-graph-rag-flow .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #ch10-graph-rag-flow .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #ch10-graph-rag-flow .d { stroke-dasharray: 4 3 }
+    #ch10-graph-rag-flow .er { stroke: #FA4D56 }
+    #ch10-graph-rag-flow .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="ch10-graph-rag-flow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="ch10-graph-rag-flow-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="ch10-graph-rag-flow-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="424" fill="#FFFFFF"/>
+  <rect class="p" x="10" y="10" width="700" height="92" rx="6"/>
+  <text class="t" x="24" y="34">建库</text>
+  <rect class="n" x="105" y="37" width="130" height="46" rx="5"/>
+  <text class="c" x="170" y="65">文档分块</text>
+  <rect class="n" x="287" y="37" width="150" height="46" rx="5"/>
+  <text class="c" x="362" y="65">抽取实体和关系</text>
+  <rect class="n" x="485" y="37" width="150" height="46" rx="5"/>
+  <text class="c" x="560" y="65">合并同一实体</text>
+  <path class="e" d="M235 60L287 60" marker-end="url(#ch10-graph-rag-flow-a)"/>
+  <path class="e" d="M437 60L485 60" marker-end="url(#ch10-graph-rag-flow-a)"/>
+  <path class="e" d="M560 83L560 133" marker-end="url(#ch10-graph-rag-flow-a)"/>
+  <path class="n" d="M460 143A100 9 0 0 1 660 143V193A100 9 0 0 1 460 193Z"/>
+  <path class="n" style="fill:none" d="M460 143A100 9 0 0 0 660 143"/>
+  <text class="c t" x="560" y="169.5">知识图谱</text>
+  <text class="c g" x="560" y="188.5">实体、关系与对应原文</text>
+  <path class="n" d="M70 143A100 9 0 0 1 270 143V193A100 9 0 0 1 70 193Z"/>
+  <path class="n" style="fill:none" d="M70 143A100 9 0 0 0 270 143"/>
+  <text class="c t" x="170" y="169.5">社区摘要（可选）</text>
+  <text class="c g" x="170" y="188.5">每个社区一份</text>
+  <path class="e" d="M460 168L271 168" marker-end="url(#ch10-graph-rag-flow-a)"/>
+  <text class="c s" x="365" y="160">划分社区、生成摘要</text>
+  <rect class="p" x="10" y="224" width="700" height="190" rx="6"/>
+  <text class="t" x="24" y="248">查询</text>
+  <path class="e" d="M170 202L170 265" marker-end="url(#ch10-graph-rag-flow-a)"/>
+  <path class="e" d="M560 202L560 265" marker-end="url(#ch10-graph-rag-flow-a)"/>
+  <text class="g" x="182" y="248">全局查询：归纳全部资料</text>
+  <text class="r g" x="548" y="248">局部查询：从具体实体出发</text>
+  <rect class="n" x="70" y="266" width="200" height="52" rx="5"/>
+  <text class="c" x="170" y="288">分别根据</text>
+  <text class="c" x="170" y="306">各社区摘要作答</text>
+  <rect class="n" x="70" y="354" width="200" height="44" rx="5"/>
+  <text class="c" x="170" y="381">合并部分答案</text>
+  <rect class="n" x="460" y="266" width="200" height="52" rx="5"/>
+  <text class="c" x="560" y="288">匹配图中实体</text>
+  <text class="c" x="560" y="306">取出子图和对应原文</text>
+  <rect class="n" x="460" y="354" width="200" height="44" rx="5"/>
+  <text class="c" x="560" y="381">生成回答</text>
+  <path class="e" d="M170 318L170 353" marker-end="url(#ch10-graph-rag-flow-a)"/>
+  <path class="e" d="M560 318L560 353" marker-end="url(#ch10-graph-rag-flow-a)"/>
+  <rect class="n" x="310" y="271" width="110" height="42" rx="21"/>
+  <text class="c" x="365" y="297">用户问题</text>
+  <path class="e" d="M310 292L271 292" marker-end="url(#ch10-graph-rag-flow-a)"/>
+  <path class="e" d="M420 292L459 292" marker-end="url(#ch10-graph-rag-flow-a)"/>
+</svg>

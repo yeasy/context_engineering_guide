@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="308" viewBox="0 0 720 308" id="ch12-quality-gates" role="img" aria-labelledby="ch12-quality-gates-title ch12-quality-gates-desc">
+  <title id="ch12-quality-gates-title">Governance quality gates</title>
+  <desc id="ch12-quality-gates-desc">A change to prompts, the knowledge base, tool definitions, or retrieval settings passes through five gates in order: code review, automated testing, security scanning, quality evaluation, and release approval. When all pass, it goes to production. If any gate fails, the change is sent back for revision and checked again from the start.</desc>
+  <style>
+    #ch12-quality-gates { max-width: 100%; height: auto }
+    #ch12-quality-gates text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #ch12-quality-gates .c { text-anchor: middle }
+    #ch12-quality-gates .r { text-anchor: end }
+    #ch12-quality-gates .s { font-size: 13px }
+    #ch12-quality-gates .g { font-size: 12px; fill: #525252 }
+    #ch12-quality-gates .t { font-weight: bold }
+    #ch12-quality-gates .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #ch12-quality-gates .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #ch12-quality-gates .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #ch12-quality-gates .b { fill: #EDF5FF; stroke: #4589FF }
+    #ch12-quality-gates .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #ch12-quality-gates .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #ch12-quality-gates .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #ch12-quality-gates .d { stroke-dasharray: 4 3 }
+    #ch12-quality-gates .er { stroke: #FA4D56 }
+    #ch12-quality-gates .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="ch12-quality-gates-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="ch12-quality-gates-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="ch12-quality-gates-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="308" fill="#FFFFFF"/>
+  <rect class="n" x="8" y="9" width="276" height="42" rx="21"/>
+  <text class="c" x="146" y="35">Change: prompts, knowledge, tools</text>
+  <rect class="p" x="8" y="84" width="704" height="130" rx="6"/>
+  <path class="e" d="M79 51L79 99" marker-end="url(#ch12-quality-gates-a)"/>
+  <rect class="n" x="18" y="100" width="122" height="98" rx="5"/>
+  <text class="c t" x="79" y="133">Code review</text>
+  <text class="c g" x="79" y="154">what changed,</text>
+  <text class="c g" x="79" y="175">version and owner</text>
+  <rect class="n" x="158.5" y="100" width="122" height="98" rx="5"/>
+  <text class="c t" x="219.5" y="133">Automated tests</text>
+  <text class="c g" x="219.5" y="154">unit tests,</text>
+  <text class="c g" x="219.5" y="175">integration tests</text>
+  <path class="e" d="M140 149L157.5 149" marker-end="url(#ch12-quality-gates-a)"/>
+  <rect class="n" x="299" y="100" width="122" height="98" rx="5"/>
+  <text class="c t" x="360" y="133">Security scan</text>
+  <text class="c g" x="360" y="154">injection, access,</text>
+  <text class="c g" x="360" y="175">normal questions</text>
+  <path class="e" d="M280.5 149L298 149" marker-end="url(#ch12-quality-gates-a)"/>
+  <rect class="n" x="439.5" y="100" width="122" height="98" rx="5"/>
+  <text class="c t" x="500.5" y="133">Evaluation</text>
+  <text class="c g" x="500.5" y="154">accuracy, latency,</text>
+  <text class="c g" x="500.5" y="175">and cost</text>
+  <path class="e" d="M421 149L438.5 149" marker-end="url(#ch12-quality-gates-a)"/>
+  <rect class="n" x="580" y="100" width="122" height="98" rx="5"/>
+  <text class="c t" x="641" y="133">Approval</text>
+  <text class="c g" x="641" y="154">rollout steps,</text>
+  <text class="c g" x="641" y="175">rollback conditions</text>
+  <path class="e" d="M561.5 149L579 149" marker-end="url(#ch12-quality-gates-a)"/>
+  <path class="e" d="M641 198L641 257" marker-end="url(#ch12-quality-gates-a)"/>
+  <rect x="611.4" y="226.5" width="59.2" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="641" y="240.5">All pass</text>
+  <rect class="n" x="573" y="259" width="136" height="42" rx="21"/>
+  <text class="c" x="641" y="285">Production</text>
+  <path class="e er" d="M289.75 214L289.75 256" marker-end="url(#ch12-quality-gates-ar)"/>
+  <rect x="240.95" y="226.5" width="97.6" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="289.75" y="240.5">Any gate fails</text>
+  <rect class="x" x="169.75" y="258" width="240" height="44" rx="5"/>
+  <text class="c" x="289.75" y="285">Revise and check again</text>
+</svg>

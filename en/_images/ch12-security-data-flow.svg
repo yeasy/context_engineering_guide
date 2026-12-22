@@ -1,79 +1,111 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
-  <title id="title">Context security from input to output</title>
-  <desc id="desc">Security checks apply to the user request, retrieval, context assembly, generation, output filtering, and audit.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="624" viewBox="0 0 720 624" id="ch12-security-data-flow" role="img" aria-labelledby="ch12-security-data-flow-title ch12-security-data-flow-desc">
+  <title id="ch12-security-data-flow-title">Security controls from input to output and audit logging</title>
+  <desc id="ch12-security-data-flow-desc">A user request passes through input, retrieval, assembly, generation, output, and audit before the answer returns to the user. Risks are on the left and checks on the right. Input: direct injection or oversized requests, met by a length limit and flags on suspicious text. Retrieval: data the user may not see or instructions hidden in documents, met by filtering on tenant and group and trust levels set at ingestion. Assembly: a document forges tags to pose as system instructions, met by keeping system instructions separate and escaping tags. Generation: the model follows a planted instruction and misuses tools, met by running tools as the user and approving writes. Output: the answer contains personal data or secrets, met by redaction and blocking. Audit: logs leak text or are altered, met by logging only pseudonyms and counts and chaining records with a MAC. Encryption, least privilege, retention limits, alerts, and compliance reports apply at every step.</desc>
+  <style>
+    #ch12-security-data-flow { max-width: 100%; height: auto }
+    #ch12-security-data-flow text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #ch12-security-data-flow .c { text-anchor: middle }
+    #ch12-security-data-flow .r { text-anchor: end }
+    #ch12-security-data-flow .s { font-size: 13px }
+    #ch12-security-data-flow .g { font-size: 12px; fill: #525252 }
+    #ch12-security-data-flow .t { font-weight: bold }
+    #ch12-security-data-flow .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #ch12-security-data-flow .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #ch12-security-data-flow .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #ch12-security-data-flow .b { fill: #EDF5FF; stroke: #4589FF }
+    #ch12-security-data-flow .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #ch12-security-data-flow .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #ch12-security-data-flow .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #ch12-security-data-flow .d { stroke-dasharray: 4 3 }
+    #ch12-security-data-flow .er { stroke: #FA4D56 }
+    #ch12-security-data-flow .eb { stroke: #4589FF }
+  </style>
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fbfcfe" />
-      <stop offset="100%" stop-color="#f3f6fb" />
-    </linearGradient>
-    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#16324f" flood-opacity="0.12" />
-    </filter>
+    <marker id="ch12-security-data-flow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="ch12-security-data-flow-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="ch12-security-data-flow-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
   </defs>
-
-  <rect width="960" height="600" rx="28" fill="url(#bg)" />
-  <text x="56" y="62" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#16324f">Context security from input to output</text>
-  <text x="56" y="92" font-family="Arial, sans-serif" font-size="15" fill="#486581">Check every stage: input, retrieval, assembly, generation, output, and auditing.</text>
-
-  <g filter="url(#shadow)">
-    <rect x="54" y="150" width="120" height="70" rx="18" fill="#16324f" />
-    <text x="114" y="192" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Request</text>
-  </g>
-  <g filter="url(#shadow)">
-    <rect x="206" y="150" width="144" height="70" rx="18" fill="#3e7cb1" />
-    <text x="278" y="183" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#ffffff">Validate input</text>
-    <text x="278" y="205" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#ebf4fa">Length limit · flagging</text>
-  </g>
-  <g filter="url(#shadow)">
-    <rect x="382" y="150" width="160" height="70" rx="18" fill="#2a9d8f" />
-    <text x="462" y="183" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#ffffff">Retrieval gateway</text>
-    <text x="462" y="205" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#ebfffb">Tenant isolation · origin</text>
-  </g>
-  <g filter="url(#shadow)">
-    <rect x="574" y="150" width="154" height="70" rx="18" fill="#e9c46a" />
-    <text x="651" y="183" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#3b2f16">Build prompt</text>
-    <text x="651" y="205" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#3b2f16">Trust labels · escaping</text>
-  </g>
-  <g filter="url(#shadow)">
-    <rect x="760" y="150" width="146" height="70" rx="18" fill="#e76f51" />
-    <text x="833" y="183" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#ffffff">LLM output</text>
-    <text x="833" y="205" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#ffffff">Minimal context</text>
-  </g>
-
-  <g filter="url(#shadow)">
-    <rect x="638" y="298" width="156" height="72" rx="18" fill="#7c5cff" />
-    <text x="716" y="331" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#ffffff">Review output</text>
-    <text x="716" y="353" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#ffffff">Redact PII · block secrets</text>
-  </g>
-  <g filter="url(#shadow)">
-    <rect x="820" y="298" width="86" height="72" rx="18" fill="#264653" />
-    <text x="863" y="342" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#ffffff">User</text>
-  </g>
-
-  <g filter="url(#shadow)">
-    <rect x="206" y="298" width="160" height="72" rx="18" fill="#ffffff" stroke="#d6e2ee" />
-    <text x="286" y="328" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#16324f">Approved sources</text>
-    <text x="286" y="352" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#486581">Docs, DBs, APIs, caches</text>
-  </g>
-  <g filter="url(#shadow)">
-    <rect x="54" y="430" width="852" height="92" rx="20" fill="#ffffff" stroke="#d6e2ee" />
-    <text x="82" y="466" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#16324f">Controls across all stages</text>
-    <text x="82" y="494" font-family="Arial, sans-serif" font-size="14" fill="#486581">Tamper-evident logs · Encryption and key management · Least privilege · Retention · Alerts · Compliance reports</text>
-    <text x="82" y="516" font-family="Arial, sans-serif" font-size="13" fill="#627d98">These controls apply throughout the context pipeline.</text>
-  </g>
-
-  <line x1="174" y1="185" x2="206" y2="185" stroke="#9fb3c8" stroke-width="4" />
-  <polygon points="206,185 192,177 192,193" fill="#9fb3c8" />
-  <line x1="350" y1="185" x2="382" y2="185" stroke="#9fb3c8" stroke-width="4" />
-  <polygon points="382,185 368,177 368,193" fill="#9fb3c8" />
-  <line x1="542" y1="185" x2="574" y2="185" stroke="#9fb3c8" stroke-width="4" />
-  <polygon points="574,185 560,177 560,193" fill="#9fb3c8" />
-  <line x1="728" y1="185" x2="760" y2="185" stroke="#9fb3c8" stroke-width="4" />
-  <polygon points="760,185 746,177 746,193" fill="#9fb3c8" />
-  <line x1="777" y1="220" x2="777" y2="298" stroke="#9fb3c8" stroke-width="4" />
-  <polygon points="777,298 769,284 785,284" fill="#9fb3c8" />
-  <line x1="794" y1="334" x2="820" y2="334" stroke="#9fb3c8" stroke-width="4" />
-  <polygon points="820,334 806,326 806,342" fill="#9fb3c8" />
-  <line x1="366" y1="334" x2="462" y2="220" stroke="#9fb3c8" stroke-width="4" />
-  <polygon points="462,220 447,226 459,236" fill="#9fb3c8" />
+  <rect width="720" height="624" fill="#FFFFFF"/>
+  <text class="c g" x="112" y="20">Risk</text>
+  <text class="c g" x="360" y="20">Step</text>
+  <text class="c g" x="608" y="20">Check</text>
+  <rect class="n" x="295" y="32" width="130" height="36" rx="18"/>
+  <text class="c" x="360" y="55">User request</text>
+  <path class="e" d="M360 68L360 84" marker-end="url(#ch12-security-data-flow-a)"/>
+  <rect class="n" x="272" y="85" width="176" height="54" rx="5"/>
+  <text class="c t" x="360" y="108">Input</text>
+  <text class="c g" x="360" y="126">the user's question</text>
+  <rect class="x" x="8" y="85" width="208" height="54" rx="5"/>
+  <text class="c s" x="112" y="108">Direct injection</text>
+  <text class="c s" x="112" y="126">Oversized requests</text>
+  <rect class="b" x="504" y="85" width="208" height="54" rx="5"/>
+  <text class="c s" x="608" y="108">Limit the length</text>
+  <text class="c s" x="608" y="126">Flag suspicious text</text>
+  <path class="e er" d="M216 112L271 112" marker-end="url(#ch12-security-data-flow-ar)"/>
+  <path class="e eb" d="M504 112L449 112" marker-end="url(#ch12-security-data-flow-ab)"/>
+  <path class="e" d="M360 139L360 160" marker-end="url(#ch12-security-data-flow-a)"/>
+  <rect class="n" x="272" y="161" width="176" height="54" rx="5"/>
+  <text class="c t" x="360" y="184">Retrieval</text>
+  <text class="c g" x="360" y="202">docs, databases, APIs, caches</text>
+  <rect class="x" x="8" y="161" width="208" height="54" rx="5"/>
+  <text class="c s" x="112" y="184">Data the user may not see</text>
+  <text class="c s" x="112" y="202">Instructions in documents</text>
+  <rect class="b" x="504" y="161" width="208" height="54" rx="5"/>
+  <text class="c s" x="608" y="184">Filter by tenant and group</text>
+  <text class="c s" x="608" y="202">Set trust level at ingestion</text>
+  <path class="e er" d="M216 188L271 188" marker-end="url(#ch12-security-data-flow-ar)"/>
+  <path class="e eb" d="M504 188L449 188" marker-end="url(#ch12-security-data-flow-ab)"/>
+  <path class="e" d="M360 215L360 236" marker-end="url(#ch12-security-data-flow-a)"/>
+  <rect class="n" x="272" y="237" width="176" height="54" rx="5"/>
+  <text class="c t" x="360" y="260">Assembly</text>
+  <text class="c g" x="360" y="278">instructions and data</text>
+  <rect class="x" x="8" y="237" width="208" height="54" rx="5"/>
+  <text class="c s" x="112" y="260">Forged tags that pose</text>
+  <text class="c s" x="112" y="278">as system instructions</text>
+  <rect class="b" x="504" y="237" width="208" height="54" rx="5"/>
+  <text class="c s" x="608" y="260">Keep instructions separate</text>
+  <text class="c s" x="608" y="278">Escape tags in documents</text>
+  <path class="e er" d="M216 264L271 264" marker-end="url(#ch12-security-data-flow-ar)"/>
+  <path class="e eb" d="M504 264L449 264" marker-end="url(#ch12-security-data-flow-ab)"/>
+  <path class="e" d="M360 291L360 312" marker-end="url(#ch12-security-data-flow-a)"/>
+  <rect class="n" x="272" y="313" width="176" height="54" rx="5"/>
+  <text class="c t" x="360" y="336">Generation</text>
+  <text class="c g" x="360" y="354">model and tools</text>
+  <rect class="x" x="8" y="313" width="208" height="54" rx="5"/>
+  <text class="c s" x="112" y="336">Model obeys a document</text>
+  <text class="c s" x="112" y="354">and misuses tools</text>
+  <rect class="b" x="504" y="313" width="208" height="54" rx="5"/>
+  <text class="c s" x="608" y="336">Run tools as the user</text>
+  <text class="c s" x="608" y="354">Approve writes and sends</text>
+  <path class="e er" d="M216 340L271 340" marker-end="url(#ch12-security-data-flow-ar)"/>
+  <path class="e eb" d="M504 340L449 340" marker-end="url(#ch12-security-data-flow-ab)"/>
+  <path class="e" d="M360 367L360 388" marker-end="url(#ch12-security-data-flow-a)"/>
+  <rect class="n" x="272" y="389" width="176" height="54" rx="5"/>
+  <text class="c t" x="360" y="412">Output</text>
+  <text class="c g" x="360" y="430">the model's answer</text>
+  <rect class="x" x="8" y="389" width="208" height="54" rx="5"/>
+  <text class="c s" x="112" y="412">Personal data or secrets</text>
+  <text class="c s" x="112" y="430">in the answer</text>
+  <rect class="b" x="504" y="389" width="208" height="54" rx="5"/>
+  <text class="c s" x="608" y="412">Redact personal data</text>
+  <text class="c s" x="608" y="430">Block secrets</text>
+  <path class="e er" d="M216 416L271 416" marker-end="url(#ch12-security-data-flow-ar)"/>
+  <path class="e eb" d="M504 416L449 416" marker-end="url(#ch12-security-data-flow-ab)"/>
+  <path class="e" d="M360 443L360 464" marker-end="url(#ch12-security-data-flow-a)"/>
+  <rect class="n" x="272" y="465" width="176" height="54" rx="5"/>
+  <text class="c t" x="360" y="488">Audit</text>
+  <text class="c g" x="360" y="506">access and outcome</text>
+  <rect class="x" x="8" y="465" width="208" height="54" rx="5"/>
+  <text class="c s" x="112" y="488">Logs leak text or</text>
+  <text class="c s" x="112" y="506">are altered later</text>
+  <rect class="b" x="504" y="465" width="208" height="54" rx="5"/>
+  <text class="c s" x="608" y="488">Log pseudonyms, counts</text>
+  <text class="c s" x="608" y="506">Chain records with a MAC</text>
+  <path class="e er" d="M216 492L271 492" marker-end="url(#ch12-security-data-flow-ar)"/>
+  <path class="e eb" d="M504 492L449 492" marker-end="url(#ch12-security-data-flow-ab)"/>
+  <path class="e" d="M360 519L360 541" marker-end="url(#ch12-security-data-flow-a)"/>
+  <rect class="n" x="295" y="542" width="130" height="36" rx="18"/>
+  <text class="c" x="360" y="565">Back to the user</text>
+  <rect class="p" x="10" y="590" width="700" height="28" rx="6"/>
+  <text class="c g" x="360" y="609">At every step: encryption and key management, least privilege, retention limits, alerts, compliance reports</text>
 </svg>

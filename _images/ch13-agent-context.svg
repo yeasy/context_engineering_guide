@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="344" viewBox="0 0 720 344" id="ch13-agent-context" role="img" aria-labelledby="ch13-agent-context-title ch13-agent-context-desc">
+  <title id="ch13-agent-context-title">全自主智能体上下文架构示意图</title>
+  <desc id="ch13-agent-context-desc">用户请求交给 Planner，其上下文只含总体计划和进度。Planner 向 Executor 分派任务说明和约束，Executor 返回结论和文件路径。Executor 的上下文只含当前任务和结果摘要，它发出工具调用，工具与虚拟机返回紧凑摘要，并把完整结果写入文件系统。Executor 读写文件系统，Planner 从文件系统读取所需的摘要。</desc>
+  <style>
+    #ch13-agent-context { max-width: 100%; height: auto }
+    #ch13-agent-context text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #ch13-agent-context .c { text-anchor: middle }
+    #ch13-agent-context .r { text-anchor: end }
+    #ch13-agent-context .s { font-size: 13px }
+    #ch13-agent-context .g { font-size: 12px; fill: #525252 }
+    #ch13-agent-context .t { font-weight: bold }
+    #ch13-agent-context .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #ch13-agent-context .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #ch13-agent-context .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #ch13-agent-context .b { fill: #EDF5FF; stroke: #4589FF }
+    #ch13-agent-context .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #ch13-agent-context .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #ch13-agent-context .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #ch13-agent-context .d { stroke-dasharray: 4 3 }
+    #ch13-agent-context .er { stroke: #FA4D56 }
+    #ch13-agent-context .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="ch13-agent-context-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="ch13-agent-context-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="ch13-agent-context-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="344" fill="#FFFFFF"/>
+  <rect class="n" x="29" y="8" width="130" height="40" rx="20"/>
+  <text class="c" x="94" y="33">用户请求</text>
+  <path class="e" d="M94 48L94 95" marker-end="url(#ch13-agent-context-a)"/>
+  <rect class="n" x="14" y="96" width="160" height="84" rx="5"/>
+  <text class="c t" x="94" y="123">Planner</text>
+  <text class="c g" x="94" y="143">上下文中只有</text>
+  <text class="c g" x="94" y="163">总体计划、进度</text>
+  <rect class="n" x="280" y="96" width="160" height="84" rx="5"/>
+  <text class="c t" x="360" y="123">Executor</text>
+  <text class="c g" x="360" y="143">上下文中只有</text>
+  <text class="c g" x="360" y="163">当前任务、结果摘要</text>
+  <rect class="n" x="546" y="96" width="160" height="84" rx="5"/>
+  <text class="c t" x="626" y="123">工具与虚拟机</text>
+  <text class="c g" x="626" y="143">浏览网页</text>
+  <text class="c g" x="626" y="163">读写文件、运行代码</text>
+  <path class="e" d="M174 118L279 118" marker-end="url(#ch13-agent-context-a)"/>
+  <path class="e" d="M280 158L175 158" marker-end="url(#ch13-agent-context-a)"/>
+  <text class="c s" x="227" y="110">任务说明、约束</text>
+  <text class="c s" x="227" y="176">结论、文件路径</text>
+  <path class="e" d="M440 118L545 118" marker-end="url(#ch13-agent-context-a)"/>
+  <path class="e" d="M546 158L441 158" marker-end="url(#ch13-agent-context-a)"/>
+  <text class="c s" x="493" y="110">工具调用</text>
+  <text class="c s" x="493" y="176">紧凑摘要</text>
+  <path class="k" d="M14 267A346 9 0 0 1 706 267V325A346 9 0 0 1 14 325Z"/>
+  <path class="k" style="fill:none" d="M14 267A346 9 0 0 0 706 267"/>
+  <text class="c t" x="360" y="297.5">文件系统（长期记忆）</text>
+  <text class="c g" x="360" y="316.5">完整的工具结果、代码、资料、笔记</text>
+  <path class="e" d="M94 262L94 181" marker-end="url(#ch13-agent-context-a)"/>
+  <rect x="57.5" y="212.5" width="73" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="94" y="226.5">所需的摘要</text>
+  <path class="e" d="M360 181L360 257" marker-start="url(#ch13-agent-context-a)" marker-end="url(#ch13-agent-context-a)"/>
+  <rect x="330" y="212.5" width="60" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="360" y="226.5">读写文件</text>
+  <path class="e" d="M626 180L626 260" marker-end="url(#ch13-agent-context-a)"/>
+  <rect x="596" y="212.5" width="60" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="626" y="226.5">完整结果</text>
+</svg>
