@@ -33,6 +33,7 @@ class EnterpriseKnowTest(unittest.TestCase):
         with patch("enterprise_know.MAX_CONTEXT_CHARS", 1):
             result = run_query("VPN 登录失败怎么办？")
         self.assertTrue(result["results"])
+        self.assertEqual(result["behavior"], "budget_exceeded")
         self.assertEqual(result["context"], "")
         self.assertNotIn("来源", result["answer"])
         # Matching documents exist, so the answer must not claim that none were found.
@@ -52,16 +53,53 @@ class EnterpriseKnowTest(unittest.TestCase):
         self.assertEqual([], retriever.search("薪酬调整方案", department="hr"))
         self.assertTrue(retriever.search("薪酬调整方案", department="finance"))
 
+    def chunks_for(self, body):
+        with tempfile.TemporaryDirectory() as directory:
+            (Path(directory) / "rule.md").write_text(
+                f"---\ndepartment: all\n---\n{body}", encoding="utf-8")
+            return load_chunks(Path(directory))
+
+    def test_chunks_reserve_room_for_overlap_and_separator(self):
+        for size in (279, 280, 359, 360):
+            with self.subTest(size=size):
+                chunks = self.chunks_for("甲" * 78 + "。\n\n" + "乙" * size)
+                self.assertTrue(all(len(chunk.content) <= 360 for chunk in chunks))
+                self.assertTrue(chunks[-1].content.endswith("乙" * size))
+
+    def test_never_quote_a_partial_sentence(self):
+        for n in (357, 358, 359, 360, 361):
+            rule = "甲" * n + "不得报销海外差旅的餐饮费用。"
+            chunks = self.chunks_for(rule)
+            with self.subTest(n=n):
+                answer, context, _ = answer_query(
+                    HybridRetriever(chunks), "海外差旅的餐饮费用能报销吗？", "all")
+                self.assertIn(rule, answer)
+                self.assertIn(rule, context)
+                self.assertIn("[来源: rule#", answer)
+
+    def test_abstention_requires_an_actual_refusal(self):
+        with patch("enterprise_know.answer_from_context", return_value="北京天气晴朗，温度 32 度。"):
+            report = evaluate()
+        weather = next(case for case in report["cases"] if case["case_type"] == "irrelevant")
+        self.assertFalse(weather["passed"])
+        self.assertEqual(weather["actual_behavior"], "answer")
+
     def test_long_paragraph_is_split_and_can_be_answered(self):
-        filler = "本条说明设备领用的一般流程。" * 80
-        for paragraph in (filler + "显示器须在离职当天归还。", "长" * 1200 + "显示器须在离职当天归还。"):
-            with tempfile.TemporaryDirectory() as directory:
-                (Path(directory) / "asset.md").write_text(
-                    f"---\ndepartment: all\n---\n# 设备\n\n{paragraph}\n", encoding="utf-8")
-                chunks = load_chunks(Path(directory))
-            self.assertTrue(all(len(chunk.content) < MAX_CONTEXT_CHARS / 2 for chunk in chunks))
-            answer, _, _ = answer_query(HybridRetriever(chunks), "显示器何时归还？", "all")
-            self.assertIn("离职当天归还", answer)
+        rule = "显示器须在离职当天归还。"
+        chunks = self.chunks_for("本条说明设备领用的一般流程。" * 80 + rule)
+        self.assertTrue(all(len(chunk.content) <= 360 for chunk in chunks))
+        answer, _, _ = answer_query(HybridRetriever(chunks), "显示器何时归还？", "all")
+        self.assertIn(rule, answer)
+
+    def test_long_sentence_over_budget_is_never_quoted(self):
+        rule = "长" * 1200 + "显示器须在离职当天归还。"
+        chunks = self.chunks_for(rule)
+        self.assertTrue(all(len(chunk.content) <= 360 for chunk in chunks))
+        answer, context, hits = answer_query(HybridRetriever(chunks), "显示器何时归还？", "all")
+        self.assertTrue(hits)
+        self.assertEqual("", context)
+        self.assertIn("超出上下文预算", answer)
+        self.assertNotIn("来源", answer)
 
     def test_overlap_never_starts_mid_sentence(self):
         rule = "未经信息安全部负责人和所在部门负责人共同书面批准，任何员工一律不得把存有客户资料的笔记本电脑、" \

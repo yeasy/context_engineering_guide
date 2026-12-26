@@ -6,7 +6,7 @@
 - 混合检索：BM25 关键词检索，加上用词频向量近似的语义检索。
 - 权限过滤：按部门隔离受限知识；文档开头没有写明 `department` 时拒绝载入。
 - 上下文组装：控制上下文大小并保留来源。
-- 带引用回答：只从纳入上下文的片段中抽取句子，并标注来源。
+- 带引用回答：只从纳入上下文的片段中抽取句子，并标注来源。检索块连同重叠部分最多 360 字。遇到跨块长句，先还原整句再组装上下文。若 900 字内放不下任何完整证据及来源，就拒答。
 - 评估集回归：同时覆盖正例、否定提问、越权、冲突来源、信息缺失和无关问题。
 
 ## 快速运行
@@ -17,7 +17,7 @@
 python3 examples/enterprise_know/enterprise_know.py --query "差旅报销需要在多久内提交？"
 ```
 
-输出应包含 `answer`、`context` 和 `results` 字段。`answer` 应说明差旅报销须在行程结束后 30 天内提交，`results[0].source` 应指向命中的制度文档。
+输出应包含 `answer`、`behavior`、`context` 和 `results` 字段。`answer` 应说明差旅报销须在行程结束后 30 天内提交，`results[0].source` 应指向命中的制度文档。
 
 用不同部门的身份问同一个问题，可以检查权限过滤：
 
@@ -43,7 +43,7 @@ python3 -m unittest examples/enterprise_know/test_enterprise_know.py
 - `allowed_sources`：允许检索和引用的来源，未填写时等于 `expected_sources`。
 - `forbidden_sources`：禁止检索和引用的来源。
 
-每个用例的报告都有 `failure_reason`，说明失败原因：缺少关键词、来源不符、越权命中、引用了不允许的来源，或作答与拒答不符合预期。`missing_terms`、`actual_sources`、`cited_sources` 等字段给出对应的明细。
+每个用例的报告都有 `failure_reason`，说明失败原因：缺少关键词、来源不符、越权命中、引用了不允许的来源，或作答与拒答不符合预期。`missing_terms`、`actual_sources`、`cited_sources` 等字段给出对应的明细。评测分别检查检索结果和 `actual_behavior`（作答 `answer`、拒答 `abstain` 或预算不足 `budget_exceeded`）。零召回不能证明系统拒答。
 
 ## 文件说明
 

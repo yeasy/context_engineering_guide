@@ -15,6 +15,9 @@ DEFAULT_DOC_DIR = ROOT / "sample_docs"
 DEFAULT_EVAL_SET = ROOT / "eval_set.jsonl"
 MIN_QUERY_TERM_COVERAGE = 0.25
 MAX_CONTEXT_CHARS = 900
+NO_RESULTS = "未找到有权限访问且与问题相关的资料。"
+NO_EVIDENCE = "检索到了候选资料，但未找到足够明确的句子回答该问题。"
+OVER_BUDGET = "检索到相关资料，但超出上下文预算，无法作答。"
 SENTENCE_END = r"(?<=[。！？])|(?<=[.!?])(?=\s)"
 
 
@@ -25,6 +28,11 @@ class Chunk:
     content: str
     source: str
     department: str
+    full_sentence: str = ""
+
+    @property
+    def evidence(self) -> str:
+        return self.full_sentence or self.content
 
 
 @dataclass(frozen=True)
@@ -82,23 +90,22 @@ def extract_title(text: str, fallback: str) -> str:
     return fallback
 
 
-def split_paragraph(paragraph: str, max_chars: int) -> List[str]:
-    """Split a long paragraph at sentence ends, and mid-sentence only as a last resort."""
-    if len(paragraph) <= max_chars:
-        return [paragraph]
-
-    pieces: List[str] = []
+def split_paragraph(paragraph: str, max_chars: int) -> List[tuple[str, str]]:
+    """Keep the original sentence with any fragments used for retrieval."""
+    pieces = []
     current = ""
     for sentence in re.split(SENTENCE_END, paragraph):
-        if len(current) + len(sentence) > max_chars:
-            pieces.append(current)
+        if current and len(current) + len(sentence) > max_chars:
+            pieces.append((current.strip(), ""))
             current = ""
-        while len(sentence) > max_chars:
-            pieces.append(sentence[:max_chars])
-            sentence = sentence[max_chars:]
-        current += sentence
-    pieces.append(current)
-    return [piece.strip() for piece in pieces if piece.strip()]
+        if len(sentence) > max_chars:
+            for start in range(0, len(sentence), max_chars):
+                pieces.append((sentence[start:start + max_chars].strip(), sentence.strip()))
+        else:
+            current += sentence
+    if current:
+        pieces.append((current.strip(), ""))
+    return [(piece, source) for piece, source in pieces if piece]
 
 
 def overlap_tail(text: str, max_chars: int) -> str:
@@ -112,6 +119,8 @@ def overlap_tail(text: str, max_chars: int) -> str:
 
 
 def split_markdown(path: Path, max_chars: int = 360, overlap_chars: int = 80) -> List[Chunk]:
+    if max_chars <= 0 or overlap_chars < 0:
+        raise ValueError("max_chars must be positive and overlap_chars nonnegative")
     metadata, body = parse_front_matter(path.read_text(encoding="utf-8-sig"))
     title = extract_title(body, path.stem)
     department = metadata.get("department")
@@ -128,7 +137,7 @@ def split_markdown(path: Path, max_chars: int = 360, overlap_chars: int = 80) ->
     chunks: List[Chunk] = []
     current = ""
 
-    def emit(text: str) -> None:
+    def emit(text: str, full_sentence: str = "") -> None:
         text = text.strip()
         if not text:
             return
@@ -140,17 +149,25 @@ def split_markdown(path: Path, max_chars: int = 360, overlap_chars: int = 80) ->
                 content=text,
                 source=path.name,
                 department=department,
+                full_sentence=full_sentence,
             )
         )
 
-    for paragraph in paragraphs:
+    for paragraph, full_sentence in paragraphs:
+        if full_sentence:
+            emit(current)
+            current = ""
+            emit(paragraph, full_sentence)
+            continue
         candidate = f"{current}\n\n{paragraph}".strip() if current else paragraph
         if len(candidate) <= max_chars:
             current = candidate
             continue
 
         emit(current)
-        current = f"{overlap_tail(current, overlap_chars)}\n\n{paragraph}".strip()
+        room = max(0, max_chars - len(paragraph) - 2)
+        tail = overlap_tail(current, min(overlap_chars, room))
+        current = f"{tail}\n\n{paragraph}".strip()
 
     emit(current)
     return chunks
@@ -263,10 +280,17 @@ def assemble_context(results: Sequence[RetrievalResult], max_chars: int = MAX_CO
 def _pack_context(results: Sequence[RetrievalResult], max_chars: int) -> tuple[str, List[RetrievalResult]]:
     context = ""
     included = []
+    seen = set()
     for result in results:
+        # Several fragments may point to the same sentence in one document.
+        key = (result.chunk.source, result.chunk.full_sentence)
+        if result.chunk.full_sentence:
+            if key in seen:
+                continue
+            seen.add(key)
         snippet = (
             f"[{result.chunk.id} | {result.chunk.title} | {result.chunk.source}]\n"
-            f"{result.chunk.content}"
+            f"{result.chunk.evidence}"
         )
         candidate = context + ("\n\n" if context else "") + snippet
         if len(candidate) <= max_chars:
@@ -278,19 +302,19 @@ def _pack_context(results: Sequence[RetrievalResult], max_chars: int) -> tuple[s
 
 def answer_from_context(query: str, results: Sequence[RetrievalResult]) -> str:
     if not results:
-        return "未找到有权限访问且与问题相关的资料。"
+        return NO_RESULTS
 
     query_terms = set(tokenize(query))
     candidates: List[tuple[int, float, str, str]] = []
 
     for result in results:
-        for sentence in split_sentences(result.chunk.content):
+        for sentence in split_sentences(result.chunk.evidence):
             overlap = len(query_terms & set(tokenize(sentence)))
             if overlap:
                 candidates.append((overlap, result.score, sentence, result.chunk.id))
 
     if not candidates:
-        return "检索到了候选资料，但未找到足够明确的句子回答该问题。"
+        return NO_EVIDENCE
 
     candidates.sort(reverse=True)
     selected: List[str] = []
@@ -315,8 +339,17 @@ def answer_query(
     results = retriever.search(query, department=department, top_k=top_k)
     context, included = _pack_context(results, MAX_CONTEXT_CHARS)
     if results and not included:
-        return "检索到相关资料，但超出上下文预算，无法作答。", context, results
+        return OVER_BUDGET, context, results
     return answer_from_context(query, included), context, results
+
+
+def answer_behavior(answer: str) -> str:
+    """Only the extractor's explicit refusals count as abstentions."""
+    if answer in (NO_RESULTS, NO_EVIDENCE):
+        return "abstain"
+    if answer == OVER_BUDGET:
+        return "budget_exceeded"
+    return "answer"
 
 
 def run_query(query: str, department: str = "all", top_k: int = 4) -> Dict[str, object]:
@@ -326,6 +359,7 @@ def run_query(query: str, department: str = "all", top_k: int = 4) -> Dict[str, 
         "query": query,
         "department": department,
         "answer": answer,
+        "behavior": answer_behavior(answer),
         "context": context,
         "results": [
             {
@@ -412,8 +446,9 @@ def evaluate(path: Path = DEFAULT_EVAL_SET) -> Dict[str, object]:
             for source_id in cited_sources
             if source_matches(source_id, forbidden_sources)
         ]
-        behavior_hit = (
-            not result_ids if expected_behavior == "abstain" else bool(cited_sources)
+        actual_behavior = answer_behavior(answer)
+        behavior_hit = actual_behavior == expected_behavior and (
+            actual_behavior != "answer" or bool(cited_sources)
         )
 
         failures: List[str] = []
@@ -437,12 +472,10 @@ def evaluate(path: Path = DEFAULT_EVAL_SET) -> Dict[str, object]:
                 "forbidden answer evidence: "
                 + ", ".join(forbidden_answer_sources)
             )
-        if not behavior_hit:
-            failures.append(
-                "expected abstention but retrieved sources"
-                if expected_behavior == "abstain"
-                else "expected answer but no cited answer"
-            )
+        if actual_behavior != expected_behavior:
+            failures.append(f"expected {expected_behavior}, got {actual_behavior}")
+        elif not behavior_hit:
+            failures.append("expected answer but no cited answer")
         passed = (
             source_hit
             and term_hit
@@ -458,6 +491,7 @@ def evaluate(path: Path = DEFAULT_EVAL_SET) -> Dict[str, object]:
                 "case_type": case_type,
                 "query": query,
                 "expected_behavior": expected_behavior,
+                "actual_behavior": actual_behavior,
                 "source_hit": source_hit,
                 "term_hit": term_hit,
                 "missing_terms": missing_terms,

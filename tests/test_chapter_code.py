@@ -467,6 +467,15 @@ class CostCaseTests(unittest.TestCase):
 
             self.assertAlmostEqual(benefits(2)["response_time_roi"], 2 * benefits(1)["response_time_roi"])
 
+    def test_same_mean_gap_can_have_different_hit_rates(self):
+        for root in EDITIONS:
+            scope, _ = run(python_blocks(root / "12_production/12.2.7_cost_modeling_roi.md"))
+            self.assertAlmostEqual(scope["hit_rate"](20, 5), 0.2212, places=4)
+            measured = scope["observed_hit_rate"]
+            self.assertEqual(measured([19, 21], 5), 0.0)
+            self.assertEqual(measured([1, 39], 5), 0.5)
+            self.assertEqual(measured([4, 5, 6], 5), 1 / 3)
+
     def test_industry_outputs_follow_from_the_shared_cost_model(self):
         for root in EDITIONS:
             path = root / "12_production/12.2.8_cost_optimization_industry.md"

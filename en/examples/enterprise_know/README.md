@@ -6,7 +6,7 @@ This experiment implements the enterprise knowledge base question-answering exam
 - Hybrid retrieval: keyword retrieval with BM25, plus semantic retrieval approximated with term-frequency vectors.
 - Access control: restrict access to sensitive knowledge by department. A document that does not declare a `department` at the top is refused at load time.
 - Context assembly: limit context size and preserve sources.
-- Answers with citations: extract sentences only from passages included in the context, and cite their sources.
+- Answers with citations: extract sentences only from passages included in the context, and cite their sources. A retrieval chunk holds at most 360 characters, including any overlap. When a sentence spans chunks, the extractor restores it before packing the context. If no complete evidence fits in 900 characters, including citations, it declines to answer.
 - Regression evaluation: cover positive cases, negatively phrased questions, unauthorized access, conflicting sources, missing information, and unrelated questions.
 
 ## Quick Start
@@ -17,7 +17,7 @@ Run the commands from the [repository root](https://github.com/yeasy/context_eng
 python3 examples/enterprise_know/enterprise_know.py --query "差旅报销需要在多久内提交？"
 ```
 
-The output should include the `answer`, `context`, and `results` fields. The `answer` field should state that travel expense claims must be submitted within 30 days after the trip ends. `results[0].source` should point to the matching policy document.
+The output should include the `answer`, `behavior`, `context`, and `results` fields. The `answer` field should state that travel expense claims must be submitted within 30 days after the trip ends. `results[0].source` should point to the matching policy document.
 
 To test access control, ask the same question as a member of two different departments. The query asks which approvals are required to access the production database.
 
@@ -43,7 +43,7 @@ Cases that require an answer constrain sources with three fields:
 - `allowed_sources`: sources that may be retrieved and cited. If omitted, it defaults to `expected_sources`.
 - `forbidden_sources`: sources that must not be retrieved or cited.
 
-Every case report has a `failure_reason` that explains the failure: missing key terms, mismatched sources, unauthorized retrieval, a citation of a disallowed source, or the wrong choice between answering and abstaining. Fields such as `missing_terms`, `actual_sources`, and `cited_sources` give the details.
+Every case report has a `failure_reason` that explains the failure: missing key terms, mismatched sources, unauthorized retrieval, a citation of a disallowed source, or the wrong choice between answering and abstaining. Fields such as `missing_terms`, `actual_sources`, and `cited_sources` give the details. The evaluator checks `actual_behavior` (`answer`, `abstain`, or `budget_exceeded`) separately from retrieval. An empty result alone does not count as an abstention.
 
 ## Files
 
