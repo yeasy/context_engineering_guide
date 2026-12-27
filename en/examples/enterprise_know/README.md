@@ -43,6 +43,8 @@ Cases that require an answer constrain sources with three fields:
 - `allowed_sources`: sources that may be retrieved and cited. If omitted, it defaults to `expected_sources`.
 - `forbidden_sources`: sources that must not be retrieved or cited.
 
+`actual_sources` lists all retrieved chunks. Citations must match the exact IDs in `included_sources`, the chunks that fit in the context. The evaluator checks numbers together with their units in `required_terms`, so “130 天” cannot satisfy “30 天”.
+
 Every case report has a `failure_reason` that explains the failure: missing key terms, mismatched sources, unauthorized retrieval, a citation of a disallowed source, or the wrong choice between answering and abstaining. Fields such as `missing_terms`, `actual_sources`, and `cited_sources` give the details. The evaluator checks `actual_behavior` (`answer`, `abstain`, or `budget_exceeded`) separately from retrieval. An empty result alone does not count as an abstention.
 
 ## Files

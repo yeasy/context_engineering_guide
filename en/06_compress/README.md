@@ -1,6 +1,6 @@
 # Chapter 6 Context Compression and Optimization
 
-Even after selection and retrieval, the remaining material may exceed the budget. Cutting it further lowers cost and latency, but the model can no longer see whatever is removed. This chapter asks **how to keep the information a task needs in fewer tokens**, and how to get back to the original when compression goes wrong.
+Even after selection and retrieval, the remaining material may exceed the budget. Cutting it further can reduce cost and latency, but the model cannot see the omitted material during that call. This chapter asks **how to keep the information a task needs in fewer tokens**, and how to get back to the original when compression goes wrong.
 
 The chapter starts with the principles and trade-offs of compression, then covers summarization and information extraction, followed by conversation history that keeps growing. The last two sections cover the budget and caching for the whole window and compare approaches in four cases.
 

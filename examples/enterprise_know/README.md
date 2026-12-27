@@ -43,6 +43,8 @@ python3 -m unittest examples/enterprise_know/test_enterprise_know.py
 - `allowed_sources`：允许检索和引用的来源，未填写时等于 `expected_sources`。
 - `forbidden_sources`：禁止检索和引用的来源。
 
+检索到的片段列在 `actual_sources` 中，实际纳入上下文的片段列在 `included_sources` 中。回答只能引用后者，片段编号须完全一致。`required_terms` 中的数值连同单位一起核对，例如“130 天”不能匹配“30 天”。
+
 每个用例的报告都有 `failure_reason`，说明失败原因：缺少关键词、来源不符、越权命中、引用了不允许的来源，或作答与拒答不符合预期。`missing_terms`、`actual_sources`、`cited_sources` 等字段给出对应的明细。评测分别检查检索结果和 `actual_behavior`（作答 `answer`、拒答 `abstain` 或预算不足 `budget_exceeded`）。零召回不能证明系统拒答。
 
 ## 文件说明

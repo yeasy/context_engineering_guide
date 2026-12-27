@@ -332,15 +332,22 @@ def answer_from_context(query: str, results: Sequence[RetrievalResult]) -> str:
     return f"{''.join(selected)} {citation}"
 
 
+def _query_with_evidence(
+    retriever: HybridRetriever, query: str, department: str, top_k: int = 4
+) -> tuple[str, str, List[RetrievalResult], List[str]]:
+    """Keep the exact IDs used for generation separate from all retrieval hits."""
+    results = retriever.search(query, department=department, top_k=top_k)
+    context, included = _pack_context(results, MAX_CONTEXT_CHARS)
+    answer = OVER_BUDGET if results and not included else answer_from_context(query, included)
+    return answer, context, results, [result.chunk.id for result in included]
+
+
 def answer_query(
     retriever: HybridRetriever, query: str, department: str, top_k: int = 4
 ) -> tuple[str, str, List[RetrievalResult]]:
     """Return the answer, the context it was drawn from, and every search result."""
-    results = retriever.search(query, department=department, top_k=top_k)
-    context, included = _pack_context(results, MAX_CONTEXT_CHARS)
-    if results and not included:
-        return OVER_BUDGET, context, results
-    return answer_from_context(query, included), context, results
+    answer, context, results, _ = _query_with_evidence(retriever, query, department, top_k)
+    return answer, context, results
 
 
 def answer_behavior(answer: str) -> str:
@@ -394,6 +401,16 @@ def source_matches(source_id: str, configured_sources: Sequence[str]) -> bool:
     )
 
 
+def contains_term(text: str, term: str) -> bool:
+    """Match a numeric term such as '30 天' without accepting '130 天' or '3.30 天'."""
+    if not term[:1].isdigit():
+        return term in text
+    pattern = r"(?<![\d.+−-])" + re.escape(term).replace(r"\ ", r"\s*")
+    if term[-1].isdigit():
+        pattern += r"(?!\d|\.\d)"
+    return re.search(pattern, text) is not None
+
+
 def evaluate(path: Path = DEFAULT_EVAL_SET) -> Dict[str, object]:
     cases = list(iter_jsonl(path))
     retriever = HybridRetriever(load_chunks(DEFAULT_DOC_DIR))
@@ -411,7 +428,7 @@ def evaluate(path: Path = DEFAULT_EVAL_SET) -> Dict[str, object]:
         ]
         forbidden_sources = [str(item) for item in case.get("forbidden_sources", [])]
         required_terms = [str(item) for item in case.get("required_terms", [])]
-        answer, _, results = answer_query(retriever, query, department)
+        answer, _, results, included_ids = _query_with_evidence(retriever, query, department)
         result_ids = [result.chunk.id for result in results]
 
         source_hit = all(
@@ -428,18 +445,20 @@ def evaluate(path: Path = DEFAULT_EVAL_SET) -> Dict[str, object]:
             if result_ids
             else 1.0
         )
-        missing_terms = [term for term in required_terms if term not in answer]
+        citation = r"\[来源:\s*([^\]]+)\]"
+        answer_text = re.sub(citation, "", answer)
+        missing_terms = [term for term in required_terms if not contains_term(answer_text, term)]
         term_hit = not missing_terms
         forbidden_hits = [
             result_id
             for result_id in result_ids
             if source_matches(result_id, forbidden_sources)
         ]
-        cited_sources = re.findall(r"\[来源:\s*([^\]]+)\]", answer)
+        cited_sources = re.findall(citation, answer)
         unexpected_answer_sources = [
             source_id
             for source_id in cited_sources
-            if not source_matches(source_id, allowed_sources)
+            if source_id not in included_ids or not source_matches(source_id, allowed_sources)
         ]
         forbidden_answer_sources = [
             source_id
@@ -499,6 +518,7 @@ def evaluate(path: Path = DEFAULT_EVAL_SET) -> Dict[str, object]:
                 "allowed_sources": allowed_sources,
                 "forbidden_sources": forbidden_sources,
                 "actual_sources": result_ids,
+                "included_sources": included_ids,
                 "unexpected_sources": unexpected_sources,
                 "forbidden_retrieved_sources": forbidden_hits,
                 "source_precision": source_precision,

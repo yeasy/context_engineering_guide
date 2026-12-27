@@ -1,3 +1,4 @@
+from dataclasses import replace
 import json
 import subprocess
 import tempfile
@@ -147,6 +148,33 @@ class EnterpriseKnowTest(unittest.TestCase):
 
         self.assertEqual(["hr_travel#1"], [item["id"] for item in result["results"]])
         self.assertNotIn("VPN", result["answer"])
+
+    def test_eval_rejects_a_wrong_number_or_a_nonexistent_chunk(self):
+        for text, source, field in (("130 天", "hr_travel#1", "missing_terms"),
+                                    ("3.30 天", "hr_travel#1", "missing_terms"),
+                                    ("30 天", "hr_travel#999", "unexpected_answer_sources")):
+            with self.subTest(text=text, source=source):
+                answer = f"差旅报销须在行程结束后 {text}内提交。[来源: {source}]"
+                with patch("enterprise_know.answer_from_context", return_value=answer):
+                    case = evaluate()["cases"][0]
+                self.assertFalse(case["passed"])
+                self.assertEqual(case[field], ["30 天" if field == "missing_terms" else source])
+
+    def test_eval_rejects_a_retrieved_chunk_outside_the_context_budget(self):
+        chunks = self.chunks_for("差旅报销须在行程结束后 30 天内提交。")
+        first = replace(chunks[0], id="hr_travel#1")
+        second = replace(first, id="hr_travel#2")
+        query = "差旅报销需要在多久内提交？"
+        hits = HybridRetriever([first, second]).search(query)
+        limit = len(assemble_context(hits[:1]))
+        with patch("enterprise_know.load_chunks", return_value=[first, second]), \
+             patch("enterprise_know.MAX_CONTEXT_CHARS", limit), \
+             patch("enterprise_know.answer_from_context", return_value="30 天内提交。[来源: hr_travel#2]"):
+            case = evaluate()["cases"][0]
+        self.assertEqual(case["actual_sources"], ["hr_travel#1", "hr_travel#2"])
+        self.assertFalse(case["passed"])
+        self.assertEqual(case["included_sources"], ["hr_travel#1"])
+        self.assertEqual(case["unexpected_answer_sources"], ["hr_travel#2"])
 
     def test_eval_set_passes(self):
         report = evaluate()
