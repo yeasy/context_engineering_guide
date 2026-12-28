@@ -120,6 +120,12 @@
 - **Sentinel**: Zhang, Y., et al. (2025). [Sentinel: Decoding Context Utilization via Attention Probing for Efficient LLM Context Compression](https://arxiv.org/abs/2505.23277).
   - *解读：用小模型的注意力判断哪些句子与问题有关，只保留得分高的句子。*
 
+- **ConPACT**: Wang, Z., et al. (2026). [Lost in Context Compaction: When LLM Systems Drop Side Constraints](https://arxiv.org/abs/2608.11242).
+  - *解读：评测压缩后用户约束的保留和遵守情况，并提出把约束单独提取、压缩后再附上。*
+
+- **压缩与基准测试**: Salle, J., et al. (2026). [Benchmarks Are Surprisingly Compaction-Friendly](https://arxiv.org/abs/2610.31778).
+  - *解读：比较编码智能体的压缩策略，发现任务得分变化不大时，约束仍可能在摘要中丢失。*
+
 ### 多模态安全
 
 - **FigStep**: Gong, Y., et al. (2023). [FigStep: Jailbreaking Large Vision-Language Models via Typographic Visual Prompts](https://arxiv.org/abs/2311.05608). AAAI 2025.

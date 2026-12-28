@@ -120,6 +120,12 @@ This appendix lists the main papers, technical reports, and policy documents dir
 - **Sentinel**: Zhang, Y., et al. (2025). [Sentinel: Decoding Context Utilization via Attention Probing for Efficient LLM Context Compression](https://arxiv.org/abs/2505.23277).
   - *Commentary: Uses a small model's attention to judge which sentences matter to the question and keeps only the high-scoring ones.*
 
+- **ConPACT**: Wang, Z., et al. (2026). [Lost in Context Compaction: When LLM Systems Drop Side Constraints](https://arxiv.org/abs/2608.11242).
+  - *Commentary: Measures how well user constraints are retained and followed after compaction, and proposes extracting them separately and appending them afterward.*
+
+- **Compaction and benchmarks**: Salle, J., et al. (2026). [Benchmarks Are Surprisingly Compaction-Friendly](https://arxiv.org/abs/2610.31778).
+  - *Commentary: Compares compaction strategies for coding agents and finds that summaries can lose constraints even when task scores barely change.*
+
 ### Multimodal Security
 
 - **FigStep**: Gong, Y., et al. (2023). [FigStep: Jailbreaking Large Vision-Language Models via Typographic Visual Prompts](https://arxiv.org/abs/2311.05608). AAAI 2025.
